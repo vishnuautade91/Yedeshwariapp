@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Services - Yedeshwari Xerox</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #141008; /* Exact deep dark brown/black background */
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 48px 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px; /* Mobile-first card width matching screenshot proportions */
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #e6d3a3; /* Warm gold header color */
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .sparkle-icon {
+      width: 20px;
+      height: 20px;
+      fill: #e6d3a3;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background-color: #1c170f; /* Dark card fill */
+      border: 1px solid #3a3122; /* Subtle golden-brown border */
+      border-radius: 18px;
+      padding: 20px 18px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 148px; /* Matches the square-ish card proportions in photo */
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .card:hover, .card:active {
+      background-color: #241e14;
+      border-color: #6b5a3e;
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      font-size: 32px;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.2px;
+    }
+
+    .card-subtitle {
+      color: #a8a298; /* Muted warm grey subtitle */
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <svg class="sparkle-icon" viewBox="0 0 24 24">
+        <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+      </svg>
+      <span>Quick Services</span>
+    </div>
+
+    <!-- 18 Clickable Service Boxes -->
+    <div class="grid">
+
+      <!-- Box 1 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">👤</div>
+        <div class="card-title">My Profile</div>
+        <div class="card-subtitle">Vishnu Autade</div>
+      </a>
+
+      <!-- Box 2 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">🏪</div>
+        <div class="card-title">My Business</div>
+        <div class="card-subtitle">Yedeshwari Xerox</div>
+      </a>
+
+      <!-- Box 3 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">💬</div>
+        <div class="card-title">WhatsApp</div>
+        <div class="card-subtitle">Send an enquiry</div>
+      </a>
+
+      <!-- Box 4 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">📞</div>
+        <div class="card-title">Call Now</div>
+        <div class="card-subtitle">Contact directly</div>
+      </a>
+
+      <!-- Box 5 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">🖨️</div>
+        <div class="card-title">Xerox & Print</div>
+        <div class="card-subtitle">Print, scan, lamination</div>
+      </a>
+
+      <!-- Box 6 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">🧾</div>
+        <div class="card-title">Online Services</div>
+        <div class="card-subtitle">Application assistance</div>
+      </a>
+
+      <!-- Box 7 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">🪪</div>
+        <div class="card-title">PAN Card</div>
+        <div class="card-subtitle">New & correction</div>
+      </a>
+
+      <!-- Box 8 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">🆔</div>
+        <div class="card-title">Aadhaar Services</div>
+        <div class="card-subtitle">Print & update help</div>
+      </a>
+
+      <!-- Box 9 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">📄</div>
+        <div class="card-title">Certificates</div>
+        <div class="card-subtitle">Income, caste, domicile</div>
+      </a>
+
+      <!-- Box 10 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">🗳️</div>
+        <div class="card-title">Voter ID</div>
+        <div class="card-subtitle">Registration & download</div>
+      </a>
+
+      <!-- Box 11 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">🛂</div>
+        <div class="card-title">Passport</div>
+        <div class="card-subtitle">Online form & slot</div>
+      </a>
+
+      <!-- Box 12 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">🚗</div>
+        <div class="card-title">Driving License</div>
+        <div class="card-subtitle">Learning & renewal</div>
+      </a>
+
+      <!-- Box 13 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">🌾</div>
+        <div class="card-title">7/12 & 8A</div>
+        <div class="card-subtitle">Digital land records</div>
+      </a>
+
+      <!-- Box 14 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">🎓</div>
+        <div class="card-title">Exam Forms</div>
+        <div class="card-subtitle">College & govt jobs</div>
+      </a>
+
+      <!-- Box 15 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">💡</div>
+        <div class="card-title">Bill Payments</div>
+        <div class="card-subtitle">Electricity & recharge</div>
+      </a>
+
+      <!-- Box 16 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">💸</div>
+        <div class="card-title">Money Transfer</div>
+        <div class="card-subtitle">DMT & AEPS banking</div>
+      </a>
+
+      <!-- Box 17 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">📸</div>
+        <div class="card-title">Passport Photo</div>
+        <div class="card-subtitle">Urgent photo print</div>
+      </a>
+
+      <!-- Box 18 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">📍</div>
+        <div class="card-title">Shop Location</div>
+        <div class="card-subtitle">View on Google Maps</div>
+      </a>
+
+    </div>
+  </div>
+
+</body>
+</html>
