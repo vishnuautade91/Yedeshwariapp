@@ -9,7 +9,7 @@
     html, body { width: 100%; overflow-x: hidden; background: #141008; color: #fff; }
     body { display: flex; justify-content: center; padding: 16px 14px 48px; min-height: 100vh; }
 
-    /* Compact & Balanced Progress Bar Loader */
+    /* Live Percentage Loading Animation (Active While Page Loads) */
     #custom-loader {
       position: fixed;
       inset: 0;
@@ -26,7 +26,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
     #custom-loader.active {
       opacity: 1;
@@ -39,7 +39,7 @@
       width: 100%;
       max-width: 360px;
       margin-bottom: 72px;
-      animation: slideDownFade 0.4s ease-out;
+      animation: slideDownFade 0.35s ease-out;
     }
     .progress-header {
       display: flex;
@@ -70,7 +70,7 @@
       background: linear-gradient(90deg, #06b6d4 0%, #38bdf8 50%, #818cf8 85%, #e0e7ff 100%);
       box-shadow: 0 0 16px rgba(56, 189, 248, 0.85);
       position: relative;
-      transition: width 0.05s linear;
+      transition: width 0.12s ease-out;
     }
     .progress-fill::after {
       content: "";
@@ -87,7 +87,7 @@
 
     /* Name Block */
     .loader-name-block {
-      animation: slideUpFade 0.4s ease-out;
+      animation: slideUpFade 0.35s ease-out;
     }
     .rainbow-name {
       font-size: 32px;
@@ -169,7 +169,7 @@
   </style>
 </head>
 <body>
-  <!-- Balanced Progress Bar Loader -->
+  <!-- Live Percentage Progress Bar Loader -->
   <div id="custom-loader">
     <div class="progress-box">
       <div class="progress-header">
@@ -200,19 +200,19 @@
         <span>Quick Services</span>
       </div>
       <div class="grid">
-        <a href="https://youtube.com" target="_blank" class="card theme-blue searchable link-anim">
+        <a href="https://youtube.com" class="card theme-blue searchable link-anim">
           <div class="card-icon-wrap">🪪</div>
           <div><div class="card-title">PAN Card</div><div class="card-subtitle">New & correction</div></div>
         </a>
-        <a href="https://youtube.com" target="_blank" class="card theme-emerald searchable link-anim">
+        <a href="https://youtube.com" class="card theme-emerald searchable link-anim">
           <div class="card-icon-wrap">🖨️</div>
           <div><div class="card-title">Xerox & Print</div><div class="card-subtitle">Print, scan, lamination</div></div>
         </a>
-        <a href="https://youtube.com" target="_blank" class="card theme-amber searchable link-anim">
+        <a href="https://youtube.com" class="card theme-amber searchable link-anim">
           <div class="card-icon-wrap">📝</div>
           <div><div class="card-title">Online Forms</div><div class="card-subtitle">Exam & govt applications</div></div>
         </a>
-        <a href="https://youtube.com" target="_blank" class="card theme-purple searchable link-anim">
+        <a href="https://youtube.com" class="card theme-purple searchable link-anim">
           <div class="card-icon-wrap">🏛️</div>
           <div><div class="card-title">Aadhaar & E-Seva</div><div class="card-subtitle">Certificates & update</div></div>
         </a>
@@ -233,7 +233,7 @@
           </div>
           <div class="yx-btn-row">
             <a href="tel:+919527019827" class="yx-btn yx-call">Call Shop</a>
-            <a href="https://wa.me" target="_blank" class="yx-btn yx-wa link-anim">WhatsApp</a>
+            <a href="https://wa.me" class="yx-btn yx-wa link-anim">WhatsApp</a>
           </div>
         </div>
 
@@ -245,7 +245,7 @@
           </div>
           <div class="yx-btn-row">
             <a href="tel:+919527019827" class="yx-btn yx-call">Call Shop</a>
-            <a href="https://wa.me" target="_blank" class="yx-btn yx-wa link-anim">WhatsApp</a>
+            <a href="https://wa.me" class="yx-btn yx-wa link-anim">WhatsApp</a>
           </div>
         </div>
 
@@ -257,7 +257,7 @@
           </div>
           <div class="yx-btn-row">
             <a href="tel:+919049350331" class="yx-btn yx-call">Call Office</a>
-            <a href="https://wa.me" target="_blank" class="yx-btn yx-wa link-anim">WhatsApp</a>
+            <a href="https://wa.me" class="yx-btn yx-wa link-anim">WhatsApp</a>
           </div>
         </div>
       </div>
@@ -268,31 +268,31 @@
         <span>PDF Tools</span>
       </div>
       <div class="grid">
-        <a href="https://ilovepdf.com" target="_blank" class="card theme-red searchable link-anim">
+        <a href="https://ilovepdf.com" class="card theme-red searchable link-anim">
           <div class="card-icon-wrap">📑</div>
           <div><div class="card-title">PDF Merge</div><div class="card-subtitle">Combine multiple PDFs</div></div>
         </a>
-        <a href="https://ilovepdf.com" target="_blank" class="card theme-orange searchable link-anim">
+        <a href="https://ilovepdf.com" class="card theme-orange searchable link-anim">
           <div class="card-icon-wrap">✂️</div>
           <div><div class="card-title">PDF Split</div><div class="card-subtitle">Extract PDF pages</div></div>
         </a>
-        <a href="https://ilovepdf.com" target="_blank" class="card theme-emerald searchable link-anim">
+        <a href="https://ilovepdf.com" class="card theme-emerald searchable link-anim">
           <div class="card-icon-wrap">🗜️</div>
           <div><div class="card-title">PDF Compress</div><div class="card-subtitle">Reduce PDF file size</div></div>
         </a>
-        <a href="https://ilovepdf.com" target="_blank" class="card theme-amber searchable link-anim">
+        <a href="https://ilovepdf.com" class="card theme-amber searchable link-anim">
           <div class="card-icon-wrap">🖼️</div>
           <div><div class="card-title">Image to PDF</div><div class="card-subtitle">JPG, PNG to PDF</div></div>
         </a>
-        <a href="https://ilovepdf.com" target="_blank" class="card theme-purple searchable link-anim">
+        <a href="https://ilovepdf.com" class="card theme-purple searchable link-anim">
           <div class="card-icon-wrap">📸</div>
           <div><div class="card-title">PDF to Image</div><div class="card-subtitle">Save pages as JPG</div></div>
         </a>
-        <a href="https://ilovepdf.com" target="_blank" class="card theme-blue searchable link-anim">
+        <a href="https://ilovepdf.com" class="card theme-blue searchable link-anim">
           <div class="card-icon-wrap">📝</div>
           <div><div class="card-title">PDF to Word</div><div class="card-subtitle">Convert PDF to DOCX</div></div>
         </a>
-        <a href="https://ilovepdf.com" target="_blank" class="card theme-teal searchable link-anim">
+        <a href="https://ilovepdf.com" class="card theme-teal searchable link-anim">
           <div class="card-icon-wrap">📱</div>
           <div><div class="card-title">PDF Scanner</div><div class="card-subtitle">Scan docs to PDF</div></div>
         </a>
@@ -305,23 +305,23 @@
         <span>Photo Tools</span>
       </div>
       <div class="grid">
-        <a href="https://iloveimg.com" target="_blank" class="card theme-indigo searchable link-anim">
+        <a href="https://iloveimg.com" class="card theme-indigo searchable link-anim">
           <div class="card-icon-wrap">📐</div>
           <div><div class="card-title">Photo Resize</div><div class="card-subtitle">Change width & height</div></div>
         </a>
-        <a href="https://iloveimg.com" target="_blank" class="card theme-teal searchable link-anim">
+        <a href="https://iloveimg.com" class="card theme-teal searchable link-anim">
           <div class="card-icon-wrap">📉</div>
           <div><div class="card-title">Photo Compress (KB)</div><div class="card-subtitle">Reduce size for forms</div></div>
         </a>
-        <a href="https://cutout.pro" target="_blank" class="card theme-blue searchable link-anim">
+        <a href="https://cutout.pro" class="card theme-blue searchable link-anim">
           <div class="card-icon-wrap">🪪</div>
           <div><div class="card-title">Passport Size Photo</div><div class="card-subtitle">Passport photo maker</div></div>
         </a>
-        <a href="https://imresizer.com" target="_blank" class="card theme-amber searchable link-anim">
+        <a href="https://imresizer.com" class="card theme-amber searchable link-anim">
           <div class="card-icon-wrap">✍️</div>
           <div><div class="card-title">Signature Resize</div><div class="card-subtitle">Resize sign for online forms</div></div>
         </a>
-        <a href="https://remove.bg" target="_blank" class="card theme-purple searchable link-anim">
+        <a href="https://remove.bg" class="card theme-purple searchable link-anim">
           <div class="card-icon-wrap">🪄</div>
           <div><div class="card-title">Background Remover</div><div class="card-subtitle">Remove photo background</div></div>
         </a>
@@ -340,39 +340,45 @@
     const loader = document.getElementById('custom-loader');
     const progressFill = document.getElementById('progress-fill');
     const progressPercent = document.getElementById('progress-percent');
-    let loadInterval;
+    let progressTimer = null;
 
-    // 2 Second Progress Bar Loader on Box Click
+    function startLiveProgress() {
+      clearInterval(progressTimer);
+      let pct = 1;
+      progressFill.style.width = '1%';
+      progressPercent.innerText = '1%';
+      loader.classList.add('active');
+
+      // Gradually advances up to 99% while the page is loading without blocking navigation
+      progressTimer = setInterval(() => {
+        if (pct < 99) {
+          const step = pct < 50 ? 4 : pct < 80 ? 2 : 1;
+          pct = Math.min(99, pct + step);
+          progressFill.style.width = pct + '%';
+          progressPercent.innerText = pct + '%';
+        }
+      }, 90);
+    }
+
+    // Trigger immediately on click without delaying link opening
     document.querySelectorAll('.link-anim').forEach(link => {
-      link.addEventListener('click', function(e) {
-        e.preventDefault();
-        const targetUrl = this.href;
-
-        clearInterval(loadInterval);
-        let pct = 0;
-        progressFill.style.width = '0%';
-        progressPercent.innerText = '0%';
-        loader.classList.add('active');
-
-        // 50 steps * 40ms = 2000ms (2 seconds)
-        loadInterval = setInterval(() => {
-          pct += 2;
-          if (pct >= 100) {
-            pct = 100;
-            progressFill.style.width = '100%';
-            progressPercent.innerText = '100%';
-            clearInterval(loadInterval);
-
-            setTimeout(() => {
-              loader.classList.remove('active');
-              window.open(targetUrl, '_blank');
-            }, 80);
-          } else {
-            progressFill.style.width = pct + '%';
-            progressPercent.innerText = pct + '%';
-          }
-        }, 40);
+      link.addEventListener('click', function() {
+        startLiveProgress();
       });
+    });
+
+    // Complete to 100% and hide when page finishes unloading or user returns back
+    window.addEventListener('pagehide', () => {
+      clearInterval(progressTimer);
+      progressFill.style.width = '100%';
+      progressPercent.innerText = '100%';
+    });
+
+    window.addEventListener('pageshow', () => {
+      clearInterval(progressTimer);
+      loader.classList.remove('active');
+      progressFill.style.width = '0%';
+      progressPercent.innerText = '0%';
     });
 
     // Live Search Filter
