@@ -13,12 +13,14 @@
     }
 
     body {
-      background-color: #141008;
+      background-color: #0e0b06;
+      background-image: radial-gradient(circle at 50% 0%, rgba(229, 198, 117, 0.14) 0%, transparent 60%);
       color: #ffffff;
       display: flex;
       justify-content: center;
-      padding: 24px 16px 40px 16px;
+      padding: 24px 16px 48px 16px;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     .container {
@@ -26,28 +28,80 @@
       max-width: 440px;
       display: flex;
       flex-direction: column;
+      position: relative;
     }
 
+    /* Live Search Box */
+    .search-wrapper {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      margin-bottom: 22px;
+      animation: fadeDown 0.5s ease-out;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(28, 23, 15, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #4d402b;
+      border-radius: 50px;
+      padding: 13px 20px 13px 44px;
+      color: #ffffff;
+      font-size: 14.5px;
+      outline: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: all 0.3s ease;
+    }
+
+    .search-input::placeholder {
+      color: #9e9689;
+    }
+
+    .search-input:focus {
+      border-color: #e5c675;
+      box-shadow: 0 0 18px rgba(229, 198, 117, 0.25);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    /* Section Headers */
     .section-header {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       color: #e6d3a3;
-      font-size: 20px;
-      font-weight: 500;
-      margin-bottom: 18px;
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
       animation: fadeDown 0.6s ease-out;
     }
 
+    .section-header::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(230, 211, 163, 0.35), transparent);
+    }
+
     .category-spacing {
-      margin-top: 28px;
+      margin-top: 32px;
     }
 
     .sparkle-icon {
       width: 20px;
       height: 20px;
-      fill: #e6d3a3;
-      animation: pulseStar 2s infinite;
+      fill: #e5c675;
+      animation: spinStar 8s linear infinite;
     }
 
     .grid {
@@ -56,24 +110,32 @@
       gap: 14px;
     }
 
+    /* Shop Hero Cards */
     .shop-hero-card {
       grid-column: span 2;
       position: relative;
-      background: linear-gradient(145deg, #211b12, #17130c);
+      background: linear-gradient(145deg, #241d13, #15110b);
       border: 1px solid #6b5a3e;
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      animation: boxReveal 0.65s ease-out forwards;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
+
+    .shop-hero-card:nth-child(1) { animation-delay: 0.05s; }
+    .shop-hero-card:nth-child(2) { animation-delay: 0.15s; }
+    .shop-hero-card:nth-child(3) { animation-delay: 0.25s; }
 
     .shop-hero-card:hover {
       border-color: #e5c675;
-      transform: translateY(-4px);
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: 0 14px 30px rgba(229, 198, 117, 0.15);
     }
 
     .shop-hero-card::before,
@@ -81,27 +143,56 @@
       content: "";
       position: absolute;
       top: 0;
-      left: -130%;
-      width: 60%;
+      left: -140%;
+      width: 55%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(229, 198, 117, 0.14), transparent);
+      background: linear-gradient(90deg, transparent, rgba(229, 198, 117, 0.16), transparent);
       transform: skewX(-25deg);
-      animation: shimmerSweep 4.5s infinite;
+      animation: shimmerSweep 5s infinite;
       pointer-events: none;
+    }
+
+    .shop-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
     }
 
     .yx-title {
       color: #e5c675;
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
       margin-bottom: 5px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(46, 204, 113, 0.12);
+      border: 1px solid rgba(46, 204, 113, 0.35);
+      color: #2ecc71;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #2ecc71;
+      border-radius: 50%;
+      animation: blinkDot 1.5s infinite;
     }
 
     .yx-address {
       color: #d6d2cc;
       font-size: 13px;
       line-height: 1.4;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .yx-phone {
@@ -120,69 +211,96 @@
 
     .yx-btn {
       flex: 1;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 50px;
       font-size: 13.5px;
       font-weight: 700;
       text-decoration: none;
       text-align: center;
-      transition: transform 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .yx-call {
-      background-color: #e5c675;
+      background: linear-gradient(135deg, #f3d788, #d4af4c);
       color: #16120c;
-      animation: pulseGlow 2.2s infinite;
+      animation: pulseGlow 2.4s infinite;
     }
 
     .yx-wa {
-      background-color: transparent;
+      background-color: rgba(229, 198, 117, 0.06);
       color: #e5c675;
       border: 1px solid #786748;
     }
 
     .yx-btn:hover {
-      transform: scale(1.04);
+      transform: translateY(-2px) scale(1.03);
     }
 
+    .yx-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Tool & Service Cards */
     .card {
       position: relative;
       overflow: hidden;
-      background-color: #1c170f;
+      background: linear-gradient(160deg, #211b12, #17130c);
       border: 1px solid #3a3122;
-      border-radius: 18px;
-      padding: 20px 18px;
+      border-radius: 20px;
+      padding: 20px 16px;
       text-decoration: none;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: 140px;
-      animation: boxReveal 0.7s ease-out forwards;
-      transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+      min-height: 142px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
+    .card:nth-child(1) { animation-delay: 0.08s; }
+    .card:nth-child(2) { animation-delay: 0.14s; }
+    .card:nth-child(3) { animation-delay: 0.20s; }
+    .card:nth-child(4) { animation-delay: 0.26s; }
+    .card:nth-child(5) { animation-delay: 0.32s; }
+    .card:nth-child(6) { animation-delay: 0.38s; }
+    .card:nth-child(7) { animation-delay: 0.44s; }
 
     .card:hover, .card:active {
-      background-color: #262015;
+      background: linear-gradient(160deg, #2b2317, #1c170f);
       border-color: #e5c675;
-      transform: translateY(-4px);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(229, 198, 117, 0.16);
     }
 
-    .card-icon {
-      font-size: 32px;
-      line-height: 1;
+    .card-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(229, 198, 117, 0.08);
+      border: 1px solid rgba(229, 198, 117, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
       margin-bottom: 14px;
-      transition: transform 0.3s ease;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .card:hover .card-icon {
-      transform: scale(1.2) rotate(-6deg);
+    .card:hover .card-icon-box {
+      background: rgba(229, 198, 117, 0.18);
+      border-color: #e5c675;
+      transform: translateY(-4px) scale(1.08) rotate(-5deg);
+      box-shadow: 0 6px 14px rgba(229, 198, 117, 0.2);
     }
 
     .card-title {
       color: #ffffff;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      transition: color 0.25s ease;
     }
 
     .card:hover .card-title {
@@ -191,14 +309,14 @@
 
     .card-subtitle {
       color: #a8a298;
-      font-size: 13.5px;
-      line-height: 1.3;
+      font-size: 13px;
+      line-height: 1.35;
     }
 
     /* Center Footer Watermark */
     .footer-watermark {
-      margin-top: 32px;
-      padding-top: 18px;
+      margin-top: 38px;
+      padding-top: 20px;
       border-top: 1px solid #2b2419;
       text-align: center;
       width: 100%;
@@ -220,37 +338,44 @@
       color: #e5c675;
       font-size: 16px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
     }
 
+    /* Keyframes */
     @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-10px); }
+      from { opacity: 0; transform: translateY(-14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes pulseStar {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.2); }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    @keyframes boxReveal {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes spinStar {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.15); }
+      100% { transform: rotate(360deg) scale(1); }
     }
 
     @keyframes shimmerSweep {
-      0% { left: -130%; }
-      45%, 100% { left: 160%; }
+      0% { left: -140%; }
+      40%, 100% { left: 160%; }
     }
 
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 0 0 rgba(229, 198, 117, 0); }
-      50% { box-shadow: 0 0 14px rgba(229, 198, 117, 0.55); }
+      50% { box-shadow: 0 0 16px rgba(229, 198, 117, 0.5); }
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
     }
 
     @keyframes heartPulse {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.25); }
+      50% { transform: scale(1.28); }
     }
   </style>
 </head>
@@ -258,6 +383,12 @@
 
   <div class="container">
     
+    <!-- Live Search Bar -->
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="toolSearch" class="search-input" placeholder="Search services, PDF or photo tools..." onkeyup="filterCards()">
+    </div>
+
     <!-- ========================================== -->
     <!-- QUICK SERVICES CATEGORY                    -->
     <!-- ========================================== -->
@@ -269,9 +400,12 @@
     </div>
 
     <div class="grid">
-      <div class="shop-hero-card">
+      <div class="shop-hero-card searchable-item">
         <div>
-          <div class="yx-title">Yedeshwari Xerox And Multiservices</div>
+          <div class="shop-header-row">
+            <div class="yx-title">Yedeshwari Xerox And Multiservices</div>
+            <span class="live-badge"><span class="live-dot"></span>Open</span>
+          </div>
           <div class="yx-address">Opposite Bank of Maharashtra, Padma Nagar, near Dayanand Gate, Latur – 413512</div>
           <div class="yx-phone">Phone: 9527019827</div>
         </div>
@@ -281,9 +415,12 @@
         </div>
       </div>
 
-      <div class="shop-hero-card">
+      <div class="shop-hero-card searchable-item">
         <div>
-          <div class="yx-title">Dhanraj Multiservices</div>
+          <div class="shop-header-row">
+            <div class="yx-title">Dhanraj Multiservices</div>
+            <span class="live-badge"><span class="live-dot"></span>Open</span>
+          </div>
           <div class="yx-address">Near Sushila Devi College, Kranti Nagar, Khadgaon Road, Latur – 413512</div>
           <div class="yx-phone">Phone: 9527019827</div>
         </div>
@@ -293,9 +430,12 @@
         </div>
       </div>
 
-      <div class="shop-hero-card">
+      <div class="shop-hero-card searchable-item">
         <div>
-          <div class="yx-title">M/S Dhanraj Construction</div>
+          <div class="shop-header-row">
+            <div class="yx-title">M/S Dhanraj Construction</div>
+            <span class="live-badge"><span class="live-dot"></span>Office</span>
+          </div>
           <div class="yx-address">Near Sushila Devi College, Kranti Nagar, Khadgaon Road, Latur – 413512</div>
           <div class="yx-phone">Phone: 9049350331</div>
         </div>
@@ -305,14 +445,14 @@
         </div>
       </div>
 
-      <a href="https://youtube.com" target="_blank" class="card">
-        <div class="card-icon">🪪</div>
+      <a href="https://youtube.com" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">🪪</div>
         <div class="card-title">PAN Card</div>
         <div class="card-subtitle">New & correction</div>
       </a>
 
-      <a href="https://youtube.com" target="_blank" class="card">
-        <div class="card-icon">🖨️</div>
+      <a href="https://youtube.com" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">🖨️</div>
         <div class="card-title">Xerox & Print</div>
         <div class="card-subtitle">Print, scan, lamination</div>
       </a>
@@ -328,44 +468,44 @@
     </div>
 
     <div class="grid">
-      <a href="#" class="card">
-        <div class="card-icon">📑</div>
+      <a href="https://ilovepdf.com" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">📑</div>
         <div class="card-title">PDF Merge</div>
         <div class="card-subtitle">Combine multiple PDFs</div>
       </a>
 
-      <a href="#" class="card">
-        <div class="card-icon">✂️</div>
+      <a href="https://ilovepdf.com" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">✂️</div>
         <div class="card-title">PDF Split</div>
         <div class="card-subtitle">Extract PDF pages</div>
       </a>
 
-      <a href="#" class="card">
-        <div class="card-icon">🗜️</div>
+      <a href="https://ilovepdf.com" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">🗜️</div>
         <div class="card-title">PDF Compress</div>
         <div class="card-subtitle">Reduce PDF file size</div>
       </a>
 
-      <a href="#" class="card">
-        <div class="card-icon">🖼️</div>
+      <a href="https://ilovepdf.com" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">🖼️</div>
         <div class="card-title">Image to PDF</div>
         <div class="card-subtitle">JPG, PNG to PDF</div>
       </a>
 
-      <a href="#" class="card">
-        <div class="card-icon">📸</div>
+      <a href="https://ilovepdf.com" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">📸</div>
         <div class="card-title">PDF to Image</div>
         <div class="card-subtitle">Save pages as JPG</div>
       </a>
 
-      <a href="#" class="card">
-        <div class="card-icon">📝</div>
+      <a href="https://ilovepdf.com" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">📝</div>
         <div class="card-title">PDF to Word</div>
         <div class="card-subtitle">Convert PDF to DOCX</div>
       </a>
 
-      <a href="#" class="card">
-        <div class="card-icon">📱</div>
+      <a href="https://ilovepdf.com" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">📱</div>
         <div class="card-title">PDF Scanner</div>
         <div class="card-subtitle">Scan docs to PDF</div>
       </a>
@@ -382,32 +522,32 @@
     </div>
 
     <div class="grid">
-      <a href="#" class="card">
-        <div class="card-icon">📐</div>
+      <a href="https://iloveimg.com" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">📐</div>
         <div class="card-title">Photo Resize</div>
         <div class="card-subtitle">Change width & height</div>
       </a>
 
-      <a href="#" class="card">
-        <div class="card-icon">📉</div>
+      <a href="https://iloveimg.com" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">📉</div>
         <div class="card-title">Photo Compress (KB)</div>
         <div class="card-subtitle">Reduce size for forms</div>
       </a>
 
-      <a href="#" class="card">
-        <div class="card-icon">🪪</div>
+      <a href="https://cutout.pro" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">🪪</div>
         <div class="card-title">Passport Size Photo</div>
         <div class="card-subtitle">Passport photo maker</div>
       </a>
 
-      <a href="#" class="card">
-        <div class="card-icon">✍️</div>
+      <a href="https://imresizer.com" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">✍️</div>
         <div class="card-title">Signature Resize</div>
         <div class="card-subtitle">Resize sign for online forms</div>
       </a>
 
-      <a href="#" class="card">
-        <div class="card-icon">🪄</div>
+      <a href="https://remove.bg" target="_blank" class="card searchable-item">
+        <div class="card-icon-box">🪄</div>
         <div class="card-title">Background Remover</div>
         <div class="card-subtitle">Remove photo background</div>
       </a>
@@ -420,6 +560,22 @@
     </div>
 
   </div>
+
+  <script>
+    function filterCards() {
+      const query = document.getElementById('toolSearch').value.toLowerCase();
+      const items = document.querySelectorAll('.searchable-item');
+      
+      items.forEach(item => {
+        const text = item.innerText.toLowerCase();
+        if (text.includes(query)) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+  </script>
 
 </body>
 </html>
