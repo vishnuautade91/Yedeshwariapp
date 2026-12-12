@@ -5,76 +5,397 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Quick Services - Latur</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    html, body { width: 100%; overflow-x: hidden; background: #141008; color: #fff; }
-    body { display: flex; justify-content: center; padding: 18px 16px 44px; min-height: 100dvh; }
+    /* ================= BASIC PAGE SETUP ================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
 
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background: #141008;
+      color: #ffffff;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 18px 16px 44px;
+      min-height: 100dvh;
+    }
+
+    /* ================= LOADING SCREEN ================= */
     #custom-loader {
-      position: fixed; inset: 0; width: 100%; height: 100%; min-height: 100dvh;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
       background: radial-gradient(circle at 50% 48%, #111c2b 0%, #090d14 78%);
-      z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 20px; opacity: 0; visibility: hidden; pointer-events: none;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
       transition: opacity 0.2s ease, visibility 0.2s ease;
     }
-    #custom-loader.active { opacity: 1; visibility: visible; pointer-events: auto; }
-    .progress-box { width: 100%; max-width: min(340px, 88vw); margin-bottom: 20px; }
-    .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 4px; font-size: clamp(14px, 4vw, 17px); font-weight: 800; letter-spacing: 1.5px; color: #a5f3fc; text-shadow: 0 0 12px rgba(56, 189, 248, 0.7); }
-    .progress-track { width: 100%; height: 20px; background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(148, 163, 184, 0.28); border-radius: 50px; padding: 3px; overflow: hidden; }
-    .progress-fill { width: 0%; height: 100%; border-radius: 50px; background: linear-gradient(90deg, #06b6d4, #38bdf8, #818cf8, #e0e7ff); box-shadow: 0 0 16px rgba(56, 189, 248, 0.85); position: relative; transition: width 0.04s linear; }
-    .progress-fill::after { content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; background: #fff; border-radius: 50%; box-shadow: 0 0 12px #fff, 0 0 20px #38bdf8; }
-    .loader-name-block { width: 100%; max-width: 92vw; }
-    .rainbow-name { font-size: clamp(24px, 7.5vw, 32px); font-weight: 900; letter-spacing: 1.2px; background: linear-gradient(90deg, #ff0055, #ff8800, #ffee00, #00ff77, #00ccff, #aa00ff, #ff0055); background-size: 250% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: rainbowFlow 1.8s linear infinite; }
-    .rainbow-role { font-size: clamp(12px, 3.6vw, 15px); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; color: #94a3b8; }
 
-    .container { width: 100%; max-width: 460px; display: flex; flex-direction: column; }
-    .search-wrapper { position: sticky; top: 10px; z-index: 100; margin-bottom: 20px; width: 100%; }
-    .search-input { width: 100%; background: rgba(28, 23, 15, 0.94); border: 1.5px solid #6b5a3e; border-radius: 50px; padding: 14px 44px; color: #fff; font-size: 15.5px; outline: none; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
-    .search-input:focus { border-color: #e5c675; box-shadow: 0 0 16px rgba(229, 198, 117, 0.28); }
-    .search-emoji { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 17px; pointer-events: none; }
-    .clear-btn { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: rgba(229, 198, 117, 0.25); border: none; color: #e5c675; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; font-weight: bold; cursor: pointer; display: none; align-items: center; justify-content: center; }
+    #custom-loader.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
-    .category-section { margin-bottom: 28px; width: 100%; }
-    .section-header { display: flex; align-items: center; gap: 8px; color: #e6d3a3; font-size: 21px; font-weight: 600; margin-bottom: 16px; }
-    .sparkle-icon { width: 21px; height: 21px; fill: #e6d3a3; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 100%; }
+    .progress-box {
+      width: 100%;
+      max-width: min(340px, 88vw);
+      margin-bottom: 20px;
+    }
 
-    .shop-hero-card { grid-column: span 2; position: relative; background: linear-gradient(145deg, #211b12, #17130c); border: 1px solid #6b5a3e; border-radius: 18px; padding: 18px 16px; overflow: hidden; display: flex; flex-direction: column; gap: 12px; transition: transform 0.25s, border-color 0.25s; }
-    .shop-hero-card:hover { border-color: #e5c675; transform: translateY(-3px); }
-    .yx-title { color: #e5c675; font-size: 19px; font-weight: 700; margin-bottom: 5px; }
-    .yx-address { color: #d6d2cc; font-size: 14px; line-height: 1.4; margin-bottom: 5px; }
-    .yx-phone { color: #fff; font-size: 15px; font-weight: 600; }
-    .yx-btn-row { display: flex; gap: 10px; margin-top: 2px; }
-    .yx-btn { flex: 1; padding: 11px 14px; border-radius: 50px; font-size: 14.5px; font-weight: 700; text-decoration: none; text-align: center; }
-    .yx-call { background: #e5c675; color: #16120c; }
-    .yx-wa { color: #e5c675; border: 1px solid #786748; }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding: 0 4px;
+      font-size: clamp(14px, 4vw, 17px);
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #a5f3fc;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
 
-    .card { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.13); --c-border: rgba(56, 189, 248, 0.35); background: linear-gradient(150deg, var(--c-tint), #17130d 85%); border: 1px solid var(--c-border); border-radius: 18px; padding: 18px 15px; text-decoration: none; display: flex; flex-direction: column; justify-content: center; min-height: 142px; transition: transform 0.2s, border-color 0.2s; }
-    .card:hover { border-color: var(--c-accent); transform: translateY(-4px); }
-    .card-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--c-tint); border: 1px solid var(--c-border); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px; }
-    .card-title { color: #fff; font-size: 17.5px; font-weight: 700; margin-bottom: 5px; }
-    .card:hover .card-title { color: var(--c-accent); }
-    .card-subtitle { color: #b5afa6; font-size: 13.5px; line-height: 1.3; }
+    .progress-track {
+      width: 100%;
+      height: 20px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      border-radius: 50px;
+      padding: 3px;
+      overflow: hidden;
+    }
 
-    .c-blue { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.13); --c-border: rgba(56, 189, 248, 0.35); }
-    .c-emerald { --c-accent: #34d399; --c-tint: rgba(52, 211, 153, 0.13); --c-border: rgba(52, 211, 153, 0.35); }
-    .c-amber { --c-accent: #fbbf24; --c-tint: rgba(251, 191, 36, 0.13); --c-border: rgba(251, 191, 36, 0.35); }
-    .c-purple { --c-accent: #c084fc; --c-tint: rgba(192, 132, 252, 0.13); --c-border: rgba(192, 132, 252, 0.35); }
-    .c-rose { --c-accent: #fb7185; --c-tint: rgba(251, 113, 133, 0.13); --c-border: rgba(251, 113, 133, 0.35); }
-    .c-orange { --c-accent: #fb923c; --c-tint: rgba(251, 146, 60, 0.13); --c-border: rgba(251, 146, 60, 0.35); }
-    .c-teal { --c-accent: #2dd4bf; --c-tint: rgba(45, 212, 191, 0.13); --c-border: rgba(45, 212, 191, 0.35); }
-    .c-indigo { --c-accent: #818cf8; --c-tint: rgba(129, 140, 248, 0.13); --c-border: rgba(129, 140, 248, 0.35); }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #06b6d4, #38bdf8, #818cf8, #e0e7ff);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.85);
+      position: relative;
+      transition: width 0.04s linear;
+    }
 
-    .no-results { text-align: center; color: #a8a298; padding: 28px 10px; display: none; font-size: 15px; }
-    .footer-watermark { margin-top: 20px; padding-top: 18px; border-top: 1px solid #2b2419; text-align: center; width: 100%; }
-    .made-by-line { color: #a8a298; font-size: 14.5px; margin-bottom: 4px; }
-    .heart-beat { display: inline-block; animation: heartPulse 1.3s infinite; }
-    .author-name { color: #e5c675; font-size: 17px; font-weight: 700; }
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #ffffff, 0 0 20px #38bdf8;
+    }
 
-    @keyframes rainbowFlow { 0% { background-position: 0% center; } 100% { background-position: 250% center; } }
-    @keyframes heartPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+    .loader-name-block {
+      width: 100%;
+      max-width: 92vw;
+    }
+
+    .rainbow-name {
+      font-size: clamp(24px, 7.5vw, 32px);
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      background: linear-gradient(90deg, #ff0055, #ff8800, #ffee00, #00ff77, #00ccff, #aa00ff, #ff0055);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rainbowFlow 1.8s linear infinite;
+    }
+
+    .rainbow-role {
+      font-size: clamp(12px, 3.6vw, 15px);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      color: #94a3b8;
+    }
+
+    /* ================= MAIN CONTAINER & SEARCH BAR ================= */
+    .container {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .search-wrapper {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(28, 23, 15, 0.94);
+      border: 1.5px solid #6b5a3e;
+      border-radius: 50px;
+      padding: 14px 44px;
+      color: #ffffff;
+      font-size: 15.5px;
+      outline: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .search-input:focus {
+      border-color: #e5c675;
+      box-shadow: 0 0 16px rgba(229, 198, 117, 0.28);
+    }
+
+    .search-emoji {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 17px;
+      pointer-events: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(229, 198, 117, 0.25);
+      border: none;
+      color: #e5c675;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= SECTIONS & GRID ================= */
+    .category-section {
+      margin-bottom: 28px;
+      width: 100%;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #e6d3a3;
+      font-size: 21px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .sparkle-icon {
+      width: 21px;
+      height: 21px;
+      fill: #e6d3a3;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      width: 100%;
+    }
+        /* ================= BUSINESS SHOP CARDS ================= */
+    .shop-hero-card {
+      grid-column: span 2;
+      position: relative;
+      background: linear-gradient(145deg, #211b12, #17130c);
+      border: 1px solid #6b5a3e;
+      border-radius: 18px;
+      padding: 18px 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .shop-hero-card:hover {
+      border-color: #e5c675;
+      transform: translateY(-3px);
+    }
+
+    .yx-title {
+      color: #e5c675;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .yx-address {
+      color: #d6d2cc;
+      font-size: 14px;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+
+    .yx-phone {
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .yx-btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .yx-btn {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 50px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .yx-call {
+      background: #e5c675;
+      color: #16120c;
+    }
+
+    .yx-wa {
+      color: #e5c675;
+      border: 1px solid #786748;
+    }
+
+    /* ================= SERVICE & TOOL CARDS ================= */
+    .card {
+      --c-accent: #38bdf8;
+      --c-tint: rgba(56, 189, 248, 0.13);
+      --c-border: rgba(56, 189, 248, 0.35);
+      background: linear-gradient(150deg, var(--c-tint), #17130d 85%);
+      border: 1px solid var(--c-border);
+      border-radius: 18px;
+      padding: 18px 15px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 142px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--c-accent);
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--c-tint);
+      border: 1px solid var(--c-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      color: #ffffff;
+      font-size: 17.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .card:hover .card-title {
+      color: var(--c-accent);
+    }
+
+    .card-subtitle {
+      color: #b5afa6;
+      font-size: 13.5px;
+      line-height: 1.3;
+    }
+
+    /* ================= CARD COLOR THEMES ================= */
+    .c-blue    { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.13);  --c-border: rgba(56, 189, 248, 0.35); }
+    .c-emerald { --c-accent: #34d399; --c-tint: rgba(52, 211, 153, 0.13);  --c-border: rgba(52, 211, 153, 0.35); }
+    .c-amber   { --c-accent: #fbbf24; --c-tint: rgba(251, 191, 36, 0.13);  --c-border: rgba(251, 191, 36, 0.35); }
+    .c-purple  { --c-accent: #c084fc; --c-tint: rgba(192, 132, 252, 0.13); --c-border: rgba(192, 132, 252, 0.35); }
+    .c-rose    { --c-accent: #fb7185; --c-tint: rgba(251, 113, 133, 0.13); --c-border: rgba(251, 113, 133, 0.35); }
+    .c-orange  { --c-accent: #fb923c; --c-tint: rgba(251, 146, 60, 0.13);  --c-border: rgba(251, 146, 60, 0.35); }
+    .c-teal    { --c-accent: #2dd4bf; --c-tint: rgba(45, 212, 191, 0.13);  --c-border: rgba(45, 212, 191, 0.35); }
+    .c-indigo  { --c-accent: #818cf8; --c-tint: rgba(129, 140, 248, 0.13); --c-border: rgba(129, 140, 248, 0.35); }
+
+    /* ================= FOOTER & ANIMATIONS ================= */
+    .no-results {
+      text-align: center;
+      color: #a8a298;
+      padding: 28px 10px;
+      display: none;
+      font-size: 15px;
+    }
+
+    .footer-watermark {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #2b2419;
+      text-align: center;
+      width: 100%;
+    }
+
+    .made-by-line {
+      color: #a8a298;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+
+    .heart-beat {
+      display: inline-block;
+      animation: heartPulse 1.3s infinite;
+    }
+
+    .author-name {
+      color: #e5c675;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    @keyframes rainbowFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 250% center; }
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
   </style>
 </head>
 <body>
+
+  <!-- ================= LOADING OVERLAY ================= -->
   <div id="custom-loader">
     <div class="progress-box">
       <div class="progress-header">
@@ -91,13 +412,17 @@
     </div>
   </div>
 
+  <!-- ================= MAIN PAGE CONTENT ================= -->
   <div class="container">
+
+    <!-- Search Bar -->
     <div class="search-wrapper">
       <span class="search-emoji">🔍</span>
       <input type="text" id="serviceSearch" class="search-input" placeholder="Search services, PDF or photo tools... ✨" onkeyup="filterServices()">
       <button id="clearBtn" class="clear-btn" onclick="clearSearch()">✕</button>
     </div>
 
+    <!-- Section 1: Quick Services -->
     <div class="category-section">
       <div class="section-header">
         <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
@@ -126,7 +451,7 @@
         </a>
       </div>
     </div>
-
+        <!-- Section 2: Business Details -->
     <div class="category-section">
       <div class="section-header">
         <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
@@ -170,7 +495,9 @@
         </div>
       </div>
     </div>
-        <div class="category-section">
+
+    <!-- Section 3: PDF Tools -->
+    <div class="category-section">
       <div class="section-header">
         <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
         <span>PDF Tools</span>
@@ -214,6 +541,7 @@
       </div>
     </div>
 
+    <!-- Section 4: Photo Tools -->
     <div class="category-section">
       <div class="section-header">
         <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
@@ -248,6 +576,7 @@
       </div>
     </div>
 
+    <!-- Empty Search Message & Footer -->
     <div id="noResults" class="no-results">😕 No matching services or tools found.</div>
 
     <div class="footer-watermark">
@@ -256,75 +585,97 @@
     </div>
   </div>
 
+  <!-- ================= JAVASCRIPT (TIMER & SEARCH) ================= -->
   <script>
+    // 1. CHANGE ANIMATION TIMER HERE (1000 = 1 second, 500 = 0.5 seconds)
+    const LOADING_DURATION = 1000;
+
+    // Get elements from the page
     const loader = document.getElementById('custom-loader');
     const progressFill = document.getElementById('progress-fill');
     const progressPercent = document.getElementById('progress-percent');
-    let progressTimer = null;
+    const clickableLinks = document.querySelectorAll('.link-anim');
+    let timer = null;
 
-    document.querySelectorAll('.link-anim').forEach(link => {
-      link.addEventListener('click', function(e) {
-        e.preventDefault();
-        const targetUrl = this.href;
-        clearInterval(progressTimer);
-        let pct = 0;
+    // Start loading animation when any link with "link-anim" is clicked
+    clickableLinks.forEach(function(link) {
+      link.addEventListener('click', function(event) {
+        event.preventDefault(); // Stop immediate page jump
+        const destinationUrl = this.href;
+
+        // Reset progress bar to 0%
+        clearInterval(timer);
+        let percent = 0;
         progressFill.style.width = '0%';
         progressPercent.innerText = '0%';
-        loader.classList.add('active');
+        loader.classList.add('active'); // Show loader screen
 
-        progressTimer = setInterval(() => {
-          pct += 2;
-          if (pct >= 100) {
-            pct = 100;
-            progressFill.style.width = '100%';
-            progressPercent.innerText = '100%';
-            clearInterval(progressTimer);
-            setTimeout(() => { window.location.href = targetUrl; }, 60);
-          } else {
-            progressFill.style.width = pct + '%';
-            progressPercent.innerText = pct + '%';
+        // Calculate speed so 0% to 100% takes exactly LOADING_DURATION
+        const stepTime = LOADING_DURATION / 100;
+
+        timer = setInterval(function() {
+          percent = percent + 1;
+          progressFill.style.width = percent + '%';
+          progressPercent.innerText = percent + '%';
+
+          // When 100% is reached, stop timer and open the link
+          if (percent >= 100) {
+            clearInterval(timer);
+            window.location.href = destinationUrl;
           }
-        }, 40);
+        }, stepTime);
       });
     });
 
-    window.addEventListener('pageshow', () => {
-      clearInterval(progressTimer);
+    // Hide loader automatically if user presses the browser "Back" button
+    window.addEventListener('pageshow', function() {
+      clearInterval(timer);
       loader.classList.remove('active');
       progressFill.style.width = '0%';
       progressPercent.innerText = '0%';
     });
 
+    // Search filter function
     function filterServices() {
-      const query = document.getElementById('serviceSearch').value.toLowerCase().trim();
+      const searchText = document.getElementById('serviceSearch').value.toLowerCase().trim();
       const clearBtn = document.getElementById('clearBtn');
       const sections = document.querySelectorAll('.category-section');
       const noResults = document.getElementById('noResults');
-      let totalVisible = 0;
-      clearBtn.style.display = query.length > 0 ? 'flex' : 'none';
+      let matchCount = 0;
 
-      sections.forEach(section => {
-        const items = section.querySelectorAll('.searchable');
+      // Show or hide the 'X' clear button
+      clearBtn.style.display = searchText.length > 0 ? 'flex' : 'none';
+
+      // Check each section and card
+      sections.forEach(function(section) {
+        const cards = section.querySelectorAll('.searchable');
         let sectionHasMatch = false;
-        items.forEach(item => {
-          if (item.innerText.toLowerCase().includes(query)) {
-            item.style.display = 'flex';
+
+        cards.forEach(function(card) {
+          const cardText = card.innerText.toLowerCase();
+          if (cardText.includes(searchText)) {
+            card.style.display = 'flex';
             sectionHasMatch = true;
-            totalVisible++;
+            matchCount++;
           } else {
-            item.style.display = 'none';
+            card.style.display = 'none';
           }
         });
+
+        // Hide section title if no cards inside it match
         section.style.display = sectionHasMatch ? 'block' : 'none';
       });
-      noResults.style.display = totalVisible === 0 ? 'block' : 'none';
+
+      // Show "No results" message if nothing matched
+      noResults.style.display = matchCount === 0 ? 'block' : 'none';
     }
 
+    // Clear search box when 'X' is clicked
     function clearSearch() {
-      const input = document.getElementById('serviceSearch');
-      input.value = '';
+      const searchInput = document.getElementById('serviceSearch');
+      searchInput.value = '';
       filterServices();
-      input.focus();
+      searchInput.focus();
     }
   </script>
 </body>
