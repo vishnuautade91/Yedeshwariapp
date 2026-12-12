@@ -7,169 +7,74 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     html, body { width: 100%; overflow-x: hidden; background: #141008; color: #fff; }
-    body { display: flex; justify-content: center; padding: 16px 14px 48px; min-height: 100vh; }
+    body { display: flex; justify-content: center; padding: 18px 16px 44px; min-height: 100dvh; }
 
-    /* Live Percentage Loading Animation (Active While Page Loads) */
     #custom-loader {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
+      position: fixed; inset: 0; width: 100%; height: 100%; min-height: 100dvh;
       background: radial-gradient(circle at 50% 48%, #111c2b 0%, #090d14 78%);
-      z-index: 99999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+      z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 20px; opacity: 0; visibility: hidden; pointer-events: none;
       transition: opacity 0.2s ease, visibility 0.2s ease;
     }
-    #custom-loader.active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
+    #custom-loader.active { opacity: 1; visibility: visible; pointer-events: auto; }
+    .progress-box { width: 100%; max-width: min(340px, 88vw); margin-bottom: 20px; }
+    .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 4px; font-size: clamp(14px, 4vw, 17px); font-weight: 800; letter-spacing: 1.5px; color: #a5f3fc; text-shadow: 0 0 12px rgba(56, 189, 248, 0.7); }
+    .progress-track { width: 100%; height: 20px; background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(148, 163, 184, 0.28); border-radius: 50px; padding: 3px; overflow: hidden; }
+    .progress-fill { width: 0%; height: 100%; border-radius: 50px; background: linear-gradient(90deg, #06b6d4, #38bdf8, #818cf8, #e0e7ff); box-shadow: 0 0 16px rgba(56, 189, 248, 0.85); position: relative; transition: width 0.04s linear; }
+    .progress-fill::after { content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; background: #fff; border-radius: 50%; box-shadow: 0 0 12px #fff, 0 0 20px #38bdf8; }
+    .loader-name-block { width: 100%; max-width: 92vw; }
+    .rainbow-name { font-size: clamp(24px, 7.5vw, 32px); font-weight: 900; letter-spacing: 1.2px; background: linear-gradient(90deg, #ff0055, #ff8800, #ffee00, #00ff77, #00ccff, #aa00ff, #ff0055); background-size: 250% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: rainbowFlow 1.8s linear infinite; }
+    .rainbow-role { font-size: clamp(12px, 3.6vw, 15px); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; color: #94a3b8; }
 
-    /* Balanced Spacing for App's Yellow Spinner */
-    .progress-box {
-      width: 100%;
-      max-width: 360px;
-      margin-bottom: 72px;
-      animation: slideDownFade 0.35s ease-out;
-    }
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      padding: 0 6px;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: #a5f3fc;
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
-    }
-    .progress-track {
-      width: 100%;
-      height: 22px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1.5px solid rgba(148, 163, 184, 0.28);
-      border-radius: 50px;
-      padding: 3px;
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(56, 189, 248, 0.15);
-      overflow: hidden;
-    }
-    .progress-fill {
-      width: 0%;
-      height: 100%;
-      border-radius: 50px;
-      background: linear-gradient(90deg, #06b6d4 0%, #38bdf8 50%, #818cf8 85%, #e0e7ff 100%);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.85);
-      position: relative;
-      transition: width 0.12s ease-out;
-    }
-    .progress-fill::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 14px;
-      height: 14px;
-      background: #ffffff;
-      border-radius: 50%;
-      box-shadow: 0 0 12px #ffffff, 0 0 20px #38bdf8;
-    }
+    .container { width: 100%; max-width: 460px; display: flex; flex-direction: column; }
+    .search-wrapper { position: sticky; top: 10px; z-index: 100; margin-bottom: 20px; width: 100%; }
+    .search-input { width: 100%; background: rgba(28, 23, 15, 0.94); border: 1.5px solid #6b5a3e; border-radius: 50px; padding: 14px 44px; color: #fff; font-size: 15.5px; outline: none; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
+    .search-input:focus { border-color: #e5c675; box-shadow: 0 0 16px rgba(229, 198, 117, 0.28); }
+    .search-emoji { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 17px; pointer-events: none; }
+    .clear-btn { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: rgba(229, 198, 117, 0.25); border: none; color: #e5c675; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; font-weight: bold; cursor: pointer; display: none; align-items: center; justify-content: center; }
 
-    /* Name Block */
-    .loader-name-block {
-      animation: slideUpFade 0.35s ease-out;
-    }
-    .rainbow-name {
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      background: linear-gradient(90deg, #ff0055, #ff8800, #ffee00, #00ff77, #00ccff, #aa00ff, #ff0055);
-      background-size: 250% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: rainbowFlow 1.8s linear infinite;
-    }
-    .rainbow-role {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      margin-top: 6px;
-      color: #94a3b8;
-    }
-
-    /* Fit Screen Container */
-    .container { width: 100%; max-width: 500px; display: flex; flex-direction: column; }
-
-    /* Sticky Search Bar */
-    .search-wrapper { position: sticky; top: 10px; z-index: 100; margin-bottom: 22px; width: 100%; }
-    .search-input { width: 100%; background: rgba(26, 21, 14, 0.95); backdrop-filter: blur(12px); border: 1.5px solid #6b5a3e; border-radius: 50px; padding: 15px 46px; color: #fff; font-size: 16px; outline: none; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); }
-    .search-input:focus { border-color: #e5c675; box-shadow: 0 0 18px rgba(229, 198, 117, 0.3); }
-    .search-emoji { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 18px; pointer-events: none; }
-    .clear-btn { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: rgba(229, 198, 117, 0.25); border: none; color: #e5c675; width: 28px; height: 28px; border-radius: 50%; font-size: 14px; font-weight: bold; cursor: pointer; display: none; align-items: center; justify-content: center; }
-
-    /* Large Headings */
-    .category-section { margin-bottom: 30px; width: 100%; }
-    .section-header { display: flex; align-items: center; gap: 10px; color: #e6d3a3; font-size: 22px; font-weight: 700; margin-bottom: 16px; }
-    .section-header::after { content: ""; flex: 1; height: 1.5px; background: linear-gradient(90deg, rgba(230, 211, 163, 0.45), transparent); }
-    .sparkle-icon { width: 22px; height: 22px; fill: #e6d3a3; animation: spinStar 4s infinite ease-in-out; flex-shrink: 0; }
-
+    .category-section { margin-bottom: 28px; width: 100%; }
+    .section-header { display: flex; align-items: center; gap: 8px; color: #e6d3a3; font-size: 21px; font-weight: 600; margin-bottom: 16px; }
+    .sparkle-icon { width: 21px; height: 21px; fill: #e6d3a3; }
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 100%; }
 
-    /* 3 Office Cards */
-    .shop-hero-card { grid-column: span 2; position: relative; background: linear-gradient(145deg, #211b12, #17130c); border: 1.5px solid #6b5a3e; border-radius: 20px; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; animation: flipRise 0.6s ease-out forwards; transition: transform 0.25s, border-color 0.25s; }
+    .shop-hero-card { grid-column: span 2; position: relative; background: linear-gradient(145deg, #211b12, #17130c); border: 1px solid #6b5a3e; border-radius: 18px; padding: 18px 16px; overflow: hidden; display: flex; flex-direction: column; gap: 12px; transition: transform 0.25s, border-color 0.25s; }
     .shop-hero-card:hover { border-color: #e5c675; transform: translateY(-3px); }
-    .yx-title { color: #e5c675; font-size: 20px; font-weight: 800; margin-bottom: 6px; line-height: 1.3; }
-    .yx-address { color: #e2dfd9; font-size: 14.5px; line-height: 1.45; margin-bottom: 6px; }
-    .yx-phone { color: #fff; font-size: 15.5px; font-weight: 700; }
-    .yx-btn-row { display: flex; gap: 10px; margin-top: 4px; }
-    .yx-btn { flex: 1; padding: 12px 14px; border-radius: 50px; font-size: 15px; font-weight: 800; text-decoration: none; text-align: center; transition: transform 0.2s; }
+    .yx-title { color: #e5c675; font-size: 19px; font-weight: 700; margin-bottom: 5px; }
+    .yx-address { color: #d6d2cc; font-size: 14px; line-height: 1.4; margin-bottom: 5px; }
+    .yx-phone { color: #fff; font-size: 15px; font-weight: 600; }
+    .yx-btn-row { display: flex; gap: 10px; margin-top: 2px; }
+    .yx-btn { flex: 1; padding: 11px 14px; border-radius: 50px; font-size: 14.5px; font-weight: 700; text-decoration: none; text-align: center; }
     .yx-call { background: #e5c675; color: #16120c; }
-    .yx-wa { color: #e5c675; border: 1.5px solid #786748; }
-    .yx-btn:active { transform: scale(0.96); }
+    .yx-wa { color: #e5c675; border: 1px solid #786748; }
 
-    /* Multi-Color Service & Tool Cards */
-    .card { --c-main: #38bdf8; --c-bg: rgba(56, 189, 248, 0.14); --c-border: rgba(56, 189, 248, 0.35); position: relative; overflow: hidden; background: linear-gradient(155deg, var(--c-bg), #15120d 85%); border: 1.5px solid var(--c-border); border-radius: 20px; padding: 18px 15px; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; min-height: 152px; animation: flipRise 0.6s ease-out forwards; transition: transform 0.25s, border-color 0.25s; }
-    .theme-blue { --c-main: #38bdf8; --c-bg: rgba(56, 189, 248, 0.14); --c-border: rgba(56, 189, 248, 0.35); }
-    .theme-emerald { --c-main: #34d399; --c-bg: rgba(52, 211, 153, 0.14); --c-border: rgba(52, 211, 153, 0.35); }
-    .theme-red { --c-main: #fb7185; --c-bg: rgba(251, 113, 133, 0.14); --c-border: rgba(251, 113, 133, 0.35); }
-    .theme-orange { --c-main: #fb923c; --c-bg: rgba(251, 146, 60, 0.14); --c-border: rgba(251, 146, 60, 0.35); }
-    .theme-purple { --c-main: #c084fc; --c-bg: rgba(192, 132, 252, 0.14); --c-border: rgba(192, 132, 252, 0.35); }
-    .theme-amber { --c-main: #fbbf24; --c-bg: rgba(251, 191, 36, 0.14); --c-border: rgba(251, 191, 36, 0.35); }
-    .theme-teal { --c-main: #2dd4bf; --c-bg: rgba(45, 212, 191, 0.14); --c-border: rgba(45, 212, 191, 0.35); }
-    .theme-indigo { --c-main: #818cf8; --c-bg: rgba(129, 140, 248, 0.14); --c-border: rgba(129, 140, 248, 0.35); }
-    .card:hover { border-color: var(--c-main); transform: translateY(-5px); }
-    .card:active { transform: scale(0.96); }
-    .card-icon-wrap { width: 50px; height: 50px; border-radius: 14px; background: var(--c-bg); border: 1px solid var(--c-border); display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 14px; }
-    .card-title { color: #fff; font-size: 18px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-    .card-subtitle { color: #c7c2b8; font-size: 14px; line-height: 1.35; }
+    .card { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.13); --c-border: rgba(56, 189, 248, 0.35); background: linear-gradient(150deg, var(--c-tint), #17130d 85%); border: 1px solid var(--c-border); border-radius: 18px; padding: 18px 15px; text-decoration: none; display: flex; flex-direction: column; justify-content: center; min-height: 142px; transition: transform 0.2s, border-color 0.2s; }
+    .card:hover { border-color: var(--c-accent); transform: translateY(-4px); }
+    .card-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--c-tint); border: 1px solid var(--c-border); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px; }
+    .card-title { color: #fff; font-size: 17.5px; font-weight: 700; margin-bottom: 5px; }
+    .card:hover .card-title { color: var(--c-accent); }
+    .card-subtitle { color: #b5afa6; font-size: 13.5px; line-height: 1.3; }
 
-    .no-results { text-align: center; color: #a8a298; padding: 30px 10px; display: none; font-size: 16px; }
-    .footer-watermark { margin-top: 20px; padding-top: 20px; border-top: 1px solid #2b2419; text-align: center; width: 100%; }
-    .made-by-line { color: #b4afa6; font-size: 15px; margin-bottom: 5px; }
+    .c-blue { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.13); --c-border: rgba(56, 189, 248, 0.35); }
+    .c-emerald { --c-accent: #34d399; --c-tint: rgba(52, 211, 153, 0.13); --c-border: rgba(52, 211, 153, 0.35); }
+    .c-amber { --c-accent: #fbbf24; --c-tint: rgba(251, 191, 36, 0.13); --c-border: rgba(251, 191, 36, 0.35); }
+    .c-purple { --c-accent: #c084fc; --c-tint: rgba(192, 132, 252, 0.13); --c-border: rgba(192, 132, 252, 0.35); }
+    .c-rose { --c-accent: #fb7185; --c-tint: rgba(251, 113, 133, 0.13); --c-border: rgba(251, 113, 133, 0.35); }
+    .c-orange { --c-accent: #fb923c; --c-tint: rgba(251, 146, 60, 0.13); --c-border: rgba(251, 146, 60, 0.35); }
+    .c-teal { --c-accent: #2dd4bf; --c-tint: rgba(45, 212, 191, 0.13); --c-border: rgba(45, 212, 191, 0.35); }
+    .c-indigo { --c-accent: #818cf8; --c-tint: rgba(129, 140, 248, 0.13); --c-border: rgba(129, 140, 248, 0.35); }
+
+    .no-results { text-align: center; color: #a8a298; padding: 28px 10px; display: none; font-size: 15px; }
+    .footer-watermark { margin-top: 20px; padding-top: 18px; border-top: 1px solid #2b2419; text-align: center; width: 100%; }
+    .made-by-line { color: #a8a298; font-size: 14.5px; margin-bottom: 4px; }
     .heart-beat { display: inline-block; animation: heartPulse 1.3s infinite; }
-    .author-name { color: #e5c675; font-size: 18px; font-weight: 800; }
+    .author-name { color: #e5c675; font-size: 17px; font-weight: 700; }
 
-    @keyframes slideDownFade { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes slideUpFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes rainbowFlow { 0% { background-position: 0% center; } 100% { background-position: 250% center; } }
-    @keyframes spinStar { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.2) rotate(180deg); } }
-    @keyframes flipRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes heartPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.28); } }
+    @keyframes heartPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
   </style>
 </head>
 <body>
-  <!-- Live Percentage Progress Bar Loader -->
   <div id="custom-loader">
     <div class="progress-box">
       <div class="progress-header">
@@ -180,7 +85,6 @@
         <div id="progress-fill" class="progress-fill"></div>
       </div>
     </div>
-
     <div class="loader-name-block">
       <div class="rainbow-name">Vishnu Autade</div>
       <div class="rainbow-role">Software Engineer</div>
@@ -190,7 +94,7 @@
   <div class="container">
     <div class="search-wrapper">
       <span class="search-emoji">🔍</span>
-      <input type="text" id="serviceSearch" class="search-input" placeholder="Search PAN, Xerox, PDF, Photo... ✨" onkeyup="filterServices()">
+      <input type="text" id="serviceSearch" class="search-input" placeholder="Search services, PDF or photo tools... ✨" onkeyup="filterServices()">
       <button id="clearBtn" class="clear-btn" onclick="clearSearch()">✕</button>
     </div>
 
@@ -200,21 +104,25 @@
         <span>Quick Services</span>
       </div>
       <div class="grid">
-        <a href="https://youtube.com" class="card theme-blue searchable link-anim">
-          <div class="card-icon-wrap">🪪</div>
-          <div><div class="card-title">PAN Card</div><div class="card-subtitle">New & correction</div></div>
+        <a href="https://youtube.com" class="card c-blue searchable link-anim">
+          <div class="card-icon">🪪</div>
+          <div class="card-title">PAN Card</div>
+          <div class="card-subtitle">New & correction</div>
         </a>
-        <a href="https://youtube.com" class="card theme-emerald searchable link-anim">
-          <div class="card-icon-wrap">🖨️</div>
-          <div><div class="card-title">Xerox & Print</div><div class="card-subtitle">Print, scan, lamination</div></div>
+        <a href="https://youtube.com" class="card c-emerald searchable link-anim">
+          <div class="card-icon">🖨️</div>
+          <div class="card-title">Xerox & Print</div>
+          <div class="card-subtitle">Print, scan, lamination</div>
         </a>
-        <a href="https://youtube.com" class="card theme-amber searchable link-anim">
-          <div class="card-icon-wrap">📝</div>
-          <div><div class="card-title">Online Forms</div><div class="card-subtitle">Exam & govt applications</div></div>
+        <a href="https://youtube.com" class="card c-amber searchable link-anim">
+          <div class="card-icon">📝</div>
+          <div class="card-title">Online Forms</div>
+          <div class="card-subtitle">Exam & govt applications</div>
         </a>
-        <a href="https://youtube.com" class="card theme-purple searchable link-anim">
-          <div class="card-icon-wrap">🏛️</div>
-          <div><div class="card-title">Aadhaar & E-Seva</div><div class="card-subtitle">Certificates & update</div></div>
+        <a href="https://youtube.com" class="card c-purple searchable link-anim">
+          <div class="card-icon">🏛️</div>
+          <div class="card-title">Aadhaar & E-Seva</div>
+          <div class="card-subtitle">Certificates & update</div>
         </a>
       </div>
     </div>
@@ -222,7 +130,7 @@
     <div class="category-section">
       <div class="section-header">
         <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-        <span>Office Details</span>
+        <span>Business Details</span>
       </div>
       <div class="grid">
         <div class="shop-hero-card searchable">
@@ -268,33 +176,40 @@
         <span>PDF Tools</span>
       </div>
       <div class="grid">
-        <a href="https://ilovepdf.com" class="card theme-red searchable link-anim">
-          <div class="card-icon-wrap">📑</div>
-          <div><div class="card-title">PDF Merge</div><div class="card-subtitle">Combine multiple PDFs</div></div>
+        <a href="https://ilovepdf.com" class="card c-rose searchable link-anim">
+          <div class="card-icon">📑</div>
+          <div class="card-title">PDF Merge</div>
+          <div class="card-subtitle">Combine multiple PDFs</div>
         </a>
-        <a href="https://ilovepdf.com" class="card theme-orange searchable link-anim">
-          <div class="card-icon-wrap">✂️</div>
-          <div><div class="card-title">PDF Split</div><div class="card-subtitle">Extract PDF pages</div></div>
+        <a href="https://ilovepdf.com" class="card c-orange searchable link-anim">
+          <div class="card-icon">✂️</div>
+          <div class="card-title">PDF Split</div>
+          <div class="card-subtitle">Extract PDF pages</div>
         </a>
-        <a href="https://ilovepdf.com" class="card theme-emerald searchable link-anim">
-          <div class="card-icon-wrap">🗜️</div>
-          <div><div class="card-title">PDF Compress</div><div class="card-subtitle">Reduce PDF file size</div></div>
+        <a href="https://ilovepdf.com" class="card c-emerald searchable link-anim">
+          <div class="card-icon">🗜️</div>
+          <div class="card-title">PDF Compress</div>
+          <div class="card-subtitle">Reduce PDF file size</div>
         </a>
-        <a href="https://ilovepdf.com" class="card theme-amber searchable link-anim">
-          <div class="card-icon-wrap">🖼️</div>
-          <div><div class="card-title">Image to PDF</div><div class="card-subtitle">JPG, PNG to PDF</div></div>
+        <a href="https://ilovepdf.com" class="card c-amber searchable link-anim">
+          <div class="card-icon">🖼️</div>
+          <div class="card-title">Image to PDF</div>
+          <div class="card-subtitle">JPG, PNG to PDF</div>
         </a>
-        <a href="https://ilovepdf.com" class="card theme-purple searchable link-anim">
-          <div class="card-icon-wrap">📸</div>
-          <div><div class="card-title">PDF to Image</div><div class="card-subtitle">Save pages as JPG</div></div>
+        <a href="https://ilovepdf.com" class="card c-purple searchable link-anim">
+          <div class="card-icon">📸</div>
+          <div class="card-title">PDF to Image</div>
+          <div class="card-subtitle">Save pages as JPG</div>
         </a>
-        <a href="https://ilovepdf.com" class="card theme-blue searchable link-anim">
-          <div class="card-icon-wrap">📝</div>
-          <div><div class="card-title">PDF to Word</div><div class="card-subtitle">Convert PDF to DOCX</div></div>
+        <a href="https://ilovepdf.com" class="card c-blue searchable link-anim">
+          <div class="card-icon">📝</div>
+          <div class="card-title">PDF to Word</div>
+          <div class="card-subtitle">Convert PDF to DOCX</div>
         </a>
-        <a href="https://ilovepdf.com" class="card theme-teal searchable link-anim">
-          <div class="card-icon-wrap">📱</div>
-          <div><div class="card-title">PDF Scanner</div><div class="card-subtitle">Scan docs to PDF</div></div>
+        <a href="https://ilovepdf.com" class="card c-teal searchable link-anim">
+          <div class="card-icon">📱</div>
+          <div class="card-title">PDF Scanner</div>
+          <div class="card-subtitle">Scan docs to PDF</div>
         </a>
       </div>
     </div>
@@ -305,25 +220,30 @@
         <span>Photo Tools</span>
       </div>
       <div class="grid">
-        <a href="https://iloveimg.com" class="card theme-indigo searchable link-anim">
-          <div class="card-icon-wrap">📐</div>
-          <div><div class="card-title">Photo Resize</div><div class="card-subtitle">Change width & height</div></div>
+        <a href="https://iloveimg.com" class="card c-indigo searchable link-anim">
+          <div class="card-icon">📐</div>
+          <div class="card-title">Photo Resize</div>
+          <div class="card-subtitle">Change width & height</div>
         </a>
-        <a href="https://iloveimg.com" class="card theme-teal searchable link-anim">
-          <div class="card-icon-wrap">📉</div>
-          <div><div class="card-title">Photo Compress (KB)</div><div class="card-subtitle">Reduce size for forms</div></div>
+        <a href="https://iloveimg.com" class="card c-teal searchable link-anim">
+          <div class="card-icon">📉</div>
+          <div class="card-title">Photo Compress (KB)</div>
+          <div class="card-subtitle">Reduce size for forms</div>
         </a>
-        <a href="https://cutout.pro" class="card theme-blue searchable link-anim">
-          <div class="card-icon-wrap">🪪</div>
-          <div><div class="card-title">Passport Size Photo</div><div class="card-subtitle">Passport photo maker</div></div>
+        <a href="https://cutout.pro" class="card c-blue searchable link-anim">
+          <div class="card-icon">🪪</div>
+          <div class="card-title">Passport Size Photo</div>
+          <div class="card-subtitle">Passport photo maker</div>
         </a>
-        <a href="https://imresizer.com" class="card theme-amber searchable link-anim">
-          <div class="card-icon-wrap">✍️</div>
-          <div><div class="card-title">Signature Resize</div><div class="card-subtitle">Resize sign for online forms</div></div>
+        <a href="https://imresizer.com" class="card c-amber searchable link-anim">
+          <div class="card-icon">✍️</div>
+          <div class="card-title">Signature Resize</div>
+          <div class="card-subtitle">Resize sign for online forms</div>
         </a>
-        <a href="https://remove.bg" class="card theme-purple searchable link-anim">
-          <div class="card-icon-wrap">🪄</div>
-          <div><div class="card-title">Background Remover</div><div class="card-subtitle">Remove photo background</div></div>
+        <a href="https://remove.bg" class="card c-purple searchable link-anim">
+          <div class="card-icon">🪄</div>
+          <div class="card-title">Background Remover</div>
+          <div class="card-subtitle">Remove photo background</div>
         </a>
       </div>
     </div>
@@ -342,36 +262,30 @@
     const progressPercent = document.getElementById('progress-percent');
     let progressTimer = null;
 
-    function startLiveProgress() {
-      clearInterval(progressTimer);
-      let pct = 1;
-      progressFill.style.width = '1%';
-      progressPercent.innerText = '1%';
-      loader.classList.add('active');
-
-      // Gradually advances up to 99% while the page is loading without blocking navigation
-      progressTimer = setInterval(() => {
-        if (pct < 99) {
-          const step = pct < 50 ? 4 : pct < 80 ? 2 : 1;
-          pct = Math.min(99, pct + step);
-          progressFill.style.width = pct + '%';
-          progressPercent.innerText = pct + '%';
-        }
-      }, 90);
-    }
-
-    // Trigger immediately on click without delaying link opening
     document.querySelectorAll('.link-anim').forEach(link => {
-      link.addEventListener('click', function() {
-        startLiveProgress();
-      });
-    });
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetUrl = this.href;
+        clearInterval(progressTimer);
+        let pct = 0;
+        progressFill.style.width = '0%';
+        progressPercent.innerText = '0%';
+        loader.classList.add('active');
 
-    // Complete to 100% and hide when page finishes unloading or user returns back
-    window.addEventListener('pagehide', () => {
-      clearInterval(progressTimer);
-      progressFill.style.width = '100%';
-      progressPercent.innerText = '100%';
+        progressTimer = setInterval(() => {
+          pct += 2;
+          if (pct >= 100) {
+            pct = 100;
+            progressFill.style.width = '100%';
+            progressPercent.innerText = '100%';
+            clearInterval(progressTimer);
+            setTimeout(() => { window.location.href = targetUrl; }, 60);
+          } else {
+            progressFill.style.width = pct + '%';
+            progressPercent.innerText = pct + '%';
+          }
+        }, 40);
+      });
     });
 
     window.addEventListener('pageshow', () => {
@@ -381,20 +295,17 @@
       progressPercent.innerText = '0%';
     });
 
-    // Live Search Filter
     function filterServices() {
       const query = document.getElementById('serviceSearch').value.toLowerCase().trim();
       const clearBtn = document.getElementById('clearBtn');
       const sections = document.querySelectorAll('.category-section');
       const noResults = document.getElementById('noResults');
       let totalVisible = 0;
-
       clearBtn.style.display = query.length > 0 ? 'flex' : 'none';
 
       sections.forEach(section => {
         const items = section.querySelectorAll('.searchable');
         let sectionHasMatch = false;
-
         items.forEach(item => {
           if (item.innerText.toLowerCase().includes(query)) {
             item.style.display = 'flex';
@@ -404,10 +315,8 @@
             item.style.display = 'none';
           }
         });
-
         section.style.display = sectionHasMatch ? 'block' : 'none';
       });
-
       noResults.style.display = totalVisible === 0 ? 'block' : 'none';
     }
 
