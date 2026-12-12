@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quick Services - Yedeshwari Xerox</title>
+  <title>Quick Services - Latur</title>
   <style>
     * {
       box-sizing: border-box;
@@ -17,13 +17,15 @@
       color: #ffffff;
       display: flex;
       justify-content: center;
-      padding: 24px 16px 48px 16px;
+      padding: 24px 16px 40px 16px;
       min-height: 100vh;
     }
 
     .container {
       width: 100%;
       max-width: 440px;
+      display: flex;
+      flex-direction: column;
     }
 
     .section-header {
@@ -50,31 +52,27 @@
       gap: 14px;
     }
 
-    /* मुख्य एकत्रित बॉक्स */
-    .combined-hero-card {
+    .shop-hero-card {
       grid-column: span 2;
       position: relative;
       background: linear-gradient(145deg, #211b12, #17130c);
       border: 1px solid #6b5a3e;
       border-radius: 18px;
-      padding: 15px 16px;
+      padding: 18px 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      opacity: 0;
-      animation: boxReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      gap: 12px;
+      animation: boxReveal 0.65s ease-out forwards;
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
-    .combined-hero-card:hover {
+    .shop-hero-card:hover {
       border-color: #e5c675;
       transform: translateY(-4px);
-      box-shadow: 0 10px 26px rgba(229, 198, 117, 0.16);
     }
 
-    /* सर्व बॉक्सेसवर चमकणारी सोनेरी प्रकाशरेषा (Shimmer) */
-    .combined-hero-card::before,
+    .shop-hero-card::before,
     .card::before {
       content: "";
       position: absolute;
@@ -82,113 +80,49 @@
       left: -130%;
       width: 60%;
       height: 100%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(229, 198, 117, 0.12),
-        transparent
-      );
+      background: linear-gradient(90deg, transparent, rgba(229, 198, 117, 0.14), transparent);
       transform: skewX(-25deg);
-      animation: shimmerSweep 5s infinite;
+      animation: shimmerSweep 4.5s infinite;
       pointer-events: none;
-    }
-
-    .profile-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-decoration: none;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #332b1e;
-      transition: opacity 0.2s ease;
-    }
-
-    .profile-strip:hover {
-      opacity: 0.85;
-    }
-
-    .profile-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .profile-avatar {
-      width: 32px;
-      height: 32px;
-      background-color: rgba(30, 120, 214, 0.15);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-    }
-
-    .profile-name {
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .profile-sub {
-      color: #a8a298;
-      font-size: 11.5px;
-    }
-
-    .profile-arrow {
-      color: #e5c675;
-      font-size: 11.5px;
-      font-weight: 600;
-      background: rgba(229, 198, 117, 0.1);
-      padding: 4px 10px;
-      border-radius: 20px;
-    }
-
-    .shop-details {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
     }
 
     .yx-title {
       color: #e5c675;
-      font-size: 16.5px;
+      font-size: 18px;
       font-weight: 700;
-      line-height: 1.25;
+      margin-bottom: 5px;
     }
 
     .yx-address {
       color: #d6d2cc;
-      font-size: 12px;
-      line-height: 1.35;
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 5px;
     }
 
     .yx-phone {
       color: #ffffff;
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 600;
-      margin-top: 2px;
     }
 
     .yx-btn-row {
       display: flex;
       gap: 10px;
-      margin-top: 4px;
+      margin-top: 2px;
       position: relative;
       z-index: 2;
     }
 
     .yx-btn {
       flex: 1;
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: 50px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       text-decoration: none;
       text-align: center;
-      white-space: nowrap;
-      transition: transform 0.25s ease, background-color 0.25s ease;
+      transition: transform 0.2s ease;
     }
 
     .yx-call {
@@ -197,24 +131,16 @@
       animation: pulseGlow 2.2s infinite;
     }
 
-    .yx-call:hover {
-      background-color: #f4da90;
-      transform: scale(1.04);
-    }
-
     .yx-wa {
       background-color: transparent;
       color: #e5c675;
       border: 1px solid #786748;
     }
 
-    .yx-wa:hover {
-      border-color: #e5c675;
-      background-color: rgba(229, 198, 117, 0.15);
+    .yx-btn:hover {
       transform: scale(1.04);
     }
 
-    /* सर्व १६ सर्व्हिस बॉक्सेसचे ॲनिमेशन */
     .card {
       position: relative;
       overflow: hidden;
@@ -227,50 +153,25 @@
       flex-direction: column;
       justify-content: center;
       min-height: 140px;
-      opacity: 0;
-      animation: boxReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+      animation: boxReveal 0.7s ease-out forwards;
+      transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
     }
 
-    /* प्रत्येक बॉक्स एकामागून एक येण्यासाठी Stagger Delay */
-    .grid > :nth-child(1)  { animation-delay: 0.05s; }
-    .grid > :nth-child(2)  { animation-delay: 0.12s; }
-    .grid > :nth-child(3)  { animation-delay: 0.18s; }
-    .grid > :nth-child(4)  { animation-delay: 0.24s; }
-    .grid > :nth-child(5)  { animation-delay: 0.30s; }
-    .grid > :nth-child(6)  { animation-delay: 0.36s; }
-    .grid > :nth-child(7)  { animation-delay: 0.42s; }
-    .grid > :nth-child(8)  { animation-delay: 0.48s; }
-    .grid > :nth-child(9)  { animation-delay: 0.54s; }
-    .grid > :nth-child(10) { animation-delay: 0.60s; }
-    .grid > :nth-child(11) { animation-delay: 0.66s; }
-    .grid > :nth-child(12) { animation-delay: 0.72s; }
-    .grid > :nth-child(13) { animation-delay: 0.78s; }
-    .grid > :nth-child(14) { animation-delay: 0.84s; }
-    .grid > :nth-child(15) { animation-delay: 0.90s; }
-    .grid > :nth-child(16) { animation-delay: 0.96s; }
-    .grid > :nth-child(17) { animation-delay: 1.02s; }
-
-    /* कार्डवर टच किंवा होव्हर केल्यावर होणारे ॲनिमेशन */
     .card:hover, .card:active {
       background-color: #262015;
       border-color: #e5c675;
-      transform: translateY(-5px) scale(1.02);
-      box-shadow: 0 10px 24px rgba(229, 198, 117, 0.16);
+      transform: translateY(-4px);
     }
 
     .card-icon {
       font-size: 32px;
       line-height: 1;
       margin-bottom: 14px;
-      display: inline-block;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.3s ease;
     }
 
-    /* कार्डवर टच केल्यावर आयकॉन थोडा बाउन्स व मोठा होईल */
-    .card:hover .card-icon,
-    .card:active .card-icon {
-      transform: scale(1.22) rotate(-6deg);
+    .card:hover .card-icon {
+      transform: scale(1.2) rotate(-6deg);
     }
 
     .card-title {
@@ -278,8 +179,6 @@
       font-size: 17px;
       font-weight: 700;
       margin-bottom: 6px;
-      letter-spacing: -0.2px;
-      transition: color 0.25s ease;
     }
 
     .card:hover .card-title {
@@ -289,47 +188,71 @@
     .card-subtitle {
       color: #a8a298;
       font-size: 13.5px;
-      font-weight: 400;
       line-height: 1.3;
     }
 
-    /* Keyframe Animations */
+    /* खालचे सेंटर वॉटरमार्क */
+    .footer-watermark {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid #2b2419;
+      text-align: center;
+      width: 100%;
+    }
+
+    .made-by-line {
+      color: #a8a298;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .heart-beat {
+      display: inline-block;
+      animation: heartPulse 1.3s infinite;
+    }
+
+    .author-name {
+      color: #e5c675;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
     @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-12px); }
+      from { opacity: 0; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes pulseStar {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.2) rotate(12deg); }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
     }
 
     @keyframes boxReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(22px) scale(0.94);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes shimmerSweep {
       0% { left: -130%; }
-      40%, 100% { left: 160%; }
+      45%, 100% { left: 160%; }
     }
 
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 0 0 rgba(229, 198, 117, 0); }
       50% { box-shadow: 0 0 14px rgba(229, 198, 117, 0.55); }
     }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <!-- Section Header -->
     <div class="section-header">
       <svg class="sparkle-icon" viewBox="0 0 24 24">
         <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
@@ -339,137 +262,119 @@
 
     <div class="grid">
 
-      <!-- एकत्रित केलेला Box 1 आणि Box 2 -->
-      <div class="combined-hero-card">
-        <a href="https://blogspot.com" target="_blank" class="profile-strip">
-          <div class="profile-left">
-            <div class="profile-avatar">👤</div>
-            <div>
-              <div class="profile-name">Vishnu Autade</div>
-              <div class="profile-sub">My Profile</div>
-            </div>
-          </div>
-          <span class="profile-arrow">Profile →</span>
-        </a>
-
-        <div class="shop-details">
+      <div class="shop-hero-card">
+        <div>
           <div class="yx-title">Yedeshwari Xerox And Multiservices</div>
           <div class="yx-address">Opposite Bank of Maharashtra, Padma Nagar, near Dayanand Gate, Latur – 413512</div>
           <div class="yx-phone">Phone: 9527019827</div>
         </div>
-
         <div class="yx-btn-row">
           <a href="tel:+919527019827" class="yx-btn yx-call">Call Shop</a>
           <a href="https://wa.me" target="_blank" class="yx-btn yx-wa">WhatsApp</a>
         </div>
       </div>
 
-      <!-- Box 3 -->
-      <a href="https://wa.me" target="_blank" class="card">
-        <div class="card-icon">💬</div>
-        <div class="card-title">WhatsApp</div>
-        <div class="card-subtitle">Send an enquiry</div>
+      <div class="shop-hero-card">
+        <div>
+          <div class="yx-title">Dhanraj Multiservices</div>
+          <div class="yx-address">Near Sushila Devi College, Kranti Nagar, Khadgaon Road, Latur – 413512</div>
+          <div class="yx-phone">Phone: 9527019827</div>
+        </div>
+        <div class="yx-btn-row">
+          <a href="tel:+919527019827" class="yx-btn yx-call">Call Shop</a>
+          <a href="https://wa.me" target="_blank" class="yx-btn yx-wa">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="shop-hero-card">
+        <div>
+          <div class="yx-title">M/S Dhanraj Construction</div>
+          <div class="yx-address">Near Sushila Devi College, Kranti Nagar, Khadgaon Road, Latur – 413512</div>
+          <div class="yx-phone">Phone: 9049350331</div>
+        </div>
+        <div class="yx-btn-row">
+          <a href="tel:+919049350331" class="yx-btn yx-call">Call Office</a>
+          <a href="https://wa.me" target="_blank" class="yx-btn yx-wa">WhatsApp</a>
+        </div>
+      </div>
+            <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">🪪</div>
+        <div class="card-title">PAN Card</div>
+        <div class="card-subtitle">New & correction</div>
       </a>
 
-      <!-- Box 4 -->
-      <a href="tel:+919527019827" class="card">
-        <div class="card-icon">📞</div>
-        <div class="card-title">Call Now</div>
-        <div class="card-subtitle">Contact directly</div>
-      </a>
-
-      <!-- Box 5 -->
       <a href="https://youtube.com" target="_blank" class="card">
         <div class="card-icon">🖨️</div>
         <div class="card-title">Xerox & Print</div>
         <div class="card-subtitle">Print, scan, lamination</div>
       </a>
 
-      <!-- Box 6 -->
-      <a href="https://youtube.com" target="_blank" class="card">
-        <div class="card-icon">🧾</div>
-        <div class="card-title">Online Services</div>
-        <div class="card-subtitle">Application assistance</div>
-      </a>
-
-      <!-- Box 7 -->
-      <a href="https://youtube.com" target="_blank" class="card">
-        <div class="card-icon">🪪</div>
-        <div class="card-title">PAN Card</div>
-        <div class="card-subtitle">New & correction</div>
-      </a>
-
-      <!-- Box 8 -->
       <a href="https://youtube.com" target="_blank" class="card">
         <div class="card-icon">🆔</div>
         <div class="card-title">Aadhaar Services</div>
         <div class="card-subtitle">Print & update help</div>
       </a>
 
-      <!-- Box 9 -->
       <a href="https://youtube.com" target="_blank" class="card">
         <div class="card-icon">📄</div>
         <div class="card-title">Certificates</div>
         <div class="card-subtitle">Income, caste, domicile</div>
       </a>
 
-      <!-- Box 10 -->
       <a href="https://youtube.com" target="_blank" class="card">
         <div class="card-icon">🗳️</div>
         <div class="card-title">Voter ID</div>
         <div class="card-subtitle">Registration & download</div>
       </a>
 
-      <!-- Box 11 -->
       <a href="https://youtube.com" target="_blank" class="card">
         <div class="card-icon">🛂</div>
         <div class="card-title">Passport</div>
         <div class="card-subtitle">Online form & slot</div>
       </a>
 
-      <!-- Box 12 -->
       <a href="https://youtube.com" target="_blank" class="card">
         <div class="card-icon">🚗</div>
         <div class="card-title">Driving License</div>
         <div class="card-subtitle">Learning & renewal</div>
       </a>
 
-      <!-- Box 13 -->
       <a href="https://youtube.com" target="_blank" class="card">
         <div class="card-icon">🌾</div>
         <div class="card-title">7/12 & 8A</div>
         <div class="card-subtitle">Digital land records</div>
       </a>
 
-      <!-- Box 14 -->
       <a href="https://youtube.com" target="_blank" class="card">
         <div class="card-icon">🎓</div>
         <div class="card-title">Exam Forms</div>
         <div class="card-subtitle">College & govt jobs</div>
       </a>
 
-      <!-- Box 15 -->
       <a href="https://youtube.com" target="_blank" class="card">
         <div class="card-icon">💡</div>
         <div class="card-title">Bill Payments</div>
         <div class="card-subtitle">Electricity & recharge</div>
       </a>
 
-      <!-- Box 16 -->
       <a href="https://youtube.com" target="_blank" class="card">
         <div class="card-icon">💸</div>
         <div class="card-title">Money Transfer</div>
         <div class="card-subtitle">DMT & AEPS banking</div>
       </a>
 
-      <!-- Box 17 -->
       <a href="https://youtube.com" target="_blank" class="card">
         <div class="card-icon">📸</div>
         <div class="card-title">Passport Photo</div>
         <div class="card-subtitle">Urgent photo print</div>
       </a>
 
-      <!-- Box 18 -->
+      <a href="https://youtube.com" target="_blank" class="card">
+        <div class="card-icon">🧾</div>
+        <div class="card-title">Online Services</div>
+        <div class="card-subtitle">Application assistance</div>
+      </a>
+
       <a href="https://youtube.com" target="_blank" class="card">
         <div class="card-icon">📍</div>
         <div class="card-title">Shop Location</div>
@@ -477,8 +382,14 @@
       </a>
 
     </div>
+
+    <!-- Center Footer Watermark -->
+    <div class="footer-watermark">
+      <div class="made-by-line">Made With <span class="heart-beat">❤️</span> India</div>
+      <div class="author-name">By Vishnu Autade</div>
+    </div>
+
   </div>
 
 </body>
 </html>
-        
