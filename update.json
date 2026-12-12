@@ -1,5 +1,5 @@
 {
-  "showUpdateBox": true,
+  "showUpdateBox": False,
   "showLaterButton": true,
   "downloadUrl": "https://github.com",
   
