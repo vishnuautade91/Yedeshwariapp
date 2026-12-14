@@ -3,38 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Quick Services - Latur</title>
+  <title>Yedeshwari Multiservices</title>
   <style>
-    /* ================= BASIC PAGE SETUP ================= */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
       width: 100%;
       overflow-x: hidden;
-      background: #141008;
+      background-color: #120e07;
       color: #ffffff;
     }
 
     body {
       display: flex;
       justify-content: center;
-      padding: 18px 16px 44px;
+      padding: 14px 16px 48px;
       min-height: 100dvh;
     }
 
-    /* ================= LOADING SCREEN ================= */
+    /* ================= CLEAN MINIMAL TOP HEADER ================= */
+    .top-brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+    }
+
+    .top-clean-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #f3efe6;
+    }
+
+    .top-brand-loc {
+      font-size: 11px;
+      font-weight: 600;
+      color: #a39e93;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    /* ================= LOADING OVERLAY ================= */
     #custom-loader {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       min-height: 100dvh;
-      background: radial-gradient(circle at 50% 48%, #111c2b 0%, #090d14 78%);
+      background: rgba(10, 12, 18, 0.9);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       z-index: 99999;
       display: flex;
       flex-direction: column;
@@ -70,14 +102,13 @@
       font-weight: 800;
       letter-spacing: 1.5px;
       color: #a5f3fc;
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
     }
 
     .progress-track {
       width: 100%;
-      height: 20px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      height: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 50px;
       padding: 3px;
       overflow: hidden;
@@ -87,34 +118,15 @@
       width: 0%;
       height: 100%;
       border-radius: 50px;
-      background: linear-gradient(90deg, #06b6d4, #38bdf8, #818cf8, #e0e7ff);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.85);
+      background: linear-gradient(90deg, #06b6d4, #38bdf8, #818cf8);
       position: relative;
       transition: width 0.04s linear;
     }
 
-    .progress-fill::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 12px;
-      height: 12px;
-      background: #ffffff;
-      border-radius: 50%;
-      box-shadow: 0 0 12px #ffffff, 0 0 20px #38bdf8;
-    }
-
-    .loader-name-block {
-      width: 100%;
-      max-width: 92vw;
-    }
-
     .rainbow-name {
-      font-size: clamp(24px, 7.5vw, 32px);
+      font-size: clamp(22px, 7vw, 28px);
       font-weight: 900;
-      letter-spacing: 1.2px;
+      letter-spacing: 0.8px;
       background: linear-gradient(90deg, #ff0055, #ff8800, #ffee00, #00ff77, #00ccff, #aa00ff, #ff0055);
       background-size: 250% auto;
       -webkit-background-clip: text;
@@ -123,16 +135,14 @@
     }
 
     .rainbow-role {
-      font-size: clamp(12px, 3.6vw, 15px);
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-top: 6px;
+      margin-top: 5px;
       color: #94a3b8;
     }
-
-    /* ================= MAIN CONTAINER & SEARCH BAR ================= */
-    .container {
+        .container {
       width: 100%;
       max-width: 460px;
       display: flex;
@@ -141,60 +151,112 @@
 
     .search-wrapper {
       position: sticky;
-      top: 10px;
+      top: 8px;
       z-index: 100;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       width: 100%;
     }
 
     .search-input {
       width: 100%;
-      background: rgba(28, 23, 15, 0.94);
-      border: 1.5px solid #6b5a3e;
-      border-radius: 50px;
-      padding: 14px 44px;
+      background: rgba(26, 22, 16, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(230, 211, 163, 0.28);
+      border-radius: 16px;
+      padding: 13px 46px 13px 42px;
       color: #ffffff;
-      font-size: 15.5px;
+      font-size: 14.5px;
       outline: none;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
     .search-input:focus {
-      border-color: #e5c675;
-      box-shadow: 0 0 16px rgba(229, 198, 117, 0.28);
+      border-color: #e6d3a3;
     }
 
     .search-emoji {
       position: absolute;
-      left: 16px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 17px;
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    /* सर्च बारच्या आत उजवीकडचा आयकॉन बॉक्स */
+    .search-right-badge {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(230, 211, 163, 0.14);
+      border: 1px solid rgba(230, 211, 163, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
       pointer-events: none;
     }
 
     .clear-btn {
       position: absolute;
-      right: 14px;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(229, 198, 117, 0.25);
+      background: rgba(230, 211, 163, 0.22);
       border: none;
-      color: #e5c675;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      font-size: 13px;
+      color: #e6d3a3;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      font-size: 12px;
       font-weight: bold;
       cursor: pointer;
       display: none;
       align-items: center;
       justify-content: center;
+      z-index: 2;
     }
 
-    /* ================= SECTIONS & GRID ================= */
+    .quick-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .quick-pills::-webkit-scrollbar { display: none; }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #b8b2a6;
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pill-btn:active { transform: scale(0.92); }
+
+    .pill-btn.active {
+      background: #e6d3a3;
+      color: #120e07;
+      border-color: #e6d3a3;
+      font-weight: 700;
+    }
+
     .category-section {
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       width: 100%;
     }
 
@@ -203,264 +265,222 @@
       align-items: center;
       gap: 8px;
       color: #e6d3a3;
-      font-size: 21px;
-      font-weight: 600;
-      margin-bottom: 16px;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
     .sparkle-icon {
-      width: 21px;
-      height: 21px;
+      width: 18px;
+      height: 18px;
       fill: #e6d3a3;
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      gap: 13px;
       width: 100%;
     }
-        /* ================= BUSINESS SHOP CARDS ================= */
+
     .shop-hero-card {
       grid-column: span 2;
-      position: relative;
-      background: linear-gradient(145deg, #211b12, #17130c);
-      border: 1px solid #6b5a3e;
-      border-radius: 18px;
-      padding: 18px 16px;
-      overflow: hidden;
+      background: linear-gradient(150deg, rgba(230, 211, 163, 0.09), #17130d 85%);
+      border: 1px solid rgba(230, 211, 163, 0.35);
+      border-radius: 20px;
+      padding: 17px 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      transition: transform 0.25s, border-color 0.25s;
+      gap: 11px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .shop-hero-card:hover {
-      border-color: #e5c675;
-      transform: translateY(-3px);
-    }
-
-    .yx-title {
-      color: #e5c675;
-      font-size: 19px;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-
-    .yx-address {
-      color: #d6d2cc;
-      font-size: 14px;
-      line-height: 1.4;
-      margin-bottom: 5px;
-    }
-
-    .yx-phone {
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .yx-btn-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 2px;
-    }
+    .shop-hero-card:active { transform: scale(0.97); }
+    .yx-title { color: #f6c453; font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .yx-address { color: #d1ccc2; font-size: 13px; line-height: 1.4; margin-bottom: 5px; }
+    .yx-phone { color: #ffffff; font-size: 13.5px; font-weight: 600; }
+    .yx-btn-row { display: flex; gap: 10px; margin-top: 2px; }
 
     .yx-btn {
       flex: 1;
       padding: 11px 14px;
-      border-radius: 50px;
-      font-size: 14.5px;
+      border-radius: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       text-decoration: none;
       text-align: center;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .yx-call {
-      background: #e5c675;
-      color: #16120c;
-    }
-
-    .yx-wa {
-      color: #e5c675;
-      border: 1px solid #786748;
-    }
-
-    /* ================= SERVICE & TOOL CARDS ================= */
-    .card {
+    .yx-btn:active { transform: scale(0.92); }
+    .yx-call { background: #e6d3a3; color: #120e07; }
+    .yx-wa { background: rgba(52, 211, 153, 0.14); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.38); }
+        .card {
       --c-accent: #38bdf8;
-      --c-tint: rgba(56, 189, 248, 0.13);
+      --c-tint: rgba(56, 189, 248, 0.10);
+      --c-icon-bg: rgba(56, 189, 248, 0.15);
       --c-border: rgba(56, 189, 248, 0.35);
-      background: linear-gradient(150deg, var(--c-tint), #17130d 85%);
+      --c-title: #ffffff;
+
+      background: linear-gradient(155deg, var(--c-tint) 0%, #151412 85%);
       border: 1px solid var(--c-border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px 15px;
       text-decoration: none;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: 142px;
-      transition: transform 0.2s, border-color 0.2s;
+      min-height: 152px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
     }
 
-    .card:hover {
-      border-color: var(--c-accent);
-      transform: translateY(-4px);
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.22s ease, transform 0.28s ease;
+      pointer-events: none;
+    }
+
+    .card:active, .card.is-tapped {
+      transform: scale(0.93);
+      border-color: #ffffff;
+    }
+
+    .card:active::before, .card.is-tapped::before {
+      opacity: 1;
+      transform: scale(1.35);
     }
 
     .card-icon {
       width: 46px;
       height: 46px;
       border-radius: 12px;
-      background: var(--c-tint);
+      background: var(--c-icon-bg);
       border: 1px solid var(--c-border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
-      margin-bottom: 12px;
+      font-size: 23px;
+      margin-bottom: 14px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
+    .card:active .card-icon, .card.is-tapped .card-icon { transform: scale(1.12); }
+
     .card-title {
-      color: #ffffff;
-      font-size: 17.5px;
+      color: var(--c-title);
+      font-size: 16.5px;
       font-weight: 700;
+      line-height: 1.25;
       margin-bottom: 5px;
     }
 
-    .card:hover .card-title {
-      color: var(--c-accent);
-    }
-
     .card-subtitle {
-      color: #b5afa6;
-      font-size: 13.5px;
-      line-height: 1.3;
+      color: #a39e93;
+      font-size: 12.5px;
+      line-height: 1.35;
     }
 
-    /* ================= CARD COLOR THEMES ================= */
-    .c-blue    { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.13);  --c-border: rgba(56, 189, 248, 0.35); }
-    .c-emerald { --c-accent: #34d399; --c-tint: rgba(52, 211, 153, 0.13);  --c-border: rgba(52, 211, 153, 0.35); }
-    .c-amber   { --c-accent: #fbbf24; --c-tint: rgba(251, 191, 36, 0.13);  --c-border: rgba(251, 191, 36, 0.35); }
-    .c-purple  { --c-accent: #c084fc; --c-tint: rgba(192, 132, 252, 0.13); --c-border: rgba(192, 132, 252, 0.35); }
-    .c-rose    { --c-accent: #fb7185; --c-tint: rgba(251, 113, 133, 0.13); --c-border: rgba(251, 113, 133, 0.35); }
-    .c-orange  { --c-accent: #fb923c; --c-tint: rgba(251, 146, 60, 0.13);  --c-border: rgba(251, 146, 60, 0.35); }
-    .c-teal    { --c-accent: #2dd4bf; --c-tint: rgba(45, 212, 191, 0.13);  --c-border: rgba(45, 212, 191, 0.35); }
-    .c-indigo  { --c-accent: #818cf8; --c-tint: rgba(129, 140, 248, 0.13); --c-border: rgba(129, 140, 248, 0.35); }
+    .c-blue    { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.11);  --c-icon-bg: rgba(56, 189, 248, 0.16);  --c-border: rgba(56, 189, 248, 0.36); }
+    .c-green   { --c-accent: #2dd4bf; --c-tint: rgba(45, 212, 191, 0.11);  --c-icon-bg: rgba(45, 212, 191, 0.16);  --c-border: rgba(45, 212, 191, 0.36); }
+    .c-emerald { --c-accent: #34d399; --c-tint: rgba(52, 211, 153, 0.11);  --c-icon-bg: rgba(52, 211, 153, 0.16);  --c-border: rgba(52, 211, 153, 0.36); }
+    .c-amber   { --c-accent: #f59e0b; --c-tint: rgba(245, 158, 11, 0.14);  --c-icon-bg: rgba(245, 158, 11, 0.18);  --c-border: rgba(245, 158, 11, 0.45); --c-title: #fbbf24; }
+    .c-purple  { --c-accent: #c084fc; --c-tint: rgba(168, 85, 247, 0.12);  --c-icon-bg: rgba(168, 85, 247, 0.17);  --c-border: rgba(168, 85, 247, 0.36); }
+    .c-rose    { --c-accent: #fb7185; --c-tint: rgba(244, 63, 94, 0.11);   --c-icon-bg: rgba(244, 63, 94, 0.16);   --c-border: rgba(244, 63, 94, 0.36); }
+    .c-orange  { --c-accent: #fb923c; --c-tint: rgba(249, 115, 22, 0.11);  --c-icon-bg: rgba(249, 115, 22, 0.16);  --c-border: rgba(249, 115, 22, 0.36); }
+    .c-teal    { --c-accent: #2dd4bf; --c-tint: rgba(20, 184, 166, 0.11);  --c-icon-bg: rgba(20, 184, 166, 0.16);  --c-border: rgba(45, 212, 191, 0.36); }
+    .c-indigo  { --c-accent: #818cf8; --c-tint: rgba(99, 102, 241, 0.11);  --c-icon-bg: rgba(99, 102, 241, 0.16);  --c-border: rgba(129, 140, 248, 0.36); }
 
-    /* ================= FOOTER & ANIMATIONS ================= */
-    .no-results {
-      text-align: center;
-      color: #a8a298;
-      padding: 28px 10px;
-      display: none;
-      font-size: 15px;
-    }
+    .no-results { text-align: center; color: #a39e93; padding: 28px 10px; display: none; font-size: 15px; }
+    .footer-watermark { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center; width: 100%; }
+    .made-by-line { color: #a39e93; font-size: 13.5px; margin-bottom: 4px; }
+    .heart-beat { display: inline-block; animation: heartPulse 1.3s infinite; }
+    .author-name { color: #e6d3a3; font-size: 16px; font-weight: 700; }
 
-    .footer-watermark {
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px solid #2b2419;
-      text-align: center;
-      width: 100%;
-    }
-
-    .made-by-line {
-      color: #a8a298;
-      font-size: 14.5px;
-      margin-bottom: 4px;
-    }
-
-    .heart-beat {
-      display: inline-block;
-      animation: heartPulse 1.3s infinite;
-    }
-
-    .author-name {
-      color: #e5c675;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    @keyframes rainbowFlow {
-      0% { background-position: 0% center; }
-      100% { background-position: 250% center; }
-    }
-
-    @keyframes heartPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.25); }
-    }
+    @keyframes rainbowFlow { 0% { background-position: 0% center; } 100% { background-position: 250% center; } }
+    @keyframes heartPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
   </style>
 </head>
 <body>
 
-  <!-- ================= LOADING OVERLAY ================= -->
   <div id="custom-loader">
-
     <div class="progress-box">
-
-        <div class="progress-header">
-            <span>LOADING...</span>
-            <span id="progress-percent">0%</span>
-        </div>
-
-        <div class="progress-track">
-            <div id="progress-fill" class="progress-fill"></div>
-        </div>
-
+      <div class="progress-header">
+        <span>LOADING...</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
     </div>
-
     <div class="loader-name-block">
-        <div class="rainbow-name">Vishnu Autade</div>
+      <div class="rainbow-name">Vishnu Autade</div>
+      <div class="rainbow-role">SOFTWARE ENGINEER</div>
     </div>
-
   </div>
 
-  <!-- ================= MAIN PAGE CONTENT ================= -->
   <div class="container">
 
-    <!-- Search Bar -->
+    <!-- Clean Minimal Top Bar (Without Rainbow Color) -->
+    <div class="top-brand-header">
+      <div class="top-clean-title">Yedeshwari Multiservices</div>
+      <span class="top-brand-loc">Latur</span>
+    </div>
+
+    <!-- Search Bar with Left & Right Icons -->
     <div class="search-wrapper">
       <span class="search-emoji">🔍</span>
-      <input type="text" id="serviceSearch" class="search-input" placeholder="Search services, PDF or photo tools... ✨" onkeyup="filterServices()">
+      <input type="text" id="serviceSearch" class="search-input" placeholder="Search services, PDF or photo tools..." onkeyup="filterServices()">
+      <span id="searchRightIcon" class="search-right-badge">✨</span>
       <button id="clearBtn" class="clear-btn" onclick="clearSearch()">✕</button>
     </div>
 
-    <!-- Section 1: Quick Services -->
-    <div class="category-section">
+    <div class="quick-pills">
+      <button class="pill-btn active" onclick="filterSection('all', this)">✨ All</button>
+      <button class="pill-btn" onclick="filterSection('sec-services', this)">💼 Services</button>
+      <button class="pill-btn" onclick="filterSection('sec-business', this)">🏪 Shops</button>
+      <button class="pill-btn" onclick="filterSection('sec-pdf', this)">📑 PDF Tools</button>
+      <button class="pill-btn" onclick="filterSection('sec-photo', this)">📸 Photo Tools</button>
+    </div>
+
+    <div class="category-section" id="sec-services">
       <div class="section-header">
         <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
         <span>Quick Services</span>
       </div>
       <div class="grid">
-        <a href="https://majhinaukri.in/" class="card c-blue searchable link-anim">
-    <div class="card-icon">💼</div>
-    <div class="card-title">Majhi Naukri</div>
-    <div class="card-subtitle">Latest jobs, admit card & results</div>
-</a>
+        <a href="https://majhinaukri.in" class="card c-blue searchable link-anim">
+          <div class="card-icon">💼</div>
+          <div class="card-title">Majhi Naukri</div>
+          <div class="card-subtitle">Latest jobs, admit card & results</div>
+        </a>
 
-<!-- २. तहसील दाखले व कागदपत्रे बॉक्स -->
-<a href="https://vishnuautade91.gt.tc/m/index1.html" class="card c-green searchable link-anim">
-    <div class="card-icon">📑</div>
-    <div class="card-title">Tahsil Documents</div>
-    <div class="card-subtitle">Required documents for certificates</div>
-</a>
-        <a href="https://vishnuautade91.gt.tc/dbt/mahadbt.html" class="card c-amber searchable link-anim">
-  <div class="card-icon">🎓</div>
-  <div class="card-title">शिष्यवृत्ती (Scholarship) योजना</div>
-  <div class="card-subtitle">सर्व शिष्यवृत्ती व आवश्यक कागदपत्रे</div>
-</a>
+        <a href="https://gt.tc" class="card c-green searchable link-anim">
+          <div class="card-icon">📑</div>
+          <div class="card-title">Tahsil Documents</div>
+          <div class="card-subtitle">Required documents for certificates</div>
+        </a>
 
-        <a href="https://vishnuautade91.gt.tc/aa/aa.html" class="card c-purple searchable link-anim">
+        <a href="https://gt.tc" class="card c-amber searchable link-anim">
+          <div class="card-icon">🎓</div>
+          <div class="card-title">शिष्यवृत्ती (Scholarship) योजना</div>
+          <div class="card-subtitle">सर्व शिष्यवृत्ती व आवश्यक कागदपत्रे</div>
+        </a>
+
+        <a href="https://gt.tc" class="card c-purple searchable link-anim">
           <div class="card-icon">🏛️</div>
           <div class="card-title">Aadhaar & E-Seva</div>
           <div class="card-subtitle">Certificates & update</div>
         </a>
       </div>
     </div>
-        <!-- Section 2: Business Details -->
-    <div class="category-section">
+        <div class="category-section" id="sec-business">
       <div class="section-header">
         <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
         <span>Business Details</span>
@@ -473,8 +493,8 @@
             <div class="yx-phone">Phone: 9527019827</div>
           </div>
           <div class="yx-btn-row">
-            <a href="tel:+919527019827" class="yx-btn yx-call">Call Shop</a>
-            <a href="https://wa.me" class="yx-btn yx-wa link-anim">WhatsApp</a>
+            <a href="tel:+919527019827" class="yx-btn yx-call">📞 Call Shop</a>
+            <a href="https://wa.me" class="yx-btn yx-wa link-anim">💬 WhatsApp</a>
           </div>
         </div>
 
@@ -485,8 +505,8 @@
             <div class="yx-phone">Phone: 9423019827</div>
           </div>
           <div class="yx-btn-row">
-            <a href="tel:+919423019827" class="yx-btn yx-call">Call Shop</a>
-            <a href="https://wa.me" class="yx-btn yx-wa link-anim">WhatsApp</a>
+            <a href="tel:+919423019827" class="yx-btn yx-call">📞 Call Shop</a>
+            <a href="https://wa.me" class="yx-btn yx-wa link-anim">💬 WhatsApp</a>
           </div>
         </div>
 
@@ -497,15 +517,14 @@
             <div class="yx-phone">Phone: 9049350331</div>
           </div>
           <div class="yx-btn-row">
-            <a href="tel:+919049350331" class="yx-btn yx-call">Call Office</a>
-            <a href="https://wa.me" class="yx-btn yx-wa link-anim">WhatsApp</a>
+            <a href="tel:+919049350331" class="yx-btn yx-call">📞 Call Office</a>
+            <a href="https://wa.me" class="yx-btn yx-wa link-anim">💬 WhatsApp</a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Section 3: PDF Tools -->
-    <div class="category-section">
+    <div class="category-section" id="sec-pdf">
       <div class="section-header">
         <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
         <span>PDF Tools</span>
@@ -548,9 +567,7 @@
         </a>
       </div>
     </div>
-
-    <!-- Section 4: Photo Tools -->
-    <div class="category-section">
+        <div class="category-section" id="sec-photo">
       <div class="section-header">
         <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
         <span>Photo Tools</span>
@@ -584,7 +601,6 @@
       </div>
     </div>
 
-    <!-- Empty Search Message & Footer -->
     <div id="noResults" class="no-results">😕 No matching services or tools found.</div>
 
     <div class="footer-watermark">
@@ -593,49 +609,47 @@
     </div>
   </div>
 
-  <!-- ================= JAVASCRIPT (TIMER & SEARCH) ================= -->
   <script>
-    // 1. CHANGE ANIMATION TIMER HERE (1000 = 1 second, 500 = 0.5 seconds)
     const LOADING_DURATION = 1000;
-
-    // Get elements from the page
     const loader = document.getElementById('custom-loader');
     const progressFill = document.getElementById('progress-fill');
     const progressPercent = document.getElementById('progress-percent');
     const clickableLinks = document.querySelectorAll('.link-anim');
     let timer = null;
+    let activeSectionFilter = 'all';
 
-    // Start loading animation when any link with "link-anim" is clicked
     clickableLinks.forEach(function(link) {
       link.addEventListener('click', function(event) {
-        event.preventDefault(); // Stop immediate page jump
+        event.preventDefault();
         const destinationUrl = this.href;
+        const clickedCard = this;
 
-        // Reset progress bar to 0%
+        clickedCard.classList.add('is-tapped');
+        setTimeout(() => clickedCard.classList.remove('is-tapped'), 240);
+
         clearInterval(timer);
         let percent = 0;
         progressFill.style.width = '0%';
         progressPercent.innerText = '0%';
-        loader.classList.add('active'); // Show loader screen
 
-        // Calculate speed so 0% to 100% takes exactly LOADING_DURATION
-        const stepTime = LOADING_DURATION / 100;
+        setTimeout(function() {
+          loader.classList.add('active');
+          const stepTime = LOADING_DURATION / 100;
 
-        timer = setInterval(function() {
-          percent = percent + 1;
-          progressFill.style.width = percent + '%';
-          progressPercent.innerText = percent + '%';
+          timer = setInterval(function() {
+            percent = percent + 1;
+            progressFill.style.width = percent + '%';
+            progressPercent.innerText = percent + '%';
 
-          // When 100% is reached, stop timer and open the link
-          if (percent >= 100) {
-            clearInterval(timer);
-            window.location.href = destinationUrl;
-          }
-        }, stepTime);
+            if (percent >= 100) {
+              clearInterval(timer);
+              window.location.href = destinationUrl;
+            }
+          }, stepTime);
+        }, 140);
       });
     });
 
-    // Hide loader automatically if user presses the browser "Back" button
     window.addEventListener('pageshow', function() {
       clearInterval(timer);
       loader.classList.remove('active');
@@ -643,19 +657,32 @@
       progressPercent.innerText = '0%';
     });
 
-    // Search filter function
+    function filterSection(sectionId, btnElement) {
+      activeSectionFilter = sectionId;
+      document.querySelectorAll('.pill-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      filterServices();
+    }
+
     function filterServices() {
       const searchText = document.getElementById('serviceSearch').value.toLowerCase().trim();
       const clearBtn = document.getElementById('clearBtn');
+      const rightBadge = document.getElementById('searchRightIcon');
       const sections = document.querySelectorAll('.category-section');
       const noResults = document.getElementById('noResults');
       let matchCount = 0;
 
-      // Show or hide the 'X' clear button
-      clearBtn.style.display = searchText.length > 0 ? 'flex' : 'none';
+      const hasText = searchText.length > 0;
+      clearBtn.style.display = hasText ? 'flex' : 'none';
+      rightBadge.style.display = hasText ? 'none' : 'flex';
 
-      // Check each section and card
       sections.forEach(function(section) {
+        const matchesTab = activeSectionFilter === 'all' || section.id === activeSectionFilter;
+        if (!matchesTab) {
+          section.style.display = 'none';
+          return;
+        }
+
         const cards = section.querySelectorAll('.searchable');
         let sectionHasMatch = false;
 
@@ -670,15 +697,12 @@
           }
         });
 
-        // Hide section title if no cards inside it match
         section.style.display = sectionHasMatch ? 'block' : 'none';
       });
 
-      // Show "No results" message if nothing matched
       noResults.style.display = matchCount === 0 ? 'block' : 'none';
     }
 
-    // Clear search box when 'X' is clicked
     function clearSearch() {
       const searchInput = document.getElementById('serviceSearch');
       searchInput.value = '';
