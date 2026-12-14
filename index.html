@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Yedeshwari Multiservices</title>
+  <link rel="preload" as="image" href="vvvvvvvv" fetchpriority="high">
   <style>
     * {
       box-sizing: border-box;
@@ -27,7 +28,6 @@
       min-height: 100dvh;
     }
 
-    /* ================= CLEAN MINIMAL TOP HEADER ================= */
     .top-brand-header {
       display: flex;
       align-items: center;
@@ -56,15 +56,13 @@
       padding: 3px 8px;
       border-radius: 8px;
     }
-
-    /* ================= LOADING OVERLAY ================= */
-    #custom-loader {
+        #custom-loader {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       min-height: 100dvh;
-      background: rgba(10, 12, 18, 0.9);
+      background: rgba(10, 12, 18, 0.94);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       z-index: 99999;
@@ -84,6 +82,25 @@
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
+    }
+
+    .loader-logo-wrap {
+      margin-bottom: 22px;
+      animation: logoFloat 1.8s ease-in-out infinite;
+    }
+
+    .loader-logo-img {
+      width: 118px;
+      height: 118px;
+      object-fit: contain;
+      border-radius: 26px;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.28)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.58)); }
     }
 
     .progress-box {
@@ -135,14 +152,15 @@
     }
 
     .rainbow-role {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      margin-top: 5px;
-      color: #94a3b8;
+      margin-top: 6px;
+      color: #e2e8f0;
     }
-        .container {
+
+    .container {
       width: 100%;
       max-width: 460px;
       display: flex;
@@ -171,58 +189,11 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
-    .search-input:focus {
-      border-color: #e6d3a3;
-    }
-
-    .search-emoji {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 15px;
-      pointer-events: none;
-    }
-
-    /* सर्च बारच्या आत उजवीकडचा आयकॉन बॉक्स */
-    .search-right-badge {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: rgba(230, 211, 163, 0.14);
-      border: 1px solid rgba(230, 211, 163, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      pointer-events: none;
-    }
-
-    .clear-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(230, 211, 163, 0.22);
-      border: none;
-      color: #e6d3a3;
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
-    }
-
-    .quick-pills {
+    .search-input:focus { border-color: #e6d3a3; }
+    .search-emoji { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; pointer-events: none; }
+    .search-right-badge { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 9px; background: rgba(230, 211, 163, 0.14); border: 1px solid rgba(230, 211, 163, 0.28); display: flex; align-items: center; justify-content: center; font-size: 14px; pointer-events: none; }
+    .clear-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(230, 211, 163, 0.22); border: none; color: #e6d3a3; width: 28px; height: 28px; border-radius: 9px; font-size: 12px; font-weight: bold; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 2; }
+        .quick-pills {
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -247,34 +218,11 @@
     }
 
     .pill-btn:active { transform: scale(0.92); }
+    .pill-btn.active { background: #e6d3a3; color: #120e07; border-color: #e6d3a3; font-weight: 700; }
 
-    .pill-btn.active {
-      background: #e6d3a3;
-      color: #120e07;
-      border-color: #e6d3a3;
-      font-weight: 700;
-    }
-
-    .category-section {
-      margin-bottom: 26px;
-      width: 100%;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #e6d3a3;
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .sparkle-icon {
-      width: 18px;
-      height: 18px;
-      fill: #e6d3a3;
-    }
+    .category-section { margin-bottom: 26px; width: 100%; }
+    .section-header { display: flex; align-items: center; gap: 8px; color: #e6d3a3; font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+    .sparkle-icon { width: 18px; height: 18px; fill: #e6d3a3; }
 
     .grid {
       display: grid;
@@ -300,22 +248,12 @@
     .yx-address { color: #d1ccc2; font-size: 13px; line-height: 1.4; margin-bottom: 5px; }
     .yx-phone { color: #ffffff; font-size: 13.5px; font-weight: 600; }
     .yx-btn-row { display: flex; gap: 10px; margin-top: 2px; }
-
-    .yx-btn {
-      flex: 1;
-      padding: 11px 14px;
-      border-radius: 13px;
-      font-size: 13.5px;
-      font-weight: 700;
-      text-decoration: none;
-      text-align: center;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
+    .yx-btn { flex: 1; padding: 11px 14px; border-radius: 13px; font-size: 13.5px; font-weight: 700; text-decoration: none; text-align: center; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .yx-btn:active { transform: scale(0.92); }
     .yx-call { background: #e6d3a3; color: #120e07; }
     .yx-wa { background: rgba(52, 211, 153, 0.14); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.38); }
-        .card {
+
+    .card {
       --c-accent: #38bdf8;
       --c-tint: rgba(56, 189, 248, 0.10);
       --c-icon-bg: rgba(56, 189, 248, 0.15);
@@ -336,56 +274,14 @@
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
     }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
-      opacity: 0;
-      transform: scale(0.5);
-      transition: opacity 0.22s ease, transform 0.28s ease;
-      pointer-events: none;
-    }
+    .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(255, 255, 255, 0.22) 0%, transparent 70%); opacity: 0; transform: scale(0.5); transition: opacity 0.22s ease, transform 0.28s ease; pointer-events: none; }
+    .card:active, .card.is-tapped { transform: scale(0.93); border-color: #ffffff; }
+    .card:active::before, .card.is-tapped::before { opacity: 1; transform: scale(1.35); }
 
-    .card:active, .card.is-tapped {
-      transform: scale(0.93);
-      border-color: #ffffff;
-    }
-
-    .card:active::before, .card.is-tapped::before {
-      opacity: 1;
-      transform: scale(1.35);
-    }
-
-    .card-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--c-icon-bg);
-      border: 1px solid var(--c-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 23px;
-      margin-bottom: 14px;
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
+    .card-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--c-icon-bg); border: 1px solid var(--c-border); display: flex; align-items: center; justify-content: center; font-size: 23px; margin-bottom: 14px; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .card:active .card-icon, .card.is-tapped .card-icon { transform: scale(1.12); }
-
-    .card-title {
-      color: var(--c-title);
-      font-size: 16.5px;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 5px;
-    }
-
-    .card-subtitle {
-      color: #a39e93;
-      font-size: 12.5px;
-      line-height: 1.35;
-    }
+    .card-title { color: var(--c-title); font-size: 16.5px; font-weight: 700; line-height: 1.25; margin-bottom: 5px; }
+    .card-subtitle { color: #a39e93; font-size: 12.5px; line-height: 1.35; }
 
     .c-blue    { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.11);  --c-icon-bg: rgba(56, 189, 248, 0.16);  --c-border: rgba(56, 189, 248, 0.36); }
     .c-green   { --c-accent: #2dd4bf; --c-tint: rgba(45, 212, 191, 0.11);  --c-icon-bg: rgba(45, 212, 191, 0.16);  --c-border: rgba(45, 212, 191, 0.36); }
@@ -410,6 +306,10 @@
 <body>
 
   <div id="custom-loader">
+    <div class="loader-logo-wrap">
+      <img src="vvvvvvvv" alt="Yedeshwari Multiservices Logo" class="loader-logo-img" loading="eager" decoding="sync" fetchpriority="high">
+    </div>
+
     <div class="progress-box">
       <div class="progress-header">
         <span>LOADING...</span>
@@ -421,19 +321,17 @@
     </div>
     <div class="loader-name-block">
       <div class="rainbow-name">Vishnu Autade</div>
-      <div class="rainbow-role"></div>
+      <div class="rainbow-role">Yedeshwari Multiservices</div>
     </div>
   </div>
 
   <div class="container">
 
-    <!-- Clean Minimal Top Bar (Without Rainbow Color) -->
     <div class="top-brand-header">
       <div class="top-clean-title">Yedeshwari Multiservices</div>
       <span class="top-brand-loc">Latur</span>
     </div>
 
-    <!-- Search Bar with Left & Right Icons -->
     <div class="search-wrapper">
       <span class="search-emoji">🔍</span>
       <input type="text" id="serviceSearch" class="search-input" placeholder="Search services, PDF or photo tools..." onkeyup="filterServices()">
@@ -461,22 +359,34 @@
           <div class="card-subtitle">Latest jobs, admit card & results</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/m/index1.html" class="card c-green searchable link-anim">
+        <a href="https://gt.tc" class="card c-green searchable link-anim">
           <div class="card-icon">📑</div>
           <div class="card-title">Tahsil Documents</div>
           <div class="card-subtitle">Required documents for certificates</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/dbt/mahadbt.html" class="card c-amber searchable link-anim">
+        <a href="https://gt.tc" class="card c-amber searchable link-anim">
           <div class="card-icon">🎓</div>
           <div class="card-title">शिष्यवृत्ती (Scholarship) योजना</div>
           <div class="card-subtitle">सर्व शिष्यवृत्ती व आवश्यक कागदपत्रे</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/aa/aa.html" class="card c-purple searchable link-anim">
+        <a href="https://gt.tc" class="card c-purple searchable link-anim">
           <div class="card-icon">🏛️</div>
           <div class="card-title">Aadhaar & E-Seva</div>
           <div class="card-subtitle">Certificates & update</div>
+        </a>
+
+        <a href="#" class="card c-rose searchable link-anim">
+          <div class="card-icon">🪪</div>
+          <div class="card-title">PAN & Voter ID</div>
+          <div class="card-subtitle">New card, correction & status</div>
+        </a>
+
+        <a href="#" class="card c-emerald searchable link-anim">
+          <div class="card-icon">🌾</div>
+          <div class="card-title">7/12 & Farmer Services</div>
+          <div class="card-subtitle">PM Kisan, Pik Vima & Satbara</div>
         </a>
       </div>
     </div>
@@ -530,70 +440,71 @@
         <span>PDF Tools</span>
       </div>
       <div class="grid">
-        <a href="https://www.ilovepdf.com/merge_pdf" class="card c-rose searchable link-anim">
+        <a href="https://ilovepdf.com" class="card c-rose searchable link-anim">
           <div class="card-icon">📑</div>
           <div class="card-title">PDF Merge</div>
           <div class="card-subtitle">Combine multiple PDFs</div>
         </a>
-        <a href="https://www.ilovepdf.com/split_pdf" class="card c-orange searchable link-anim">
+        <a href="https://ilovepdf.com" class="card c-orange searchable link-anim">
           <div class="card-icon">✂️</div>
           <div class="card-title">PDF Split</div>
           <div class="card-subtitle">Extract PDF pages</div>
         </a>
-        <a href="https://www.ilovepdf.com/compress_pdf" class="card c-emerald searchable link-anim">
+        <a href="https://ilovepdf.com" class="card c-emerald searchable link-anim">
           <div class="card-icon">🗜️</div>
           <div class="card-title">PDF Compress</div>
           <div class="card-subtitle">Reduce PDF file size</div>
         </a>
-        <a href="https://www.ilovepdf.com/jpg_to_pdf" class="card c-amber searchable link-anim">
+        <a href="https://ilovepdf.com" class="card c-amber searchable link-anim">
           <div class="card-icon">🖼️</div>
           <div class="card-title">Image to PDF</div>
           <div class="card-subtitle">JPG, PNG to PDF</div>
         </a>
-        <a href="https://www.ilovepdf.com/pdf_to_jpg" class="card c-purple searchable link-anim">
+        <a href="https://ilovepdf.com" class="card c-purple searchable link-anim">
           <div class="card-icon">📸</div>
           <div class="card-title">PDF to Image</div>
           <div class="card-subtitle">Save pages as JPG</div>
         </a>
-        <a href="https://www.ilovepdf.com/pdf_to_word" class="card c-blue searchable link-anim">
+        <a href="https://ilovepdf.com" class="card c-blue searchable link-anim">
           <div class="card-icon">📝</div>
           <div class="card-title">PDF to Word</div>
           <div class="card-subtitle">Convert PDF to DOCX</div>
         </a>
-        <a href="https://play.google.com/store/apps/details?id=com.ilovepdf.www" class="card c-teal searchable link-anim">
+        <a href="https://google.com" class="card c-teal searchable link-anim">
           <div class="card-icon">📱</div>
           <div class="card-title">PDF Scanner</div>
           <div class="card-subtitle">Scan docs to PDF</div>
         </a>
       </div>
     </div>
-        <div class="category-section" id="sec-photo">
+
+    <div class="category-section" id="sec-photo">
       <div class="section-header">
         <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
         <span>Photo Tools</span>
       </div>
       <div class="grid">
-        <a href="https://www.iloveimg.com/resize-image" class="card c-indigo searchable link-anim">
+        <a href="https://iloveimg.com" class="card c-indigo searchable link-anim">
           <div class="card-icon">📐</div>
           <div class="card-title">Photo Resize</div>
           <div class="card-subtitle">Change width & height</div>
         </a>
-        <a href="https://www.iloveimg.com/compress-image" class="card c-teal searchable link-anim">
+        <a href="https://iloveimg.com" class="card c-teal searchable link-anim">
           <div class="card-icon">📉</div>
           <div class="card-title">Photo Compress (KB)</div>
           <div class="card-subtitle">Reduce size for forms</div>
         </a>
-        <a href="https://suhri.in/tools/image-signature-resizer" class="card c-blue searchable link-anim">
+        <a href="https://suhri.in" class="card c-blue searchable link-anim">
           <div class="card-icon">🪪</div>
           <div class="card-title">Passport Size Photo</div>
           <div class="card-subtitle">Passport photo maker</div>
         </a>
-        <a href="https://suhri.in/tools/image-signature-resizer" class="card c-amber searchable link-anim">
+        <a href="https://suhri.in" class="card c-amber searchable link-anim">
           <div class="card-icon">✍️</div>
           <div class="card-title">Signature Resize</div>
           <div class="card-subtitle">Resize sign for online forms</div>
         </a>
-        <a href="https://www.iloveimg.com/remove-background" class="card c-purple searchable link-anim">
+        <a href="https://iloveimg.com" class="card c-purple searchable link-anim">
           <div class="card-icon">🪄</div>
           <div class="card-title">Background Remover</div>
           <div class="card-subtitle">Remove photo background</div>
@@ -608,8 +519,7 @@
       <div class="author-name">By Vishnu Autade</div>
     </div>
   </div>
-
-  <script>
+    <script>
     const LOADING_DURATION = 1000;
     const loader = document.getElementById('custom-loader');
     const progressFill = document.getElementById('progress-fill');
