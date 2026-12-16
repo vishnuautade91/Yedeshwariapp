@@ -16,47 +16,173 @@
 
     html, body {
       width: 100%;
+      max-width: 100%;
       overflow-x: hidden;
-      background-color: #120e07;
+      background: linear-gradient(135deg, #090701, #1a1204, #090701);
       color: #ffffff;
     }
 
     body {
       display: flex;
       justify-content: center;
-      padding: 14px 16px 48px;
+      padding: 12px 12px 48px;
       min-height: 100dvh;
+      position: relative;
     }
 
-    .top-brand-header {
+    .full-page-bg-anim {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .full-page-bg-anim .shine {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(
+        90deg, transparent, rgba(255, 215, 70, 0.14), transparent
+      );
+      transform: skewX(-25deg);
+      animation: shineMove 5s infinite;
+    }
+
+    .page-particle {
+      position: absolute;
+      bottom: -10px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: gold;
+      box-shadow: 0 0 9px gold, 0 0 14px orange;
+      animation: risePage linear forwards;
+    }
+
+    .royal-header {
+      position: relative;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
+      gap: 8px;
+      padding: 12px 10px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(120deg, #090701, #211600, #090701);
+      border: 1px solid rgba(214, 165, 43, 0.35);
+      border-bottom: 2px solid #d6a52b;
+      min-height: 68px;
     }
 
-    .top-clean-title {
-      font-size: 15.5px;
+    .royal-header .shine {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(
+        90deg, transparent, rgba(255, 215, 70, 0.3), transparent
+      );
+      transform: skewX(-25deg);
+      animation: shineMove 4s infinite;
+      pointer-events: none;
+    }
+
+    .header-particle {
+      position: absolute;
+      bottom: 0;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: gold;
+      box-shadow: 0 0 9px gold;
+      animation: riseHeader 3s linear forwards;
+      pointer-events: none;
+    }
+
+    .va-logo {
+      font-family: Georgia, serif;
+      font-size: clamp(22px, 6.5vw, 32px);
+      font-weight: bold;
+      color: #ffdc72;
+      text-shadow: 0 0 8px gold, 0 0 22px orange;
+      animation: logoGlow 2s infinite alternate;
+      z-index: 2;
+      line-height: 1;
+      flex-shrink: 0;
+      padding-left: 2px;
+    }
+
+    .brand-info {
+      flex: 1;
+      text-align: center;
+      z-index: 2;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(12px, 3.8vw, 20px);
+      font-weight: 900;
+      white-space: nowrap;
+      letter-spacing: 0px;
+      background: linear-gradient(
+        90deg, #fff1a8, #ffbd25, #fff8cb, #d58b00
+      );
+      background-size: 200% auto;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      animation: goldText 3s linear infinite;
+    }
+
+    .brand-loc {
+      margin: 4px 0 0;
+      font-size: clamp(9.5px, 2.8vw, 12px);
       font-weight: 700;
-      letter-spacing: 0.2px;
-      color: #f3efe6;
+      color: #ffe8a0;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
     }
 
-    .top-brand-loc {
-      font-size: 11px;
-      font-weight: 600;
-      color: #a39e93;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 3px 8px;
-      border-radius: 8px;
+    @keyframes goldText {
+      to { background-position: 200% center; }
     }
-        #custom-loader {
+
+    @keyframes logoGlow {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    @keyframes shineMove {
+      0% { left: -100%; }
+      60%, 100% { left: 150%; }
+    }
+
+    @keyframes risePage {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-105vh); opacity: 0; }
+    }
+
+    @keyframes riseHeader {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-80px); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .full-page-bg-anim *, .royal-header * {
+        animation: none !important;
+      }
+    }
+    #custom-loader {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -162,115 +288,91 @@
 
     .container {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       display: flex;
       flex-direction: column;
+      position: relative;
+      z-index: 1;
     }
 
     .search-wrapper {
       position: sticky;
       top: 8px;
       z-index: 100;
-      margin-bottom: 12px;
+      margin-bottom: 18px;
       width: 100%;
     }
 
     .search-input {
       width: 100%;
-      background: rgba(26, 22, 16, 0.94);
+      background: rgba(26, 22, 16, 0.90);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(230, 211, 163, 0.28);
       border-radius: 16px;
-      padding: 13px 46px 13px 42px;
+      padding: 13px 46px 13px 40px;
       color: #ffffff;
-      font-size: 14.5px;
+      font-size: clamp(13px, 3.6vw, 14.5px);
       outline: none;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
     .search-input:focus { border-color: #e6d3a3; }
-    .search-emoji { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; pointer-events: none; }
+    .search-emoji { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 15px; pointer-events: none; }
     .search-right-badge { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 9px; background: rgba(230, 211, 163, 0.14); border: 1px solid rgba(230, 211, 163, 0.28); display: flex; align-items: center; justify-content: center; font-size: 14px; pointer-events: none; }
     .clear-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(230, 211, 163, 0.22); border: none; color: #e6d3a3; width: 28px; height: 28px; border-radius: 9px; font-size: 12px; font-weight: bold; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 2; }
-        .quick-pills {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-      scrollbar-width: none;
-    }
-
-    .quick-pills::-webkit-scrollbar { display: none; }
-
-    .pill-btn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #b8b2a6;
-      padding: 7px 14px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .pill-btn:active { transform: scale(0.92); }
-    .pill-btn.active { background: #e6d3a3; color: #120e07; border-color: #e6d3a3; font-weight: 700; }
-
-    .category-section { margin-bottom: 26px; width: 100%; }
-    .section-header { display: flex; align-items: center; gap: 8px; color: #e6d3a3; font-size: 18px; font-weight: 700; margin-bottom: 14px; }
-    .sparkle-icon { width: 18px; height: 18px; fill: #e6d3a3; }
+    .category-section { margin-bottom: 24px; width: 100%; }
+    .section-header { display: flex; align-items: center; gap: 8px; color: #e6d3a3; font-size: clamp(16px, 4.5vw, 18px); font-weight: 700; margin-bottom: 12px; }
+    .sparkle-icon { width: 18px; height: 18px; fill: #e6d3a3; flex-shrink: 0; }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 13px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
       width: 100%;
     }
 
     .shop-hero-card {
       grid-column: span 2;
-      background: linear-gradient(150deg, rgba(230, 211, 163, 0.09), #17130d 85%);
+      background: linear-gradient(150deg, rgba(230, 211, 163, 0.12), rgba(23, 19, 13, 0.88) 85%);
       border: 1px solid rgba(230, 211, 163, 0.35);
       border-radius: 20px;
-      padding: 17px 16px;
+      padding: 15px 14px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .shop-hero-card:active { transform: scale(0.97); }
-    .yx-title { color: #f6c453; font-size: 17px; font-weight: 800; margin-bottom: 4px; }
-    .yx-address { color: #d1ccc2; font-size: 13px; line-height: 1.4; margin-bottom: 5px; }
-    .yx-phone { color: #ffffff; font-size: 13.5px; font-weight: 600; }
-    .yx-btn-row { display: flex; gap: 10px; margin-top: 2px; }
-    .yx-btn { flex: 1; padding: 11px 14px; border-radius: 13px; font-size: 13.5px; font-weight: 700; text-decoration: none; text-align: center; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .yx-title { color: #f6c453; font-size: clamp(15px, 4.2vw, 17px); font-weight: 800; margin-bottom: 4px; }
+    .yx-address { color: #d1ccc2; font-size: 12.5px; line-height: 1.4; margin-bottom: 5px; }
+    .yx-phone { color: #ffffff; font-size: 13px; font-weight: 600; }
+    .yx-btn-row { display: flex; gap: 8px; margin-top: 2px; }
+    .yx-btn { flex: 1; padding: 10px 10px; border-radius: 13px; font-size: 13px; font-weight: 700; text-decoration: none; text-align: center; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .yx-btn:active { transform: scale(0.92); }
     .yx-call { background: #e6d3a3; color: #120e07; }
     .yx-wa { background: rgba(52, 211, 153, 0.14); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.38); }
 
     .card {
       --c-accent: #38bdf8;
-      --c-tint: rgba(56, 189, 248, 0.10);
-      --c-icon-bg: rgba(56, 189, 248, 0.15);
-      --c-border: rgba(56, 189, 248, 0.35);
+      --c-tint: rgba(56, 189, 248, 0.12);
+      --c-icon-bg: rgba(56, 189, 248, 0.16);
+      --c-border: rgba(56, 189, 248, 0.36);
       --c-title: #ffffff;
 
-      background: linear-gradient(155deg, var(--c-tint) 0%, #151412 85%);
+      background: linear-gradient(155deg, var(--c-tint) 0%, rgba(21, 20, 18, 0.88) 85%);
       border: 1px solid var(--c-border);
       border-radius: 20px;
-      padding: 18px 15px;
+      padding: 16px 13px;
       text-decoration: none;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: 152px;
+      min-height: 145px;
       position: relative;
       overflow: hidden;
+      word-wrap: break-word;
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
     }
 
@@ -278,20 +380,18 @@
     .card:active, .card.is-tapped { transform: scale(0.93); border-color: #ffffff; }
     .card:active::before, .card.is-tapped::before { opacity: 1; transform: scale(1.35); }
 
-    .card-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--c-icon-bg); border: 1px solid var(--c-border); display: flex; align-items: center; justify-content: center; font-size: 23px; margin-bottom: 14px; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .card-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--c-icon-bg); border: 1px solid var(--c-border); display: flex; align-items: center; justify-content: center; font-size: 21px; margin-bottom: 12px; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .card:active .card-icon, .card.is-tapped .card-icon { transform: scale(1.12); }
-    .card-title { color: var(--c-title); font-size: 16.5px; font-weight: 700; line-height: 1.25; margin-bottom: 5px; }
-    .card-subtitle { color: #a39e93; font-size: 12.5px; line-height: 1.35; }
+    .card-title { color: var(--c-title); font-size: clamp(14.5px, 4vw, 16.5px); font-weight: 700; line-height: 1.25; margin-bottom: 5px; }
+    .card-subtitle { color: #a39e93; font-size: clamp(11.5px, 3.2vw, 12.5px); line-height: 1.35; }
 
-    .c-blue    { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.11);  --c-icon-bg: rgba(56, 189, 248, 0.16);  --c-border: rgba(56, 189, 248, 0.36); }
-    .c-green   { --c-accent: #2dd4bf; --c-tint: rgba(45, 212, 191, 0.11);  --c-icon-bg: rgba(45, 212, 191, 0.16);  --c-border: rgba(45, 212, 191, 0.36); }
-    .c-emerald { --c-accent: #34d399; --c-tint: rgba(52, 211, 153, 0.11);  --c-icon-bg: rgba(52, 211, 153, 0.16);  --c-border: rgba(52, 211, 153, 0.36); }
-    .c-amber   { --c-accent: #f59e0b; --c-tint: rgba(245, 158, 11, 0.14);  --c-icon-bg: rgba(245, 158, 11, 0.18);  --c-border: rgba(245, 158, 11, 0.45); --c-title: #fbbf24; }
-    .c-purple  { --c-accent: #c084fc; --c-tint: rgba(168, 85, 247, 0.12);  --c-icon-bg: rgba(168, 85, 247, 0.17);  --c-border: rgba(168, 85, 247, 0.36); }
-    .c-rose    { --c-accent: #fb7185; --c-tint: rgba(244, 63, 94, 0.11);   --c-icon-bg: rgba(244, 63, 94, 0.16);   --c-border: rgba(244, 63, 94, 0.36); }
-    .c-orange  { --c-accent: #fb923c; --c-tint: rgba(249, 115, 22, 0.11);  --c-icon-bg: rgba(249, 115, 22, 0.16);  --c-border: rgba(249, 115, 22, 0.36); }
-    .c-teal    { --c-accent: #2dd4bf; --c-tint: rgba(20, 184, 166, 0.11);  --c-icon-bg: rgba(20, 184, 166, 0.16);  --c-border: rgba(45, 212, 191, 0.36); }
-    .c-indigo  { --c-accent: #818cf8; --c-tint: rgba(99, 102, 241, 0.11);  --c-icon-bg: rgba(99, 102, 241, 0.16);  --c-border: rgba(129, 140, 248, 0.36); }
+    .c-blue    { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.13);  --c-icon-bg: rgba(56, 189, 248, 0.18);  --c-border: rgba(56, 189, 248, 0.36); }
+    .c-green   { --c-accent: #2dd4bf; --c-tint: rgba(45, 212, 191, 0.13);  --c-icon-bg: rgba(45, 212, 191, 0.18);  --c-border: rgba(45, 212, 191, 0.36); }
+    .c-emerald { --c-accent: #34d399; --c-tint: rgba(52, 211, 153, 0.13);  --c-icon-bg: rgba(52, 211, 153, 0.18);  --c-border: rgba(52, 211, 153, 0.36); }
+    .c-amber   { --c-accent: #f59e0b; --c-tint: rgba(245, 158, 11, 0.15);  --c-icon-bg: rgba(245, 158, 11, 0.20);  --c-border: rgba(245, 158, 11, 0.45); --c-title: #fbbf24; }
+    .c-purple  { --c-accent: #c084fc; --c-tint: rgba(168, 85, 247, 0.14);  --c-icon-bg: rgba(168, 85, 247, 0.19);  --c-border: rgba(168, 85, 247, 0.36); }
+    .c-rose    { --c-accent: #fb7185; --c-tint: rgba(244, 63, 94, 0.13);   --c-icon-bg: rgba(244, 63, 94, 0.18);   --c-border: rgba(244, 63, 94, 0.36); }
+    .c-orange  { --c-accent: #fb923c; --c-tint: rgba(249, 115, 22, 0.13);  --c-icon-bg: rgba(249, 115, 22, 0.18);  --c-border: rgba(249, 115, 22, 0.36); }
 
     .no-results { text-align: center; color: #a39e93; padding: 28px 10px; display: none; font-size: 15px; }
     .footer-watermark { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center; width: 100%; }
@@ -305,9 +405,14 @@
 </head>
 <body>
 
+  <div class="full-page-bg-anim">
+    <div class="shine"></div>
+    <div id="pageGoldParticles"></div>
+  </div>
+
   <div id="custom-loader">
     <div class="loader-logo-wrap">
-      <img src="https://vishnuautade91.gt.tc/logo/logo.png" alt="Yedeshwari Multiservices Logo" class="loader-logo-img" loading="eager" decoding="sync" fetchpriority="high">
+      <img src="https://gt.tc" alt="Yedeshwari Multiservices Logo" class="loader-logo-img" loading="eager" decoding="sync" fetchpriority="high">
     </div>
 
     <div class="progress-box">
@@ -327,24 +432,23 @@
 
   <div class="container">
 
-    <div class="top-brand-header">
-      <div class="top-clean-title">Yedeshwari Multiservices</div>
-      <span class="top-brand-loc">Latur</span>
-    </div>
+    <header class="royal-header">
+      <div class="va-logo">VA</div>
+
+      <div class="brand-info">
+        <h1 class="brand-title">Yedeshwari Multiservices</h1>
+        <p class="brand-loc">✦ Latur ✦</p>
+      </div>
+
+      <div class="shine"></div>
+      <div id="headerGoldParticles"></div>
+    </header>
 
     <div class="search-wrapper">
       <span class="search-emoji">🔍</span>
-      <input type="text" id="serviceSearch" class="search-input" placeholder="Search services, PDF or photo tools..." onkeyup="filterServices()">
+      <input type="text" id="serviceSearch" class="search-input" placeholder="Search services or PDF tools..." onkeyup="filterServices()">
       <span id="searchRightIcon" class="search-right-badge">✨</span>
       <button id="clearBtn" class="clear-btn" onclick="clearSearch()">✕</button>
-    </div>
-
-    <div class="quick-pills">
-      <button class="pill-btn active" onclick="filterSection('all', this)">✨ All</button>
-      <button class="pill-btn" onclick="filterSection('sec-services', this)">💼 Services</button>
-      <button class="pill-btn" onclick="filterSection('sec-business', this)">🏪 Shops</button>
-      <button class="pill-btn" onclick="filterSection('sec-pdf', this)">📑 PDF Tools</button>
-      <button class="pill-btn" onclick="filterSection('sec-photo', this)">📸 Photo Tools</button>
     </div>
 
     <div class="category-section" id="sec-services">
@@ -359,25 +463,25 @@
           <div class="card-subtitle">Latest jobs, admit card & results</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/m/index1.html" class="card c-green searchable link-anim">
+        <a href="https://gt.tc" class="card c-green searchable link-anim">
           <div class="card-icon">📑</div>
           <div class="card-title">Tahsil Documents</div>
           <div class="card-subtitle">Required documents for certificates</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/dbt/mahadbt.html" class="card c-amber searchable link-anim">
+        <a href="https://gt.tc" class="card c-amber searchable link-anim">
           <div class="card-icon">🎓</div>
           <div class="card-title">शिष्यवृत्ती (Scholarship) योजना</div>
           <div class="card-subtitle">सर्व शिष्यवृत्ती व आवश्यक कागदपत्रे</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/aa/aa.html" class="card c-purple searchable link-anim">
+        <a href="https://gt.tc" class="card c-purple searchable link-anim">
           <div class="card-icon">🏛️</div>
           <div class="card-title">Aadhaar & E-Seva</div>
           <div class="card-subtitle">Certificates & update</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/other/other.html" class="card c-rose searchable link-anim">
+        <a href="https://gt.tc" class="card c-rose searchable link-anim">
           <div class="card-icon">📁</div>
           <div class="card-title">Business & Document Services</div>
           <div class="card-subtitle">Shop Act, Udyam, Food License & Passport</div>
@@ -390,7 +494,7 @@
         </a>
       </div>
     </div>
-        <div class="category-section" id="sec-business">
+    <div class="category-section" id="sec-business">
       <div class="section-header">
         <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
         <span>Business Details</span>
@@ -460,55 +564,6 @@
           <div class="card-title">Image to PDF</div>
           <div class="card-subtitle">JPG, PNG to PDF</div>
         </a>
-        <a href="https://ilovepdf.com" class="card c-purple searchable link-anim">
-          <div class="card-icon">📸</div>
-          <div class="card-title">PDF to Image</div>
-          <div class="card-subtitle">Save pages as JPG</div>
-        </a>
-        <a href="https://ilovepdf.com" class="card c-blue searchable link-anim">
-          <div class="card-icon">📝</div>
-          <div class="card-title">PDF to Word</div>
-          <div class="card-subtitle">Convert PDF to DOCX</div>
-        </a>
-        <a href="https://google.com" class="card c-teal searchable link-anim">
-          <div class="card-icon">📱</div>
-          <div class="card-title">PDF Scanner</div>
-          <div class="card-subtitle">Scan docs to PDF</div>
-        </a>
-      </div>
-    </div>
-
-    <div class="category-section" id="sec-photo">
-      <div class="section-header">
-        <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-        <span>Photo Tools</span>
-      </div>
-      <div class="grid">
-        <a href="https://iloveimg.com" class="card c-indigo searchable link-anim">
-          <div class="card-icon">📐</div>
-          <div class="card-title">Photo Resize</div>
-          <div class="card-subtitle">Change width & height</div>
-        </a>
-        <a href="https://iloveimg.com" class="card c-teal searchable link-anim">
-          <div class="card-icon">📉</div>
-          <div class="card-title">Photo Compress (KB)</div>
-          <div class="card-subtitle">Reduce size for forms</div>
-        </a>
-        <a href="https://suhri.in" class="card c-blue searchable link-anim">
-          <div class="card-icon">🪪</div>
-          <div class="card-title">Passport Size Photo</div>
-          <div class="card-subtitle">Passport photo maker</div>
-        </a>
-        <a href="https://suhri.in" class="card c-amber searchable link-anim">
-          <div class="card-icon">✍️</div>
-          <div class="card-title">Signature Resize</div>
-          <div class="card-subtitle">Resize sign for online forms</div>
-        </a>
-        <a href="https://iloveimg.com" class="card c-purple searchable link-anim">
-          <div class="card-icon">🪄</div>
-          <div class="card-title">Background Remover</div>
-          <div class="card-subtitle">Remove photo background</div>
-        </a>
       </div>
     </div>
 
@@ -519,14 +574,37 @@
       <div class="author-name">By Vishnu Autade</div>
     </div>
   </div>
-    <script>
+  <script>
+    const pageParticleArea = document.getElementById("pageGoldParticles");
+    const headerParticleArea = document.getElementById("headerGoldParticles");
+
+    setInterval(() => {
+      const p = document.createElement("span");
+      p.className = "page-particle";
+      p.style.left = Math.random() * 100 + "%";
+      const size = (3 + Math.random() * 3) + "px";
+      p.style.width = size;
+      p.style.height = size;
+      p.style.animationDuration = (4 + Math.random() * 3) + "s";
+      pageParticleArea.appendChild(p);
+      setTimeout(() => p.remove(), 7000);
+    }, 200);
+
+    setInterval(() => {
+      const hp = document.createElement("span");
+      hp.className = "header-particle";
+      hp.style.left = Math.random() * 100 + "%";
+      hp.style.animationDuration = (2 + Math.random() * 2) + "s";
+      headerParticleArea.appendChild(hp);
+      setTimeout(() => hp.remove(), 4000);
+    }, 250);
+
     const LOADING_DURATION = 1000;
     const loader = document.getElementById('custom-loader');
     const progressFill = document.getElementById('progress-fill');
     const progressPercent = document.getElementById('progress-percent');
     const clickableLinks = document.querySelectorAll('.link-anim');
     let timer = null;
-    let activeSectionFilter = 'all';
 
     clickableLinks.forEach(function(link) {
       link.addEventListener('click', function(event) {
@@ -567,13 +645,6 @@
       progressPercent.innerText = '0%';
     });
 
-    function filterSection(sectionId, btnElement) {
-      activeSectionFilter = sectionId;
-      document.querySelectorAll('.pill-btn').forEach(btn => btn.classList.remove('active'));
-      if (btnElement) btnElement.classList.add('active');
-      filterServices();
-    }
-
     function filterServices() {
       const searchText = document.getElementById('serviceSearch').value.toLowerCase().trim();
       const clearBtn = document.getElementById('clearBtn');
@@ -587,12 +658,6 @@
       rightBadge.style.display = hasText ? 'none' : 'flex';
 
       sections.forEach(function(section) {
-        const matchesTab = activeSectionFilter === 'all' || section.id === activeSectionFilter;
-        if (!matchesTab) {
-          section.style.display = 'none';
-          return;
-        }
-
         const cards = section.querySelectorAll('.searchable');
         let sectionHasMatch = false;
 
