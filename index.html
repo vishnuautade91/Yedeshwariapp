@@ -29,7 +29,6 @@
       min-height: 100dvh;
     }
 
-    /* नावाचा बार (Royal Header) - फक्त या बारमध्येच ॲनिमेशन राहील */
     .royal-header {
       position: relative;
       width: 100%;
@@ -137,7 +136,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .royal-header * {
+      .royal-header *, .card *, .yx-btn * {
         animation: none !important;
       }
     }
@@ -306,7 +305,19 @@
     .yx-address { color: #d1ccc2; font-size: 13px; line-height: 1.4; margin-bottom: 5px; }
     .yx-phone { color: #ffffff; font-size: 13.5px; font-weight: 600; }
     .yx-btn-row { display: flex; gap: 10px; margin-top: 2px; }
-    .yx-btn { flex: 1; padding: 11px 14px; border-radius: 13px; font-size: 13.5px; font-weight: 700; text-decoration: none; text-align: center; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    
+    .yx-btn { 
+      flex: 1; 
+      padding: 11px 14px; 
+      border-radius: 13px; 
+      font-size: 13.5px; 
+      font-weight: 700; 
+      text-decoration: none; 
+      text-align: center; 
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); 
+    }
     .yx-btn:active { transform: scale(0.92); }
     .yx-call { background: #e6d3a3; color: #120e07; }
     .yx-wa { background: rgba(52, 211, 153, 0.14); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.38); }
@@ -333,22 +344,80 @@
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
     }
 
-    .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(255, 255, 255, 0.22) 0%, transparent 70%); opacity: 0; transform: scale(0.5); transition: opacity 0.22s ease, transform 0.28s ease; pointer-events: none; }
+    .btn-particle {
+      position: absolute;
+      bottom: 0;
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      background: var(--p-color, gold);
+      box-shadow: 0 0 8px var(--p-color, gold);
+      animation: riseBtn 2.8s linear forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes riseBtn {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-165px) scale(0.6); opacity: 0; }
+    }
+
+    @keyframes pulseBlue {
+      0%, 100% { box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.08); }
+      50% { box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.24), 0 0 10px rgba(56, 189, 248, 0.15); }
+    }
+    @keyframes pulseGreen {
+      0%, 100% { box-shadow: inset 0 0 12px rgba(45, 212, 191, 0.08); }
+      50% { box-shadow: inset 0 0 22px rgba(45, 212, 191, 0.24), 0 0 10px rgba(45, 212, 191, 0.15); }
+    }
+    @keyframes pulseAmber {
+      0%, 100% { box-shadow: inset 0 0 14px rgba(245, 158, 11, 0.12); }
+      50% { box-shadow: inset 0 0 26px rgba(245, 158, 11, 0.32), 0 0 12px rgba(245, 158, 11, 0.2); }
+    }
+    @keyframes pulsePurple {
+      0%, 100% { box-shadow: inset 0 0 12px rgba(168, 85, 247, 0.08); }
+      50% { box-shadow: inset 0 0 22px rgba(168, 85, 247, 0.24), 0 0 10px rgba(168, 85, 247, 0.15); }
+    }
+    @keyframes pulseRose {
+      0%, 100% { box-shadow: inset 0 0 12px rgba(244, 63, 94, 0.08); }
+      50% { box-shadow: inset 0 0 22px rgba(244, 63, 94, 0.24), 0 0 10px rgba(244, 63, 94, 0.15); }
+    }
+    @keyframes pulseEmerald {
+      0%, 100% { box-shadow: inset 0 0 12px rgba(52, 211, 153, 0.08); }
+      50% { box-shadow: inset 0 0 22px rgba(52, 211, 153, 0.24), 0 0 10px rgba(52, 211, 153, 0.15); }
+    }
+    @keyframes pulseOrange {
+      0%, 100% { box-shadow: inset 0 0 12px rgba(249, 115, 22, 0.08); }
+      50% { box-shadow: inset 0 0 22px rgba(249, 115, 22, 0.24), 0 0 10px rgba(249, 115, 22, 0.15); }
+    }
+
+    @keyframes iconBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(255, 255, 255, 0.22) 0%, transparent 70%); opacity: 0; transform: scale(0.5); transition: opacity 0.22s ease, transform 0.28s ease; pointer-events: none; z-index: 2; }
     .card:active, .card.is-tapped { transform: scale(0.93); border-color: #ffffff; }
     .card:active::before, .card.is-tapped::before { opacity: 1; transform: scale(1.35); }
 
-    .card-icon { width: 48px; height: 48px; border-radius: 13px; background: var(--c-icon-bg); border: 1px solid var(--c-border); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .card:active .card-icon, .card.is-tapped .card-icon { transform: scale(1.12); }
-    .card-title { color: var(--c-title); font-size: 17px; font-weight: 700; line-height: 1.25; margin-bottom: 6px; }
-    .card-subtitle { color: #a39e93; font-size: 13px; line-height: 1.38; }
+    .card-icon { width: 48px; height: 48px; border-radius: 13px; background: var(--c-icon-bg); border: 1px solid var(--c-border); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; position: relative; z-index: 2; animation: iconBob 3s ease-in-out infinite; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .card:nth-child(2) .card-icon { animation-delay: 0.4s; }
+    .card:nth-child(3) .card-icon { animation-delay: 0.8s; }
+    .card:nth-child(4) .card-icon { animation-delay: 1.2s; }
+    .card:nth-child(5) .card-icon { animation-delay: 1.6s; }
+    .card:nth-child(6) .card-icon { animation-delay: 2.0s; }
 
-    .c-blue    { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.11);  --c-icon-bg: rgba(56, 189, 248, 0.16);  --c-border: rgba(56, 189, 248, 0.36); }
-    .c-green   { --c-accent: #2dd4bf; --c-tint: rgba(45, 212, 191, 0.11);  --c-icon-bg: rgba(45, 212, 191, 0.16);  --c-border: rgba(45, 212, 191, 0.36); }
-    .c-emerald { --c-accent: #34d399; --c-tint: rgba(52, 211, 153, 0.11);  --c-icon-bg: rgba(52, 211, 153, 0.16);  --c-border: rgba(52, 211, 153, 0.36); }
-    .c-amber   { --c-accent: #f59e0b; --c-tint: rgba(245, 158, 11, 0.14);  --c-icon-bg: rgba(245, 158, 11, 0.18);  --c-border: rgba(245, 158, 11, 0.45); --c-title: #fbbf24; }
-    .c-purple  { --c-accent: #c084fc; --c-tint: rgba(168, 85, 247, 0.12);  --c-icon-bg: rgba(168, 85, 247, 0.17);  --c-border: rgba(168, 85, 247, 0.36); }
-    .c-rose    { --c-accent: #fb7185; --c-tint: rgba(244, 63, 94, 0.11);   --c-icon-bg: rgba(244, 63, 94, 0.16);   --c-border: rgba(244, 63, 94, 0.36); }
-    .c-orange  { --c-accent: #fb923c; --c-tint: rgba(249, 115, 22, 0.11);  --c-icon-bg: rgba(249, 115, 22, 0.16);  --c-border: rgba(249, 115, 22, 0.36); }
+    .card:active .card-icon, .card.is-tapped .card-icon { transform: scale(1.12); }
+    .card-title { color: var(--c-title); font-size: 17px; font-weight: 700; line-height: 1.25; margin-bottom: 6px; position: relative; z-index: 2; }
+    .card-subtitle { color: #a39e93; font-size: 13px; line-height: 1.38; position: relative; z-index: 2; }
+
+    .c-blue    { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.11);  --c-icon-bg: rgba(56, 189, 248, 0.16);  --c-border: rgba(56, 189, 248, 0.36);  animation: pulseBlue 3.4s infinite; }
+    .c-green   { --c-accent: #2dd4bf; --c-tint: rgba(45, 212, 191, 0.11);  --c-icon-bg: rgba(45, 212, 191, 0.16);  --c-border: rgba(45, 212, 191, 0.36);  animation: pulseGreen 3.8s infinite 0.5s; }
+    .c-emerald { --c-accent: #34d399; --c-tint: rgba(52, 211, 153, 0.11);  --c-icon-bg: rgba(52, 211, 153, 0.16);  --c-border: rgba(52, 211, 153, 0.36);  animation: pulseEmerald 3.6s infinite 1s; }
+    .c-amber   { --c-accent: #f59e0b; --c-tint: rgba(245, 158, 11, 0.14);  --c-icon-bg: rgba(245, 158, 11, 0.18);  --c-border: rgba(245, 158, 11, 0.45); --c-title: #fbbf24; animation: pulseAmber 3.2s infinite 0.3s; }
+    .c-purple  { --c-accent: #c084fc; --c-tint: rgba(168, 85, 247, 0.12);  --c-icon-bg: rgba(168, 85, 247, 0.17);  --c-border: rgba(168, 85, 247, 0.36);  animation: pulsePurple 4s infinite 0.7s; }
+    .c-rose    { --c-accent: #fb7185; --c-tint: rgba(244, 63, 94, 0.11);   --c-icon-bg: rgba(244, 63, 94, 0.16);   --c-border: rgba(244, 63, 94, 0.36);   animation: pulseRose 3.5s infinite 1.2s; }
+    .c-orange  { --c-accent: #fb923c; --c-tint: rgba(249, 115, 22, 0.11);  --c-icon-bg: rgba(249, 115, 22, 0.16);  --c-border: rgba(249, 115, 22, 0.36);  animation: pulseOrange 3.7s infinite 0.9s; }
 
     .no-results { text-align: center; color: #a39e93; padding: 28px 10px; display: none; font-size: 15px; }
     .footer-watermark { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center; width: 100%; }
@@ -409,37 +478,37 @@
         <span>Quick Services</span>
       </div>
       <div class="grid">
-        <a href="https://majhinaukri.in" class="card c-blue searchable link-anim">
+        <a href="https://majhinaukri.in" class="card c-blue searchable link-anim anim-btn" data-particle="#38bdf8">
           <div class="card-icon">💼</div>
           <div class="card-title">Majhi Naukri</div>
           <div class="card-subtitle">Latest jobs, admit card & results</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/m/index1.html" class="card c-green searchable link-anim">
+        <a href="https://vishnuautade91.gt.tc/m/index1.html" class="card c-green searchable link-anim anim-btn" data-particle="#2dd4bf">
           <div class="card-icon">📑</div>
           <div class="card-title">Tahsil Documents</div>
           <div class="card-subtitle">Required documents for certificates</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/dbt/mahadbt.html" class="card c-amber searchable link-anim">
+        <a href="https://vishnuautade91.gt.tc/dbt/mahadbt.html" class="card c-amber searchable link-anim anim-btn" data-particle="#fbbf24">
           <div class="card-icon">🎓</div>
           <div class="card-title">शिष्यवृत्ती (Scholarship) योजना</div>
           <div class="card-subtitle">सर्व शिष्यवृत्ती व आवश्यक कागदपत्रे</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/aa/aa.html" class="card c-purple searchable link-anim">
+        <a href="https://vishnuautade91.gt.tc/aa/aa.html" class="card c-purple searchable link-anim anim-btn" data-particle="#c084fc">
           <div class="card-icon">🏛️</div>
           <div class="card-title">Aadhaar & E-Seva</div>
           <div class="card-subtitle">Certificates & update</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/other/other.html" class="card c-rose searchable link-anim">
+        <a href="https://vishnuautade91.gt.tc/other/other.html" class="card c-rose searchable link-anim anim-btn" data-particle="#fb7185">
           <div class="card-icon">📁</div>
           <div class="card-title">Business & Document Services</div>
           <div class="card-subtitle">Shop Act, Udyam, Food License & Passport</div>
         </a>
 
-        <a href="https://digitalsatbara.mahabhumi.gov.in/dslr" class="card c-emerald searchable link-anim">
+        <a href="https://digitalsatbara.mahabhumi.gov.in/dslr" class="card c-emerald searchable link-anim anim-btn" data-particle="#34d399">
           <div class="card-icon">🌾</div>
           <div class="card-title">7/12 & Farmer Services</div>
           <div class="card-subtitle">PM Kisan, Pik Vima & Satbara</div>
@@ -459,8 +528,8 @@
             <div class="yx-phone">Phone: 9527019827</div>
           </div>
           <div class="yx-btn-row">
-            <a href="tel:+919527019827" class="yx-btn yx-call">📞 Call Shop</a>
-            <a href="https://wa.me" class="yx-btn yx-wa link-anim">💬 WhatsApp</a>
+            <a href="tel:+919527019827" class="yx-btn yx-call anim-btn" data-particle="#ffffff">📞 Call Shop</a>
+            <a href="https://wa.me" class="yx-btn yx-wa link-anim anim-btn" data-particle="#34d399">💬 WhatsApp</a>
           </div>
         </div>
 
@@ -471,8 +540,8 @@
             <div class="yx-phone">Phone: 9423019827</div>
           </div>
           <div class="yx-btn-row">
-            <a href="tel:+919423019827" class="yx-btn yx-call">📞 Call Shop</a>
-            <a href="https://wa.me" class="yx-btn yx-wa link-anim">💬 WhatsApp</a>
+            <a href="tel:+919423019827" class="yx-btn yx-call anim-btn" data-particle="#ffffff">📞 Call Shop</a>
+            <a href="https://wa.me" class="yx-btn yx-wa link-anim anim-btn" data-particle="#34d399">💬 WhatsApp</a>
           </div>
         </div>
 
@@ -483,8 +552,8 @@
             <div class="yx-phone">Phone: 9049350331</div>
           </div>
           <div class="yx-btn-row">
-            <a href="tel:+919049350331" class="yx-btn yx-call">📞 Call Office</a>
-            <a href="https://wa.me" class="yx-btn yx-wa link-anim">💬 WhatsApp</a>
+            <a href="tel:+919049350331" class="yx-btn yx-call anim-btn" data-particle="#ffffff">📞 Call Office</a>
+            <a href="https://wa.me" class="yx-btn yx-wa link-anim anim-btn" data-particle="#34d399">💬 WhatsApp</a>
           </div>
         </div>
       </div>
@@ -496,22 +565,22 @@
         <span>PDF Tools</span>
       </div>
       <div class="grid">
-        <a href="https://www.ilovepdf.com/merge_pdf" class="card c-rose searchable link-anim">
+        <a href="https://www.ilovepdf.com/merge_pdf" class="card c-rose searchable link-anim anim-btn" data-particle="#fb7185">
           <div class="card-icon">📑</div>
           <div class="card-title">PDF Merge</div>
           <div class="card-subtitle">Combine multiple PDFs</div>
         </a>
-        <a href="https://www.ilovepdf.com/split_pdf" class="card c-orange searchable link-anim">
+        <a href="https://www.ilovepdf.com/split_pdf" class="card c-orange searchable link-anim anim-btn" data-particle="#fb923c">
           <div class="card-icon">✂️</div>
           <div class="card-title">PDF Split</div>
           <div class="card-subtitle">Extract PDF pages</div>
         </a>
-        <a href="https://www.ilovepdf.com/compress_pdf" class="card c-emerald searchable link-anim">
+        <a href="https://www.ilovepdf.com/compress_pdf" class="card c-emerald searchable link-anim anim-btn" data-particle="#34d399">
           <div class="card-icon">🗜️</div>
           <div class="card-title">PDF Compress</div>
           <div class="card-subtitle">Reduce PDF file size</div>
         </a>
-        <a href="https://www.ilovepdf.com/jpg_to_pdf" class="card c-amber searchable link-anim">
+        <a href="https://www.ilovepdf.com/jpg_to_pdf" class="card c-amber searchable link-anim anim-btn" data-particle="#fbbf24">
           <div class="card-icon">🖼️</div>
           <div class="card-title">Image to PDF</div>
           <div class="card-subtitle">JPG, PNG to PDF</div>
@@ -537,6 +606,24 @@
       headerParticleArea.appendChild(hp);
       setTimeout(() => hp.remove(), 4000);
     }, 250);
+
+    // सर्च बारच्या खालील सर्व बॉक्सेस व बटन्समध्ये फक्त पार्टिकल्स लावणे (शाईन काढून टाकली आहे)
+    const animatedButtons = document.querySelectorAll('.anim-btn');
+    animatedButtons.forEach((btn) => {
+      const pColor = btn.getAttribute('data-particle') || 'gold';
+      const intervalTime = 700 + Math.floor(Math.random() * 600);
+
+      setInterval(() => {
+        if (btn.offsetParent === null) return;
+        const bp = document.createElement("span");
+        bp.className = "btn-particle";
+        bp.style.setProperty('--p-color', pColor);
+        bp.style.left = (12 + Math.random() * 76) + "%";
+        bp.style.animationDuration = (2.2 + Math.random() * 1.4) + "s";
+        btn.appendChild(bp);
+        setTimeout(() => bp.remove(), 3600);
+      }, intervalTime);
+    });
 
     const LOADING_DURATION = 1000;
     const loader = document.getElementById('custom-loader');
