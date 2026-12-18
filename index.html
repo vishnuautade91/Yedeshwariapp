@@ -226,7 +226,6 @@
       overflow: hidden;
     }
 
-    /* scaleX वापरल्यामुळे प्रोग्रेस बार 60fps एकदम स्मूथ चालेल */
     .progress-fill {
       width: 100%;
       height: 100%;
@@ -363,12 +362,12 @@
     .btn-particle {
       position: absolute;
       bottom: 0;
-      width: 3.5px;
-      height: 3.5px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
       background: var(--p-color, gold);
-      box-shadow: 0 0 7px var(--p-color, gold);
-      animation: riseBtn 2.6s linear forwards;
+      box-shadow: 0 0 8px var(--p-color, gold);
+      animation: riseBtn 2.5s linear forwards;
       pointer-events: none;
       z-index: 1;
       will-change: transform, opacity;
@@ -472,10 +471,10 @@
           <div class="card-subtitle">Latest jobs, admit card & results</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/m/index1.html" class="card c-green searchable link-anim anim-btn" data-particle="#2dd4bf">
-          <div class="card-icon">📑</div>
-          <div class="card-title">Tahsil Documents</div>
-          <div class="card-subtitle">Required documents for certificates</div>
+        <a href="https://vishnuautade91.gt.tc/p/p.html?i=1" class="card c-purple searchable link-anim anim-btn" data-particle="#c084fc">
+          <div class="card-icon">👤</div>
+          <div class="card-title">My Profile</div>
+          <div class="card-subtitle">Vishnu Autade</div>
         </a>
 
         <a href="https://vishnuautade91.gt.tc/dbt/mahadbt.html" class="card c-amber searchable link-anim anim-btn" data-particle="#fbbf24">
@@ -483,11 +482,11 @@
           <div class="card-title">शिष्यवृत्ती (Scholarship) योजना</div>
           <div class="card-subtitle">सर्व शिष्यवृत्ती व आवश्यक कागदपत्रे</div>
         </a>
-        
-        <a href="https://vishnuautade91.gt.tc/aa/aa.html" class="card c-purple searchable link-anim anim-btn" data-particle="#c084fc">
-          <div class="card-icon">🏛️</div>
-          <div class="card-title">Aadhaar & E-Seva</div>
-          <div class="card-subtitle">Certificates & update</div>
+
+        <a href="https://vishnuautade91.gt.tc/m/index1.html" class="card c-green searchable link-anim anim-btn" data-particle="#2dd4bf">
+          <div class="card-icon">📑</div>
+          <div class="card-title">Tahsil Documents</div>
+          <div class="card-subtitle">Required documents for certificates</div>
         </a>
 
         <a href="https://vishnuautade91.gt.tc/other/other.html" class="card c-rose searchable link-anim anim-btn" data-particle="#fb7185">
@@ -496,7 +495,7 @@
           <div class="card-subtitle">Shop Act, Udyam, Food License & Passport</div>
         </a>
 
-        <a href="https://digitalsatbara.mahabhumi.gov.in/dslr" class="card c-emerald searchable link-anim anim-btn" data-particle="#34d399">
+        <a href="https://mhdcs.agristack.gov.in/crop-survey-mh/#/" class="card c-emerald searchable link-anim anim-btn" data-particle="#34d399">
           <div class="card-icon">🌾</div>
           <div class="card-title">7/12 & Farmer Services</div>
           <div class="card-subtitle">PM Kisan, Pik Vima & Satbara</div>
@@ -587,7 +586,6 @@
     const headerParticleArea = document.getElementById("headerGoldParticles");
     const animatedButtons = Array.from(document.querySelectorAll('.anim-btn'));
 
-    // वरच्या बारसाठी स्मूथ पार्टिकल्स
     setInterval(() => {
       if (document.hidden) return;
       const hp = document.createElement("span");
@@ -595,26 +593,30 @@
       hp.style.left = Math.random() * 100 + "%";
       headerParticleArea.appendChild(hp);
       setTimeout(() => hp.remove(), 2800);
-    }, 320);
+    }, 280);
 
-    // सर्व बॉक्सेससाठी एकत्रित हलका व स्मूथ पार्टिकल लूप (लॅग फ्री)
     let btnIndex = 0;
     setInterval(() => {
       if (document.hidden || animatedButtons.length === 0) return;
-      const btn = animatedButtons[btnIndex % animatedButtons.length];
-      btnIndex++;
 
-      if (btn.offsetParent === null) return;
-      const pColor = btn.getAttribute('data-particle') || 'gold';
-      const bp = document.createElement("span");
-      bp.className = "btn-particle";
-      bp.style.setProperty('--p-color', pColor);
-      bp.style.left = (15 + Math.random() * 70) + "%";
-      btn.appendChild(bp);
-      setTimeout(() => bp.remove(), 2600);
-    }, 110);
+      for (let i = 0; i < 3; i++) {
+        const btn = animatedButtons[btnIndex % animatedButtons.length];
+        btnIndex++;
 
-    // 60fps Butter-Smooth लोडिंग ॲनिमेशन (requestAnimationFrame सह)
+        if (btn.offsetParent === null) continue;
+        const pColor = btn.getAttribute('data-particle') || 'gold';
+        const bp = document.createElement("span");
+        bp.className = "btn-particle";
+        bp.style.setProperty('--p-color', pColor);
+        bp.style.left = (10 + Math.random() * 80) + "%";
+        const size = (3 + Math.random() * 2.5) + "px";
+        bp.style.width = size;
+        bp.style.height = size;
+        btn.appendChild(bp);
+        setTimeout(() => bp.remove(), 2500);
+      }
+    }, 100);
+
     const LOADING_DURATION = 950;
     const loader = document.getElementById('custom-loader');
     const progressFill = document.getElementById('progress-fill');
@@ -646,7 +648,6 @@
             const elapsed = timestamp - startTime;
             const progress = Math.min(elapsed / LOADING_DURATION, 1);
 
-            // स्मूथ ईझिंग (Ease-out) इफेक्ट
             const easedProgress = 1 - Math.pow(1 - progress, 2);
             const percent = Math.round(easedProgress * 100);
 
