@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Yedeshwari Multiservices</title>
-  <link rel="preload" as="image" href="vvvvvvvv" fetchpriority="high">
+  <link rel="preload" as="image" href="https://gt.tc" fetchpriority="high">
   <style>
     * {
       box-sizing: border-box;
@@ -37,29 +37,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 14px 14px;
+      padding: 14px;
       margin-bottom: 14px;
       border-radius: 18px;
       overflow: hidden;
-      background: linear-gradient(120deg, #090701, #211600, #090701);
-      border: 1px solid rgba(214, 165, 43, 0.35);
-      border-bottom: 2px solid #d6a52b;
+      background: linear-gradient(120deg, #13091f, #26143a, #120b1c);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-bottom: 2px solid #c084fc;
       min-height: 76px;
       transform: translateZ(0);
-    }
-
-    .royal-header .shine {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(
-        90deg, transparent, rgba(255, 215, 70, 0.3), transparent
-      );
-      animation: shineMove 4s infinite ease-in-out;
-      pointer-events: none;
-      will-change: transform;
     }
 
     .header-particle {
@@ -68,32 +54,29 @@
       width: 4px;
       height: 4px;
       border-radius: 50%;
-      background: gold;
-      box-shadow: 0 0 8px gold;
+      background: #e9d5ff;
+      box-shadow: 0 0 8px #c084fc;
       animation: riseHeader 2.8s linear forwards;
       pointer-events: none;
-      will-change: transform, opacity;
+      z-index: 1;
     }
 
     .va-logo {
       font-family: Georgia, serif;
       font-size: clamp(26px, 7.5vw, 36px);
-      font-weight: bold;
-      color: #ffdc72;
-      text-shadow: 0 0 8px gold, 0 0 20px orange;
-      animation: logoGlow 2s infinite alternate ease-in-out;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, #e9d5ff, #c084fc, #f472b6, #ffffff);
+      background-size: 200% auto;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      animation: goldText 3s linear infinite;
       z-index: 2;
       line-height: 1;
       flex-shrink: 0;
-      will-change: transform;
     }
 
-    .brand-info {
-      flex: 1;
-      text-align: center;
-      z-index: 2;
-      min-width: 0;
-    }
+    .brand-info { flex: 1; text-align: center; z-index: 2; min-width: 0; }
 
     .brand-title {
       margin: 0;
@@ -101,9 +84,7 @@
       font-weight: 900;
       white-space: nowrap;
       letter-spacing: 0.2px;
-      background: linear-gradient(
-        90deg, #fff1a8, #ffbd25, #fff8cb, #d58b00
-      );
+      background: linear-gradient(90deg, #ffffff, #e9d5ff, #c084fc, #f472b6, #ffffff);
       background-size: 200% auto;
       color: transparent;
       background-clip: text;
@@ -115,34 +96,15 @@
       margin: 5px 0 0;
       font-size: clamp(10.5px, 3vw, 12.5px);
       font-weight: 700;
-      color: #ffe8a0;
+      color: #e9d5ff;
       letter-spacing: 1.6px;
       text-transform: uppercase;
     }
 
-    @keyframes goldText {
-      to { background-position: 200% center; }
-    }
-
-    @keyframes logoGlow {
-      from { transform: scale3d(1, 1, 1); }
-      to { transform: scale3d(1.06, 1.06, 1); }
-    }
-
-    @keyframes shineMove {
-      0% { transform: translate3d(-150%, 0, 0) skewX(-25deg); }
-      60%, 100% { transform: translate3d(350%, 0, 0) skewX(-25deg); }
-    }
-
+    @keyframes goldText { to { background-position: 200% center; } }
     @keyframes riseHeader {
       from { transform: translate3d(0, 0, 0); opacity: 1; }
       to { transform: translate3d(0, -80px, 0); opacity: 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .royal-header *, .card *, .yx-btn * {
-        animation: none !important;
-      }
     }
     #custom-loader {
       position: fixed;
@@ -164,127 +126,24 @@
       visibility: hidden;
       pointer-events: none;
       transform: scale3d(0.98, 0.98, 1);
-      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                  visibility 0.22s ease;
-      will-change: opacity, transform;
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
     }
 
-    #custom-loader.active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: scale3d(1, 1, 1);
-    }
+    #custom-loader.active { opacity: 1; visibility: visible; pointer-events: auto; transform: scale3d(1, 1, 1); }
+    .loader-logo-wrap { margin-bottom: 22px; animation: logoFloat 1.8s ease-in-out infinite; }
+    .loader-logo-img { width: 118px; height: 118px; object-fit: contain; border-radius: 26px; box-shadow: 0 0 24px rgba(56, 189, 248, 0.35); border: 1.5px solid rgba(56, 189, 248, 0.45); }
+    @keyframes logoFloat { 0%, 100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); } 50% { transform: translate3d(0, -4px, 0) scale3d(1.04, 1.04, 1); } }
 
-    .loader-logo-wrap {
-      margin-bottom: 22px;
-      animation: logoFloat 1.8s ease-in-out infinite;
-      will-change: transform;
-    }
+    .progress-box { width: 100%; max-width: min(340px, 88vw); margin-bottom: 20px; }
+    .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 4px; font-size: clamp(14px, 4vw, 17px); font-weight: 800; letter-spacing: 1.5px; color: #a5f3fc; font-variant-numeric: tabular-nums; }
+    .progress-track { width: 100%; height: 18px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 50px; padding: 3px; overflow: hidden; }
+    .progress-fill { width: 100%; height: 100%; border-radius: 50px; background: linear-gradient(90deg, #06b6d4, #38bdf8, #818cf8); transform-origin: left center; transform: scale3d(0, 1, 1); }
+    .rainbow-name { font-size: clamp(22px, 7vw, 28px); font-weight: 900; letter-spacing: 0.8px; background: linear-gradient(90deg, #ff0055, #ff8800, #ffee00, #00ff77, #00ccff, #aa00ff, #ff0055); background-size: 250% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: rainbowFlow 1.8s linear infinite; }
+    .rainbow-role { font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; margin-top: 6px; color: #e2e8f0; }
 
-    .loader-logo-img {
-      width: 118px;
-      height: 118px;
-      object-fit: contain;
-      border-radius: 26px;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
-    }
-
-    @keyframes logoFloat {
-      0%, 100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
-      50% { transform: translate3d(0, -4px, 0) scale3d(1.04, 1.04, 1); }
-    }
-
-    .progress-box {
-      width: 100%;
-      max-width: min(340px, 88vw);
-      margin-bottom: 20px;
-    }
-
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      padding: 0 4px;
-      font-size: clamp(14px, 4vw, 17px);
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: #a5f3fc;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 18px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 50px;
-      padding: 3px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      width: 100%;
-      height: 100%;
-      border-radius: 50px;
-      background: linear-gradient(90deg, #06b6d4, #38bdf8, #818cf8);
-      transform-origin: left center;
-      transform: scale3d(0, 1, 1);
-      will-change: transform;
-    }
-
-    .rainbow-name {
-      font-size: clamp(22px, 7vw, 28px);
-      font-weight: 900;
-      letter-spacing: 0.8px;
-      background: linear-gradient(90deg, #ff0055, #ff8800, #ffee00, #00ff77, #00ccff, #aa00ff, #ff0055);
-      background-size: 250% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: rainbowFlow 1.8s linear infinite;
-    }
-
-    .rainbow-role {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      margin-top: 6px;
-      color: #e2e8f0;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 460px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .search-wrapper {
-      position: sticky;
-      top: 8px;
-      z-index: 100;
-      margin-bottom: 18px;
-      width: 100%;
-      transform: translateZ(0);
-    }
-
-    .search-input {
-      width: 100%;
-      background: rgba(26, 22, 16, 0.96);
-      border: 1px solid rgba(230, 211, 163, 0.28);
-      border-radius: 16px;
-      padding: 13px 46px 13px 42px;
-      color: #ffffff;
-      font-size: 14.5px;
-      outline: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      transition: border-color 0.2s ease;
-    }
-
+    .container { width: 100%; max-width: 460px; display: flex; flex-direction: column; }
+    .search-wrapper { position: sticky; top: 8px; z-index: 100; margin-bottom: 18px; width: 100%; }
+    .search-input { width: 100%; background: rgba(26, 22, 16, 0.96); border: 1px solid rgba(230, 211, 163, 0.28); border-radius: 16px; padding: 13px 46px 13px 42px; color: #ffffff; font-size: 14.5px; outline: none; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); transition: border-color 0.2s ease; }
     .search-input:focus { border-color: #e6d3a3; }
     .search-emoji { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; pointer-events: none; }
     .search-right-badge { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 9px; background: rgba(230, 211, 163, 0.14); border: 1px solid rgba(230, 211, 163, 0.28); display: flex; align-items: center; justify-content: center; font-size: 14px; pointer-events: none; }
@@ -292,13 +151,7 @@
     .category-section { margin-bottom: 26px; width: 100%; }
     .section-header { display: flex; align-items: center; gap: 8px; color: #e6d3a3; font-size: 18px; font-weight: 700; margin-bottom: 14px; }
     .sparkle-icon { width: 18px; height: 18px; fill: #e6d3a3; flex-shrink: 0; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      width: 100%;
-    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; }
 
     .shop-hero-card {
       grid-column: span 2;
@@ -309,32 +162,85 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
-      transform: translateZ(0);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.2s ease;
     }
-
     .shop-hero-card:active { transform: scale3d(0.98, 0.98, 1); }
-    .yx-title { color: #f6c453; font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .yx-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .yx-title { color: #f6c453; font-size: 17px; font-weight: 800; }
+
+    .status-pill { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; flex-shrink: 0; overflow: hidden; }
+    .status-pill::after { content: ""; position: absolute; top: 0; left: 0; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent); animation: pillShimmer 3.2s infinite ease-in-out; }
+    @keyframes pillShimmer { 0% { transform: translate3d(-180%, 0, 0) skewX(-20deg); } 50%, 100% { transform: translate3d(280%, 0, 0) skewX(-20deg); } }
+
+    .status-pill.is-open { background: rgba(52, 211, 153, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); box-shadow: 0 0 10px rgba(52, 211, 153, 0.16); }
+    .status-pill.is-closed { background: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.42); box-shadow: 0 0 8px rgba(244, 63, 94, 0.14); }
+    .status-pill.is-holiday { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.48); box-shadow: 0 0 10px rgba(245, 158, 11, 0.18); }
+
+    .status-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; }
+    .status-pill.is-open .status-dot { background-color: #34d399; box-shadow: 0 0 6px #34d399; }
+    .status-pill.is-open .status-dot::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid #34d399; animation: radarRipple 1.6s infinite ease-out; }
+    .status-pill.is-closed .status-dot { background-color: #fb7185; animation: softBlink 2s infinite ease-in-out; }
+    .status-pill.is-holiday .status-dot { background-color: #fbbf24; animation: softBlink 1.8s infinite ease-in-out; }
+    @keyframes radarRipple { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }
+    @keyframes softBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
     .yx-address { color: #d1ccc2; font-size: 13px; line-height: 1.4; margin-bottom: 5px; }
+    .yx-time { color: #a5f3fc; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
     .yx-phone { color: #ffffff; font-size: 13.5px; font-weight: 600; }
     .yx-btn-row { display: flex; gap: 10px; margin-top: 2px; }
-    
-    .yx-btn { 
-      flex: 1; 
-      padding: 11px 14px; 
-      border-radius: 13px; 
-      font-size: 13.5px; 
-      font-weight: 700; 
-      text-decoration: none; 
-      text-align: center; 
-      position: relative;
-      overflow: hidden;
-      transform: translateZ(0);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); 
-    }
+    .yx-btn { flex: 1; padding: 11px 14px; border-radius: 13px; font-size: 13.5px; font-weight: 700; text-decoration: none; text-align: center; position: relative; overflow: hidden; transition: transform 0.18s ease; }
     .yx-btn:active { transform: scale3d(0.94, 0.94, 1); }
-    .yx-call { background: #e6d3a3; color: #120e07; }
+    .yx-call { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.42); box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.12); }
     .yx-wa { background: rgba(52, 211, 153, 0.14); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.38); }
+    .ribbon-wrapper {
+      position: relative;
+      width: 100%;
+      margin: 4px 0 26px;
+      padding: 0 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .ribbon-banner {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(90deg, #064e3b, #0f766e, #0d9488, #0f766e, #064e3b);
+      border-top: 1.5px solid #5eead4;
+      border-bottom: 1.5px solid #5eead4;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 0 16px rgba(94, 234, 212, 0.22);
+      z-index: 2;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .ribbon-wrapper::before,
+    .ribbon-wrapper::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      width: 18px;
+      height: 100%;
+      background: #022c22;
+      border: 1px solid rgba(94, 234, 212, 0.4);
+      z-index: 1;
+    }
+
+    .ribbon-wrapper::before { left: 2px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%); }
+    .ribbon-wrapper::after { right: 2px; clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%); }
+
+    .ribbon-left { display: flex; align-items: center; gap: 10px; position: relative; z-index: 2; }
+    .ribbon-emoji { font-size: 23px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.45)); }
+    .ribbon-title { color: #ffffff; font-size: 15.5px; font-weight: 800; letter-spacing: 0.3px; }
+    .ribbon-sub { color: #99f6e4; font-size: 11px; font-weight: 600; }
+    .ribbon-right { background: rgba(6, 24, 20, 0.78); border: 1px solid #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.25); padding: 5px 12px; border-radius: 999px; display: flex; align-items: center; gap: 6px; flex-shrink: 0; position: relative; z-index: 2; }
+    .ribbon-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; animation: softBlink 1.3s infinite; }
+    .ribbon-count { color: #ffffff; font-size: 16.5px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.4px; }
 
     .card {
       --c-accent: #38bdf8;
@@ -342,7 +248,6 @@
       --c-icon-bg: rgba(56, 189, 248, 0.16);
       --c-border: rgba(56, 189, 248, 0.36);
       --c-title: #ffffff;
-
       background: linear-gradient(155deg, var(--c-tint) 0%, #151412 85%);
       border: 1px solid var(--c-border);
       border-radius: 22px;
@@ -355,51 +260,20 @@
       position: relative;
       overflow: hidden;
       word-wrap: break-word;
-      transform: translateZ(0);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
-    .btn-particle {
-      position: absolute;
-      bottom: 0;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--p-color, gold);
-      box-shadow: 0 0 8px var(--p-color, gold);
-      animation: riseBtn 2.5s linear forwards;
-      pointer-events: none;
-      z-index: 1;
-      will-change: transform, opacity;
-    }
+    .btn-particle { position: absolute; bottom: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--p-color, gold); box-shadow: 0 0 8px var(--p-color, gold); animation: riseBtn 2.5s linear forwards; pointer-events: none; z-index: 1; }
+    @keyframes riseBtn { from { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); opacity: 1; } to { transform: translate3d(0, -165px, 0) scale3d(0.6, 0.6, 1); opacity: 0; } }
+    @keyframes iconBob { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -3px, 0); } }
 
-    @keyframes riseBtn {
-      from { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); opacity: 1; }
-      to { transform: translate3d(0, -165px, 0) scale3d(0.6, 0.6, 1); opacity: 0; }
-    }
-
-    @keyframes iconBob {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -3px, 0); }
-    }
-
-    .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(255, 255, 255, 0.20) 0%, transparent 70%); opacity: 0; transform: scale3d(0.5, 0.5, 1); transition: opacity 0.18s ease, transform 0.22s ease; pointer-events: none; z-index: 2; }
     .card:active, .card.is-tapped { transform: scale3d(0.95, 0.95, 1); border-color: #ffffff; }
-    .card:active::before, .card.is-tapped::before { opacity: 1; transform: scale3d(1.3, 1.3, 1); }
-
-    .card-icon { width: 48px; height: 48px; border-radius: 13px; background: var(--c-icon-bg); border: 1px solid var(--c-border); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; position: relative; z-index: 2; animation: iconBob 3s ease-in-out infinite; will-change: transform; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
-    .card:nth-child(2) .card-icon { animation-delay: 0.4s; }
-    .card:nth-child(3) .card-icon { animation-delay: 0.8s; }
-    .card:nth-child(4) .card-icon { animation-delay: 1.2s; }
-    .card:nth-child(5) .card-icon { animation-delay: 1.6s; }
-    .card:nth-child(6) .card-icon { animation-delay: 2.0s; }
-
-    .card:active .card-icon, .card.is-tapped .card-icon { transform: scale3d(1.1, 1.1, 1); }
+    .card-icon { width: 48px; height: 48px; border-radius: 13px; background: var(--c-icon-bg); border: 1px solid var(--c-border); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; position: relative; z-index: 2; animation: iconBob 3s ease-in-out infinite; }
     .card-title { color: var(--c-title); font-size: 17px; font-weight: 700; line-height: 1.25; margin-bottom: 6px; position: relative; z-index: 2; }
     .card-subtitle { color: #a39e93; font-size: 13px; line-height: 1.38; position: relative; z-index: 2; }
 
     .c-blue    { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.11);  --c-icon-bg: rgba(56, 189, 248, 0.16);  --c-border: rgba(56, 189, 248, 0.36);  box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.14); }
-    .c-green   { --c-accent: #2dd4bf; --c-tint: rgba(45, 212, 191, 0.11);  --c-icon-bg: rgba(45, 212, 191, 0.16);  --c-border: rgba(45, 212, 191, 0.36);  box-shadow: inset 0 0 18px rgba(45, 212, 191, 0.14); }
+    .c-indigo  { --c-accent: #818cf8; --c-tint: rgba(129, 140, 248, 0.13); --c-icon-bg: rgba(129, 140, 248, 0.19); --c-border: rgba(129, 140, 248, 0.42); --c-title: #c7d2fe; box-shadow: inset 0 0 18px rgba(129, 140, 248, 0.16); }
     .c-emerald { --c-accent: #34d399; --c-tint: rgba(52, 211, 153, 0.11);  --c-icon-bg: rgba(52, 211, 153, 0.16);  --c-border: rgba(52, 211, 153, 0.36);  box-shadow: inset 0 0 18px rgba(52, 211, 153, 0.14); }
     .c-amber   { --c-accent: #f59e0b; --c-tint: rgba(245, 158, 11, 0.14);  --c-icon-bg: rgba(245, 158, 11, 0.18);  --c-border: rgba(245, 158, 11, 0.45); --c-title: #fbbf24; box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.18); }
     .c-purple  { --c-accent: #c084fc; --c-tint: rgba(168, 85, 247, 0.12);  --c-icon-bg: rgba(168, 85, 247, 0.17);  --c-border: rgba(168, 85, 247, 0.36);  box-shadow: inset 0 0 18px rgba(168, 85, 247, 0.14); }
@@ -410,8 +284,8 @@
     .footer-watermark { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center; width: 100%; }
     .made-by-line { color: #a39e93; font-size: 13.5px; margin-bottom: 4px; }
     .heart-beat { display: inline-block; animation: heartPulse 1.3s infinite; }
-    .author-name { color: #e6d3a3; font-size: 16px; font-weight: 700; }
-
+    .author-name { color: #e6d3a3; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .copyright-line { color: #8c867a; font-size: 13px; font-weight: 500; letter-spacing: 0.4px; }
     @keyframes rainbowFlow { 0% { background-position: 0% center; } 100% { background-position: 250% center; } }
     @keyframes heartPulse { 0%, 100% { transform: scale3d(1, 1, 1); } 50% { transform: scale3d(1.22, 1.22, 1); } }
   </style>
@@ -448,13 +322,12 @@
         <p class="brand-loc">✦ Latur ✦</p>
       </div>
 
-      <div class="shine"></div>
       <div id="headerGoldParticles"></div>
     </header>
 
     <div class="search-wrapper">
       <span class="search-emoji">🔍</span>
-      <input type="text" id="serviceSearch" class="search-input" placeholder="Search services or PDF tools..." onkeyup="filterServices()">
+      <input type="text" id="serviceSearch" class="search-input" placeholder="Search services or PDF tools..." oninput="filterServices()">
       <span id="searchRightIcon" class="search-right-badge">✨</span>
       <button id="clearBtn" class="clear-btn" onclick="clearSearch()">✕</button>
     </div>
@@ -483,7 +356,7 @@
           <div class="card-subtitle">सर्व शिष्यवृत्ती व आवश्यक कागदपत्रे</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/m/index1.html" class="card c-green searchable link-anim anim-btn" data-particle="#2dd4bf">
+        <a href="https://vishnuautade91.gt.tc/m/index1.html" class="card c-emerald searchable link-anim anim-btn" data-particle="#34d399">
           <div class="card-icon">📑</div>
           <div class="card-title">Tahsil Documents</div>
           <div class="card-subtitle">Required documents for certificates</div>
@@ -495,7 +368,7 @@
           <div class="card-subtitle">Shop Act, Udyam, Food License & Passport</div>
         </a>
 
-        <a href="https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://hsrpagrotech.com/crop-database/&ved=2ahUKEwi6kOnOwt2YAxWwhK8BHS5pJGgQFnoECEgQAQ&usg=AOvVaw3whVPgojrIDnSwYCuH8UQL" class="card c-emerald searchable link-anim anim-btn" data-particle="#34d399">
+        <a href="https://mahadhan.co.in/knowledge-centre/blogs/?_page=3" class="card c-indigo searchable link-anim anim-btn" data-particle="#818cf8">
           <div class="card-icon">🌾</div>
           <div class="card-title">7/12 & Farmer Services</div>
           <div class="card-subtitle">PM Kisan, Pik Vima & Satbara</div>
@@ -510,38 +383,65 @@
       <div class="grid">
         <div class="shop-hero-card searchable">
           <div>
-            <div class="yx-title">Yedeshwari Xerox And Multiservices</div>
+            <div class="yx-header-row">
+              <div class="yx-title">Yedeshwari Xerox And Multiservices</div>
+              <span class="status-pill live-shop-status" data-open="10" data-close="19"><span class="status-dot"></span><span class="status-text">Checking...</span></span>
+            </div>
             <div class="yx-address">Opposite Bank of Maharashtra, Padma Nagar, near Dayanand Gate, Latur – 413512</div>
+            <div class="yx-time">🕒 Time: 10:00 AM – 7:00 PM (Sunday Holiday)</div>
             <div class="yx-phone">Phone: 9527019827</div>
           </div>
           <div class="yx-btn-row">
-            <a href="tel:+919527019827" class="yx-btn yx-call anim-btn" data-particle="#ffffff">📞 Call Shop</a>
+            <a href="tel:+919527019827" class="yx-btn yx-call anim-btn" data-particle="#38bdf8">📞 Call Shop</a>
             <a href="https://wa.me" class="yx-btn yx-wa link-anim anim-btn" data-particle="#34d399">💬 WhatsApp</a>
           </div>
         </div>
 
         <div class="shop-hero-card searchable">
           <div>
-            <div class="yx-title">Dhanraj Multiservices</div>
+            <div class="yx-header-row">
+              <div class="yx-title">Dhanraj Multiservices</div>
+              <span class="status-pill live-shop-status" data-open="9" data-close="21"><span class="status-dot"></span><span class="status-text">Checking...</span></span>
+            </div>
             <div class="yx-address">Near Sushila Devi College, Kranti Nagar, Khadgaon Road, Latur – 413512</div>
+            <div class="yx-time">🕒 Time: 9:00 AM – 9:00 PM (Sunday Holiday)</div>
             <div class="yx-phone">Phone: 9423019827</div>
           </div>
           <div class="yx-btn-row">
-            <a href="tel:+919423019827" class="yx-btn yx-call anim-btn" data-particle="#ffffff">📞 Call Shop</a>
+            <a href="tel:+919423019827" class="yx-btn yx-call anim-btn" data-particle="#38bdf8">📞 Call Shop</a>
             <a href="https://wa.me" class="yx-btn yx-wa link-anim anim-btn" data-particle="#34d399">💬 WhatsApp</a>
           </div>
         </div>
 
         <div class="shop-hero-card searchable">
           <div>
-            <div class="yx-title">M/S Dhanraj Construction</div>
+            <div class="yx-header-row">
+              <div class="yx-title">M/S Dhanraj Construction</div>
+              <span class="status-pill live-shop-status" data-open="10" data-close="18"><span class="status-dot"></span><span class="status-text">Checking...</span></span>
+            </div>
             <div class="yx-address">Near Sushila Devi College, Kranti Nagar, Khadgaon Road, Latur – 413512</div>
+            <div class="yx-time">🕒 Time: 10:00 AM – 6:00 PM (Sunday Holiday)</div>
             <div class="yx-phone">Phone: 9049350331</div>
           </div>
           <div class="yx-btn-row">
-            <a href="tel:+919049350331" class="yx-btn yx-call anim-btn" data-particle="#ffffff">📞 Call Office</a>
+            <a href="tel:+919049350331" class="yx-btn yx-call anim-btn" data-particle="#38bdf8">📞 Call Office</a>
             <a href="https://wa.me" class="yx-btn yx-wa link-anim anim-btn" data-particle="#34d399">💬 WhatsApp</a>
           </div>
+        </div>
+      </div>
+    </div>
+    <div class="ribbon-wrapper">
+      <div class="ribbon-banner anim-btn" data-particle="#5eead4">
+        <div class="ribbon-left">
+          <span class="ribbon-emoji">🏆</span>
+          <div>
+            <div class="ribbon-title">Happy Customers</div>
+            <div class="ribbon-sub">Trusted Service • Latur</div>
+          </div>
+        </div>
+        <div class="ribbon-right">
+          <span class="ribbon-dot"></span>
+          <span class="ribbon-count" id="happyCustomerCount">10,000+</span>
         </div>
       </div>
     </div>
@@ -580,9 +480,73 @@
     <div class="footer-watermark">
       <div class="made-by-line">Made With <span class="heart-beat">❤️</span></div>
       <div class="author-name">By Vishnu Autade</div>
+      <div class="copyright-line">© 2026 All Rights Reserved</div>
     </div>
   </div>
   <script>
+    function initHappyCustomerCounter() {
+      const countEl = document.getElementById('happyCustomerCount');
+      if (!countEl) return;
+
+      const BASE_COUNT = 10000;
+      const STORAGE_KEY = 'yedeshwari_happy_visits';
+      let savedVisits = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
+      savedVisits += 1;
+      localStorage.setItem(STORAGE_KEY, savedVisits.toString());
+
+      const targetTotal = BASE_COUNT + savedVisits;
+      const startFrom = Math.max(10000, targetTotal - 25);
+      const duration = 1000;
+      let startTime = null;
+
+      function animateCounter(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const currentVal = Math.floor(startFrom + (targetTotal - startFrom) * eased);
+        countEl.textContent = currentVal.toLocaleString('en-IN') + '+';
+
+        if (progress < 1) {
+          requestAnimationFrame(animateCounter);
+        } else {
+          countEl.textContent = targetTotal.toLocaleString('en-IN') + '+';
+        }
+      }
+
+      requestAnimationFrame(animateCounter);
+    }
+
+    initHappyCustomerCounter();
+
+    function updateShopStatus() {
+      const now = new Date();
+      const day = now.getDay();
+      const hour = now.getHours();
+
+      document.querySelectorAll('.live-shop-status').forEach(function(badge) {
+        const textSpan = badge.querySelector('.status-text');
+        const openHour = parseInt(badge.getAttribute('data-open'), 10);
+        const closeHour = parseInt(badge.getAttribute('data-close'), 10);
+
+        badge.classList.remove('is-open', 'is-closed', 'is-holiday');
+
+        if (day === 0) {
+          badge.classList.add('is-holiday');
+          textSpan.textContent = 'SUNDAY HOLIDAY';
+        } else if (hour >= openHour && hour < closeHour) {
+          badge.classList.add('is-open');
+          textSpan.textContent = 'OPEN NOW';
+        } else {
+          badge.classList.add('is-closed');
+          textSpan.textContent = 'CLOSED';
+        }
+      });
+    }
+
+    updateShopStatus();
+    setInterval(updateShopStatus, 60000);
+
     const headerParticleArea = document.getElementById("headerGoldParticles");
     const animatedButtons = Array.from(document.querySelectorAll('.anim-btn'));
 
@@ -621,11 +585,10 @@
     const loader = document.getElementById('custom-loader');
     const progressFill = document.getElementById('progress-fill');
     const progressPercent = document.getElementById('progress-percent');
-    const clickableLinks = document.querySelectorAll('.link-anim');
     let animFrameId = null;
     let delayTimeout = null;
 
-    clickableLinks.forEach(function(link) {
+    document.querySelectorAll('.link-anim').forEach(function(link) {
       link.addEventListener('click', function(event) {
         event.preventDefault();
         const destinationUrl = this.href;
@@ -637,7 +600,7 @@
         cancelAnimationFrame(animFrameId);
         clearTimeout(delayTimeout);
         progressFill.style.transform = 'scale3d(0, 1, 1)';
-        progressPercent.innerText = '0%';
+        progressPercent.textContent = '0%';
 
         delayTimeout = setTimeout(function() {
           loader.classList.add('active');
@@ -647,12 +610,10 @@
             if (!startTime) startTime = timestamp;
             const elapsed = timestamp - startTime;
             const progress = Math.min(elapsed / LOADING_DURATION, 1);
-
             const easedProgress = 1 - Math.pow(1 - progress, 2);
-            const percent = Math.round(easedProgress * 100);
 
             progressFill.style.transform = `scale3d(${easedProgress}, 1, 1)`;
-            progressPercent.innerText = percent + '%';
+            progressPercent.textContent = Math.round(easedProgress * 100) + '%';
 
             if (progress < 1) {
               animFrameId = requestAnimationFrame(step);
@@ -671,7 +632,7 @@
       clearTimeout(delayTimeout);
       loader.classList.remove('active');
       progressFill.style.transform = 'scale3d(0, 1, 1)';
-      progressPercent.innerText = '0%';
+      progressPercent.textContent = '0%';
     });
 
     function filterServices() {
@@ -687,12 +648,9 @@
       rightBadge.style.display = hasText ? 'none' : 'flex';
 
       sections.forEach(function(section) {
-        const cards = section.querySelectorAll('.searchable');
         let sectionHasMatch = false;
-
-        cards.forEach(function(card) {
-          const cardText = card.innerText.toLowerCase();
-          if (cardText.includes(searchText)) {
+        section.querySelectorAll('.searchable').forEach(function(card) {
+          if (card.textContent.toLowerCase().includes(searchText)) {
             card.style.display = 'flex';
             sectionHasMatch = true;
             matchCount++;
@@ -700,7 +658,6 @@
             card.style.display = 'none';
           }
         });
-
         section.style.display = sectionHasMatch ? 'block' : 'none';
       });
 
