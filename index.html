@@ -368,7 +368,7 @@
           <div class="card-subtitle">Shop Act, Udyam, Food License & Passport</div>
         </a>
 
-        <a href="https://mahadhan.co.in/knowledge-centre/blogs/?_page=3" class="card c-indigo searchable link-anim anim-btn" data-particle="#818cf8">
+        <a href="https://www.google.com/" class="card c-indigo searchable link-anim anim-btn" data-particle="#818cf8">
           <div class="card-icon">🌾</div>
           <div class="card-title">7/12 & Farmer Services</div>
           <div class="card-subtitle">PM Kisan, Pik Vima & Satbara</div>
@@ -484,37 +484,46 @@
     </div>
   </div>
   <script>
-    function initHappyCustomerCounter() {
+    async function initHappyCustomerCounter() {
       const countEl = document.getElementById('happyCustomerCount');
       if (!countEl) return;
 
       const BASE_COUNT = 10000;
       const STORAGE_KEY = 'yedeshwari_happy_visits';
-      let savedVisits = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
-      savedVisits += 1;
-      localStorage.setItem(STORAGE_KEY, savedVisits.toString());
+      let localVisits = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) + 1;
+      localStorage.setItem(STORAGE_KEY, localVisits.toString());
 
-      const targetTotal = BASE_COUNT + savedVisits;
-      const startFrom = Math.max(10000, targetTotal - 25);
-      const duration = 1000;
-      let startTime = null;
+      function runCountAnimation(targetTotal) {
+        const startFrom = Math.max(10000, targetTotal - 25);
+        const duration = 1000;
+        let startTime = null;
 
-      function animateCounter(timestamp) {
-        if (!startTime) startTime = timestamp;
-        const elapsed = timestamp - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const currentVal = Math.floor(startFrom + (targetTotal - startFrom) * eased);
-        countEl.textContent = currentVal.toLocaleString('en-IN') + '+';
+        function step(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const currentVal = Math.floor(startFrom + (targetTotal - startFrom) * eased);
+          countEl.textContent = currentVal.toLocaleString('en-IN') + '+';
 
-        if (progress < 1) {
-          requestAnimationFrame(animateCounter);
-        } else {
-          countEl.textContent = targetTotal.toLocaleString('en-IN') + '+';
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            countEl.textContent = targetTotal.toLocaleString('en-IN') + '+';
+          }
         }
+        requestAnimationFrame(step);
       }
 
-      requestAnimationFrame(animateCounter);
+      try {
+        const response = await fetch('https://counterapi.dev');
+        if (!response.ok) throw new Error('Network error');
+        const data = await response.json();
+        const globalHits = typeof data.count === 'number' ? data.count : localVisits;
+        runCountAnimation(BASE_COUNT + globalHits);
+      } catch (error) {
+        runCountAnimation(BASE_COUNT + localVisits);
+      }
     }
 
     initHappyCustomerCounter();
