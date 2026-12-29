@@ -18,7 +18,8 @@
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
-      background-color: #120e07;
+      background: radial-gradient(circle, #10264a, #030713 75%) fixed;
+      background-color: #030713;
       color: #ffffff;
       -webkit-overflow-scrolling: touch;
     }
@@ -45,18 +46,15 @@
       border: 1px solid rgba(192, 132, 252, 0.45);
       border-bottom: 2px solid #c084fc;
       min-height: 76px;
+      contain: layout paint;
       transform: translateZ(0);
     }
 
-    .header-particle {
+    .box-canvas {
       position: absolute;
-      bottom: 0;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #e9d5ff;
-      box-shadow: 0 0 8px #c084fc;
-      animation: riseHeader 2.8s linear forwards;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 1;
     }
@@ -70,7 +68,7 @@
       color: transparent;
       background-clip: text;
       -webkit-background-clip: text;
-      animation: goldText 3s linear infinite;
+      animation: goldText 3.5s linear infinite;
       z-index: 2;
       line-height: 1;
       flex-shrink: 0;
@@ -89,7 +87,7 @@
       color: transparent;
       background-clip: text;
       -webkit-background-clip: text;
-      animation: goldText 3s linear infinite;
+      animation: goldText 3.5s linear infinite;
     }
 
     .brand-loc {
@@ -102,153 +100,179 @@
     }
 
     @keyframes goldText { to { background-position: 200% center; } }
-    @keyframes riseHeader {
-      from { transform: translate3d(0, 0, 0); opacity: 1; }
-      to { transform: translate3d(0, -80px, 0); opacity: 0; }
-    }
     #custom-loader {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       min-height: 100dvh;
-      background: rgba(10, 12, 18, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: radial-gradient(circle, #10264a, #030713 75%);
       z-index: 99999;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 20px;
+      align-items: center;
+      overflow: hidden;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: scale3d(0.98, 0.98, 1);
-      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
 
-    #custom-loader.active { opacity: 1; visibility: visible; pointer-events: auto; transform: scale3d(1, 1, 1); }
-    .loader-logo-wrap { margin-bottom: 22px; animation: logoFloat 1.8s ease-in-out infinite; }
-    .loader-logo-img { width: 118px; height: 118px; object-fit: contain; border-radius: 26px; box-shadow: 0 0 24px rgba(56, 189, 248, 0.35); border: 1.5px solid rgba(56, 189, 248, 0.45); }
-    @keyframes logoFloat { 0%, 100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); } 50% { transform: translate3d(0, -4px, 0) scale3d(1.04, 1.04, 1); } }
+    #custom-loader.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
-    .progress-box { width: 100%; max-width: min(340px, 88vw); margin-bottom: 20px; }
-    .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 4px; font-size: clamp(14px, 4vw, 17px); font-weight: 800; letter-spacing: 1.5px; color: #a5f3fc; font-variant-numeric: tabular-nums; }
-    .progress-track { width: 100%; height: 18px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 50px; padding: 3px; overflow: hidden; }
-    .progress-fill { width: 100%; height: 100%; border-radius: 50px; background: linear-gradient(90deg, #06b6d4, #38bdf8, #818cf8); transform-origin: left center; transform: scale3d(0, 1, 1); }
-    .rainbow-name { font-size: clamp(22px, 7vw, 28px); font-weight: 900; letter-spacing: 0.8px; background: linear-gradient(90deg, #ff0055, #ff8800, #ffee00, #00ff77, #00ccff, #aa00ff, #ff0055); background-size: 250% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: rainbowFlow 1.8s linear infinite; }
-    .rainbow-role { font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; margin-top: 6px; color: #e2e8f0; }
+    #loader-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
 
+    .intro-scene {
+      position: relative;
+      width: 100%;
+      text-align: center;
+      padding: 0 16px;
+      z-index: 2;
+    }
+
+    .intro-name {
+      font-size: clamp(28px, 7.5vw, 70px);
+      font-weight: 900;
+      color: white;
+      letter-spacing: 4px;
+      opacity: 0;
+      text-shadow: 0 0 14px #00cfff, 0 0 28px #008cff;
+    }
+
+    #custom-loader.active .intro-name {
+      animation: introReveal 0.8s ease 0.55s forwards;
+    }
+
+    .intro-line {
+      width: 0;
+      height: 3px;
+      margin: 22px auto;
+      background: linear-gradient(90deg, transparent, #00d9ff, #ffffff, #00d9ff, transparent);
+      box-shadow: 0 0 14px #00cfff;
+    }
+
+    #custom-loader.active .intro-line {
+      animation: introExpand 0.75s ease 1.05s forwards;
+    }
+
+    .intro-subtitle {
+      color: #77dfff;
+      font-size: clamp(11px, 3vw, 16px);
+      font-weight: 700;
+      letter-spacing: 5px;
+      margin-top: 16px;
+      opacity: 0;
+    }
+
+    #custom-loader.active .intro-subtitle {
+      animation: introReveal 0.8s ease 1.5s forwards;
+    }
+
+    .intro-flash {
+      position: absolute;
+      inset: 0;
+      background: #d8f3ff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    #custom-loader.active .intro-flash {
+      animation: introFlash 0.45s ease 0.05s;
+    }
+
+    @keyframes introReveal {
+      from { opacity: 0; transform: translate3d(0, 32px, 0) scale(0.8); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes introExpand { to { width: 72%; } }
+
+    @keyframes introFlash {
+      0% { opacity: 0; }
+      25% { opacity: 0.55; }
+      100% { opacity: 0; }
+    }
     .container { width: 100%; max-width: 460px; display: flex; flex-direction: column; }
     .search-wrapper { position: sticky; top: 8px; z-index: 100; margin-bottom: 18px; width: 100%; }
-    .search-input { width: 100%; background: rgba(26, 22, 16, 0.96); border: 1px solid rgba(230, 211, 163, 0.28); border-radius: 16px; padding: 13px 46px 13px 42px; color: #ffffff; font-size: 14.5px; outline: none; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); transition: border-color 0.2s ease; }
+    .search-input { width: 100%; background: rgba(10, 20, 40, 0.96); border: 1px solid rgba(230, 211, 163, 0.28); border-radius: 16px; padding: 13px 46px 13px 42px; color: #ffffff; font-size: 14.5px; outline: none; transition: border-color 0.2s ease; }
     .search-input:focus { border-color: #e6d3a3; }
     .search-emoji { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; pointer-events: none; }
     .search-right-badge { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 9px; background: rgba(230, 211, 163, 0.14); border: 1px solid rgba(230, 211, 163, 0.28); display: flex; align-items: center; justify-content: center; font-size: 14px; pointer-events: none; }
     .clear-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(230, 211, 163, 0.22); border: none; color: #e6d3a3; width: 28px; height: 28px; border-radius: 9px; font-size: 12px; font-weight: bold; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 2; }
     .category-section { margin-bottom: 26px; width: 100%; }
-    .section-header { display: flex; align-items: center; gap: 8px; color: #e6d3a3; font-size: 18px; font-weight: 700; margin-bottom: 14px; }
-    .sparkle-icon { width: 18px; height: 18px; fill: #e6d3a3; flex-shrink: 0; }
+    .section-header { display: flex; align-items: center; gap: 10px; color: #e6d3a3; font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+
+    .mini-va {
+      display: inline-block;
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+      animation: rotateVA 8s linear infinite;
+    }
+
+    @keyframes rotateVA {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; }
 
     .shop-hero-card {
       grid-column: span 2;
-      background: linear-gradient(150deg, rgba(230, 211, 163, 0.09), #17130d 85%);
+      background: linear-gradient(150deg, rgba(230, 211, 163, 0.09), rgba(8, 17, 36, 0.92) 85%);
       border: 1px solid rgba(230, 211, 163, 0.35);
       border-radius: 20px;
       padding: 17px 16px;
       display: flex;
       flex-direction: column;
       gap: 11px;
-      transition: transform 0.2s ease;
+      transition: transform 0.16s ease;
+      contain: layout paint;
     }
     .shop-hero-card:active { transform: scale3d(0.98, 0.98, 1); }
     .yx-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
     .yx-title { color: #f6c453; font-size: 17px; font-weight: 800; }
 
-    .status-pill { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; flex-shrink: 0; overflow: hidden; }
-    .status-pill::after { content: ""; position: absolute; top: 0; left: 0; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent); animation: pillShimmer 3.2s infinite ease-in-out; }
-    @keyframes pillShimmer { 0% { transform: translate3d(-180%, 0, 0) skewX(-20deg); } 50%, 100% { transform: translate3d(280%, 0, 0) skewX(-20deg); } }
+    .status-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; flex-shrink: 0; }
+    .status-pill.is-open { background: rgba(52, 211, 153, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .status-pill.is-closed { background: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.42); }
+    .status-pill.is-holiday { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.48); }
 
-    .status-pill.is-open { background: rgba(52, 211, 153, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); box-shadow: 0 0 10px rgba(52, 211, 153, 0.16); }
-    .status-pill.is-closed { background: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.42); box-shadow: 0 0 8px rgba(244, 63, 94, 0.14); }
-    .status-pill.is-holiday { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.48); box-shadow: 0 0 10px rgba(245, 158, 11, 0.18); }
-
-    .status-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; }
-    .status-pill.is-open .status-dot { background-color: #34d399; box-shadow: 0 0 6px #34d399; }
-    .status-pill.is-open .status-dot::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid #34d399; animation: radarRipple 1.6s infinite ease-out; }
-    .status-pill.is-closed .status-dot { background-color: #fb7185; animation: softBlink 2s infinite ease-in-out; }
-    .status-pill.is-holiday .status-dot { background-color: #fbbf24; animation: softBlink 1.8s infinite ease-in-out; }
-    @keyframes radarRipple { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }
-    @keyframes softBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .status-pill.is-open .status-dot { background-color: #34d399; }
+    .status-pill.is-closed .status-dot { background-color: #fb7185; }
+    .status-pill.is-holiday .status-dot { background-color: #fbbf24; }
 
     .yx-address { color: #d1ccc2; font-size: 13px; line-height: 1.4; margin-bottom: 5px; }
     .yx-time { color: #a5f3fc; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
     .yx-phone { color: #ffffff; font-size: 13.5px; font-weight: 600; }
     .yx-btn-row { display: flex; gap: 10px; margin-top: 2px; }
-    .yx-btn { flex: 1; padding: 11px 14px; border-radius: 13px; font-size: 13.5px; font-weight: 700; text-decoration: none; text-align: center; position: relative; overflow: hidden; transition: transform 0.18s ease; }
-    .yx-btn:active { transform: scale3d(0.94, 0.94, 1); }
-    .yx-call { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.42); box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.12); }
+    .yx-btn { flex: 1; padding: 11px 14px; border-radius: 13px; font-size: 13.5px; font-weight: 700; text-decoration: none; text-align: center; transition: transform 0.16s ease; }
+    .yx-btn:active { transform: scale3d(0.95, 0.95, 1); }
+    .yx-call { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.42); }
     .yx-wa { background: rgba(52, 211, 153, 0.14); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.38); }
-    .ribbon-wrapper {
-      position: relative;
-      width: 100%;
-      margin: 4px 0 26px;
-      padding: 0 14px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .ribbon-banner {
-      position: relative;
-      width: 100%;
-      background: linear-gradient(90deg, #064e3b, #0f766e, #0d9488, #0f766e, #064e3b);
-      border-top: 1.5px solid #5eead4;
-      border-bottom: 1.5px solid #5eead4;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 0 16px rgba(94, 234, 212, 0.22);
-      z-index: 2;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .ribbon-wrapper::before,
-    .ribbon-wrapper::after {
-      content: "";
-      position: absolute;
-      bottom: -8px;
-      width: 18px;
-      height: 100%;
-      background: #022c22;
-      border: 1px solid rgba(94, 234, 212, 0.4);
-      z-index: 1;
-    }
-
-    .ribbon-wrapper::before { left: 2px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%); }
-    .ribbon-wrapper::after { right: 2px; clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%); }
-
-    .ribbon-left { display: flex; align-items: center; gap: 10px; position: relative; z-index: 2; }
-    .ribbon-emoji { font-size: 23px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.45)); }
-    .ribbon-title { color: #ffffff; font-size: 15.5px; font-weight: 800; letter-spacing: 0.3px; }
-    .ribbon-sub { color: #99f6e4; font-size: 11px; font-weight: 600; }
-    .ribbon-right { background: rgba(6, 24, 20, 0.78); border: 1px solid #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.25); padding: 5px 12px; border-radius: 999px; display: flex; align-items: center; gap: 6px; flex-shrink: 0; position: relative; z-index: 2; }
-    .ribbon-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; animation: softBlink 1.3s infinite; }
-    .ribbon-count { color: #ffffff; font-size: 16.5px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.4px; }
 
     .card {
-      --c-accent: #38bdf8;
       --c-tint: rgba(56, 189, 248, 0.11);
       --c-icon-bg: rgba(56, 189, 248, 0.16);
       --c-border: rgba(56, 189, 248, 0.36);
       --c-title: #ffffff;
-      background: linear-gradient(155deg, var(--c-tint) 0%, #151412 85%);
+      background: linear-gradient(155deg, var(--c-tint) 0%, rgba(8, 16, 34, 0.9) 85%);
       border: 1px solid var(--c-border);
       border-radius: 22px;
       padding: 20px 16px;
@@ -260,69 +284,54 @@
       position: relative;
       overflow: hidden;
       word-wrap: break-word;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      contain: layout paint;
+      transform: translateZ(0);
     }
 
-    .btn-particle { position: absolute; bottom: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--p-color, gold); box-shadow: 0 0 8px var(--p-color, gold); animation: riseBtn 2.5s linear forwards; pointer-events: none; z-index: 1; }
-    @keyframes riseBtn { from { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); opacity: 1; } to { transform: translate3d(0, -165px, 0) scale3d(0.6, 0.6, 1); opacity: 0; } }
-    @keyframes iconBob { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -3px, 0); } }
-
     .card:active, .card.is-tapped { transform: scale3d(0.95, 0.95, 1); border-color: #ffffff; }
-    .card-icon { width: 48px; height: 48px; border-radius: 13px; background: var(--c-icon-bg); border: 1px solid var(--c-border); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; position: relative; z-index: 2; animation: iconBob 3s ease-in-out infinite; }
+    .card-icon { width: 48px; height: 48px; border-radius: 13px; background: var(--c-icon-bg); border: 1px solid var(--c-border); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; position: relative; z-index: 2; }
     .card-title { color: var(--c-title); font-size: 17px; font-weight: 700; line-height: 1.25; margin-bottom: 6px; position: relative; z-index: 2; }
     .card-subtitle { color: #a39e93; font-size: 13px; line-height: 1.38; position: relative; z-index: 2; }
 
-    .c-blue    { --c-accent: #38bdf8; --c-tint: rgba(56, 189, 248, 0.11);  --c-icon-bg: rgba(56, 189, 248, 0.16);  --c-border: rgba(56, 189, 248, 0.36);  box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.14); }
-    .c-indigo  { --c-accent: #818cf8; --c-tint: rgba(129, 140, 248, 0.13); --c-icon-bg: rgba(129, 140, 248, 0.19); --c-border: rgba(129, 140, 248, 0.42); --c-title: #c7d2fe; box-shadow: inset 0 0 18px rgba(129, 140, 248, 0.16); }
-    .c-emerald { --c-accent: #34d399; --c-tint: rgba(52, 211, 153, 0.11);  --c-icon-bg: rgba(52, 211, 153, 0.16);  --c-border: rgba(52, 211, 153, 0.36);  box-shadow: inset 0 0 18px rgba(52, 211, 153, 0.14); }
-    .c-amber   { --c-accent: #f59e0b; --c-tint: rgba(245, 158, 11, 0.14);  --c-icon-bg: rgba(245, 158, 11, 0.18);  --c-border: rgba(245, 158, 11, 0.45); --c-title: #fbbf24; box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.18); }
-    .c-purple  { --c-accent: #c084fc; --c-tint: rgba(168, 85, 247, 0.12);  --c-icon-bg: rgba(168, 85, 247, 0.17);  --c-border: rgba(168, 85, 247, 0.36);  box-shadow: inset 0 0 18px rgba(168, 85, 247, 0.14); }
-    .c-rose    { --c-accent: #fb7185; --c-tint: rgba(244, 63, 94, 0.11);   --c-icon-bg: rgba(244, 63, 94, 0.16);   --c-border: rgba(244, 63, 94, 0.36);   box-shadow: inset 0 0 18px rgba(244, 63, 94, 0.14); }
-    .c-orange  { --c-accent: #fb923c; --c-tint: rgba(249, 115, 22, 0.11);  --c-icon-bg: rgba(249, 115, 22, 0.16);  --c-border: rgba(249, 115, 22, 0.36);  box-shadow: inset 0 0 18px rgba(249, 115, 22, 0.14); }
+    .c-blue    { --c-tint: rgba(56, 189, 248, 0.11);  --c-icon-bg: rgba(56, 189, 248, 0.16);  --c-border: rgba(56, 189, 248, 0.36); }
+    .c-indigo  { --c-tint: rgba(129, 140, 248, 0.13); --c-icon-bg: rgba(129, 140, 248, 0.19); --c-border: rgba(129, 140, 248, 0.42); --c-title: #c7d2fe; }
+    .c-emerald { --c-tint: rgba(52, 211, 153, 0.11);  --c-icon-bg: rgba(52, 211, 153, 0.16);  --c-border: rgba(52, 211, 153, 0.36); }
+    .c-amber   { --c-tint: rgba(245, 158, 11, 0.14);  --c-icon-bg: rgba(245, 158, 11, 0.18);  --c-border: rgba(245, 158, 11, 0.45); --c-title: #fbbf24; }
+    .c-purple  { --c-tint: rgba(168, 85, 247, 0.12);  --c-icon-bg: rgba(168, 85, 247, 0.17);  --c-border: rgba(168, 85, 247, 0.36); }
+    .c-rose    { --c-tint: rgba(244, 63, 94, 0.11);   --c-icon-bg: rgba(244, 63, 94, 0.16);   --c-border: rgba(244, 63, 94, 0.36); }
+    .c-orange  { --c-tint: rgba(249, 115, 22, 0.11);  --c-icon-bg: rgba(249, 115, 22, 0.16);  --c-border: rgba(249, 115, 22, 0.36); }
 
     .no-results { text-align: center; color: #a39e93; padding: 28px 10px; display: none; font-size: 15px; }
     .footer-watermark { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center; width: 100%; }
     .made-by-line { color: #a39e93; font-size: 13.5px; margin-bottom: 4px; }
-    .heart-beat { display: inline-block; animation: heartPulse 1.3s infinite; }
+    .heart-beat { display: inline-block; animation: heartPulse 1.4s infinite; }
     .author-name { color: #e6d3a3; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
     .copyright-line { color: #8c867a; font-size: 13px; font-weight: 500; letter-spacing: 0.4px; }
-    @keyframes rainbowFlow { 0% { background-position: 0% center; } 100% { background-position: 250% center; } }
-    @keyframes heartPulse { 0%, 100% { transform: scale3d(1, 1, 1); } 50% { transform: scale3d(1.22, 1.22, 1); } }
+    @keyframes heartPulse { 0%, 100% { transform: scale3d(1, 1, 1); } 50% { transform: scale3d(1.2, 1.2, 1); } }
   </style>
 </head>
 <body>
 
   <div id="custom-loader">
-    <div class="loader-logo-wrap">
-      <img src="https://vishnuautade91.gt.tc/logo/logo.png" alt="Yedeshwari Multiservices Logo" class="loader-logo-img" loading="eager" decoding="sync" fetchpriority="high">
-    </div>
-
-    <div class="progress-box">
-      <div class="progress-header">
-        <span>LOADING...</span>
-        <span id="progress-percent">0%</span>
-      </div>
-      <div class="progress-track">
-        <div id="progress-fill" class="progress-fill"></div>
-      </div>
-    </div>
-    <div class="loader-name-block">
-      <div class="rainbow-name">Vishnu Autade</div>
-      <div class="rainbow-role"></div>
+    <div class="intro-flash"></div>
+    <canvas id="loader-canvas"></canvas>
+    <div class="intro-scene">
+      <h1 class="intro-name">VISHNU AUTADE</h1>
+      <div class="intro-line"></div>
+      <p class="intro-subtitle">CREATIVE • BOLD • UNSTOPPABLE</p>
     </div>
   </div>
 
   <div class="container">
 
-    <header class="royal-header">
+    <header class="royal-header blast-box" data-blast-rgb="233, 213, 255">
       <div class="va-logo">VA</div>
 
       <div class="brand-info">
         <h1 class="brand-title">Yedeshwari Multiservices</h1>
         <p class="brand-loc">✦ Latur ✦</p>
       </div>
-
-      <div id="headerGoldParticles"></div>
     </header>
 
     <div class="search-wrapper">
@@ -334,41 +343,41 @@
 
     <div class="category-section" id="sec-services">
       <div class="section-header">
-        <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+        <span class="mini-va">VA</span>
         <span>Quick Services</span>
       </div>
       <div class="grid">
-        <a href="https://majhinaukri.in" class="card c-blue searchable link-anim anim-btn" data-particle="#38bdf8">
+        <a href="https://majhinaukri.in" class="card c-blue searchable link-anim blast-box" data-blast-rgb="56, 189, 248">
           <div class="card-icon">💼</div>
           <div class="card-title">Majhi Naukri</div>
           <div class="card-subtitle">Latest jobs, admit card & results</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/p/p.html?i=1" class="card c-purple searchable link-anim anim-btn" data-particle="#c084fc">
+        <a href="https://vishnuautade91.gt.tc/p/p.html?i=1" class="card c-purple searchable link-anim blast-box" data-blast-rgb="192, 132, 252">
           <div class="card-icon">👤</div>
           <div class="card-title">About Us</div>
           <div class="card-subtitle">Vishnu Autade</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/dbt/mahadbt.html" class="card c-amber searchable link-anim anim-btn" data-particle="#fbbf24">
+        <a href="https://vishnuautade91.gt.tc/dbt/mahadbt.html" class="card c-amber searchable link-anim blast-box" data-blast-rgb="251, 191, 36">
           <div class="card-icon">🎓</div>
           <div class="card-title">शिष्यवृत्ती (Scholarship) योजना</div>
           <div class="card-subtitle">सर्व शिष्यवृत्ती व आवश्यक कागदपत्रे</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/m/index1.html" class="card c-emerald searchable link-anim anim-btn" data-particle="#34d399">
+        <a href="https://vishnuautade91.gt.tc/m/index1.html" class="card c-emerald searchable link-anim blast-box" data-blast-rgb="52, 211, 153">
           <div class="card-icon">📑</div>
           <div class="card-title">Tahsil Documents</div>
           <div class="card-subtitle">Required documents for certificates</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/other/other.html" class="card c-rose searchable link-anim anim-btn" data-particle="#fb7185">
+        <a href="https://vishnuautade91.gt.tc/other/other.html" class="card c-rose searchable link-anim blast-box" data-blast-rgb="251, 113, 133">
           <div class="card-icon">📁</div>
           <div class="card-title">Business & Document Services</div>
           <div class="card-subtitle">Shop Act, Udyam, Food License & Passport</div>
         </a>
 
-        <a href="https://www.google.com/" class="card c-indigo searchable link-anim anim-btn" data-particle="#818cf8">
+        <a href="https://google.com" class="card c-indigo searchable link-anim blast-box" data-blast-rgb="129, 140, 248">
           <div class="card-icon">🌾</div>
           <div class="card-title">7/12 & Farmer Services</div>
           <div class="card-subtitle">PM Kisan, Pik Vima & Satbara</div>
@@ -377,7 +386,7 @@
     </div>
     <div class="category-section" id="sec-business">
       <div class="section-header">
-        <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+        <span class="mini-va">VA</span>
         <span>Business Details</span>
       </div>
       <div class="grid">
@@ -392,8 +401,8 @@
             <div class="yx-phone">Phone: 9527019827</div>
           </div>
           <div class="yx-btn-row">
-            <a href="tel:+919527019827" class="yx-btn yx-call anim-btn" data-particle="#38bdf8">📞 Call Shop</a>
-            <a href="https://wa.me" class="yx-btn yx-wa link-anim anim-btn" data-particle="#34d399">💬 WhatsApp</a>
+            <a href="tel:+919527019827" class="yx-btn yx-call">📞 Call Shop</a>
+            <a href="https://wa.me" class="yx-btn yx-wa link-anim">💬 WhatsApp</a>
           </div>
         </div>
 
@@ -408,8 +417,8 @@
             <div class="yx-phone">Phone: 9423019827</div>
           </div>
           <div class="yx-btn-row">
-            <a href="tel:+919423019827" class="yx-btn yx-call anim-btn" data-particle="#38bdf8">📞 Call Shop</a>
-            <a href="https://wa.me" class="yx-btn yx-wa link-anim anim-btn" data-particle="#34d399">💬 WhatsApp</a>
+            <a href="tel:+919423019827" class="yx-btn yx-call">📞 Call Shop</a>
+            <a href="https://wa.me" class="yx-btn yx-wa link-anim">💬 WhatsApp</a>
           </div>
         </div>
 
@@ -424,50 +433,34 @@
             <div class="yx-phone">Phone: 9049350331</div>
           </div>
           <div class="yx-btn-row">
-            <a href="tel:+919049350331" class="yx-btn yx-call anim-btn" data-particle="#38bdf8">📞 Call Office</a>
-            <a href="https://wa.me" class="yx-btn yx-wa link-anim anim-btn" data-particle="#34d399">💬 WhatsApp</a>
+            <a href="tel:+919049350331" class="yx-btn yx-call">📞 Call Office</a>
+            <a href="https://wa.me" class="yx-btn yx-wa link-anim">💬 WhatsApp</a>
           </div>
         </div>
       </div>
     </div>
-    <div class="ribbon-wrapper">
-      <div class="ribbon-banner anim-btn" data-particle="#5eead4">
-        <div class="ribbon-left">
-          <span class="ribbon-emoji">🏆</span>
-          <div>
-            <div class="ribbon-title">Happy Customers</div>
-            <div class="ribbon-sub">Trusted Service • Latur</div>
-          </div>
-        </div>
-        <div class="ribbon-right">
-          <span class="ribbon-dot"></span>
-          <span class="ribbon-count" id="happyCustomerCount">10,000+</span>
-        </div>
-      </div>
-    </div>
-
     <div class="category-section" id="sec-pdf">
       <div class="section-header">
-        <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+        <span class="mini-va">VA</span>
         <span>PDF Tools</span>
       </div>
       <div class="grid">
-        <a href="https://www.ilovepdf.com/merge_pdf" class="card c-rose searchable link-anim anim-btn" data-particle="#fb7185">
+        <a href="https://www.ilovepdf.com/merge_pdf" class="card c-rose searchable link-anim blast-box" data-blast-rgb="251, 113, 133">
           <div class="card-icon">📑</div>
           <div class="card-title">PDF Merge</div>
           <div class="card-subtitle">Combine multiple PDFs</div>
         </a>
-        <a href="https://www.ilovepdf.com/split_pdf" class="card c-orange searchable link-anim anim-btn" data-particle="#fb923c">
+        <a href="https://www.ilovepdf.com/split_pdf" class="card c-orange searchable link-anim blast-box" data-blast-rgb="251, 146, 60">
           <div class="card-icon">✂️</div>
           <div class="card-title">PDF Split</div>
           <div class="card-subtitle">Extract PDF pages</div>
         </a>
-        <a href="https://www.ilovepdf.com/compress_pdf" class="card c-emerald searchable link-anim anim-btn" data-particle="#34d399">
+        <a href="https://www.ilovepdf.com/jpg_to_pdf" class="card c-emerald searchable link-anim blast-box" data-blast-rgb="52, 211, 153">
           <div class="card-icon">🗜️</div>
           <div class="card-title">PDF Compress</div>
           <div class="card-subtitle">Reduce PDF file size</div>
         </a>
-        <a href="https://www.ilovepdf.com/jpg_to_pdf" class="card c-amber searchable link-anim anim-btn" data-particle="#fbbf24">
+        <a href="https://www.ilovepdf.com/compress_pdf" class="card c-amber searchable link-anim blast-box" data-blast-rgb="251, 191, 36">
           <div class="card-icon">🖼️</div>
           <div class="card-title">Image to PDF</div>
           <div class="card-subtitle">JPG, PNG to PDF</div>
@@ -484,49 +477,118 @@
     </div>
   </div>
   <script>
-    async function initHappyCustomerCounter() {
-      const countEl = document.getElementById('happyCustomerCount');
-      if (!countEl) return;
+    (function initZeroLagBoxCanvas() {
+      const systems = [];
+      let isLoaderOpen = false;
 
-      const BASE_COUNT = 10000;
-      const STORAGE_KEY = 'yedeshwari_happy_visits';
-      let localVisits = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) + 1;
-      localStorage.setItem(STORAGE_KEY, localVisits.toString());
+      document.querySelectorAll('.blast-box').forEach(function(box) {
+        const canvas = document.createElement('canvas');
+        canvas.className = 'box-canvas';
+        box.insertBefore(canvas, box.firstChild);
 
-      function runCountAnimation(targetTotal) {
-        const startFrom = Math.max(10000, targetTotal - 25);
-        const duration = 1000;
-        let startTime = null;
+        const ctx = canvas.getContext('2d', { alpha: true });
+        const rgb = box.getAttribute('data-blast-rgb') || '255, 255, 255';
+        const isHeader = box.classList.contains('royal-header');
+        const count = isHeader ? 34 : 20;
+        const particles = [];
 
-        function step(timestamp) {
-          if (!startTime) startTime = timestamp;
-          const elapsed = timestamp - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const currentVal = Math.floor(startFrom + (targetTotal - startFrom) * eased);
-          countEl.textContent = currentVal.toLocaleString('en-IN') + '+';
+        const sys = {
+          box, canvas, ctx, rgb, isHeader, particles,
+          w: 0, h: 0, visible: true
+        };
 
-          if (progress < 1) {
-            requestAnimationFrame(step);
-          } else {
-            countEl.textContent = targetTotal.toLocaleString('en-IN') + '+';
+        function resetDot(p, rand) {
+          const angle = Math.random() * Math.PI * 2;
+          p.cos = Math.cos(angle);
+          p.sin = Math.sin(angle);
+          p.speed = isHeader ? (0.55 + Math.random() * 0.55) : (0.4 + Math.random() * 0.45);
+          const minR = isHeader ? 26 : 22;
+          const maxR = isHeader ? 165 : 102;
+          p.r = rand ? (minR + Math.random() * (maxR - minR)) : minR;
+          p.minR = minR;
+          p.maxR = maxR;
+          p.size = 1.3 + Math.random() * 1.1;
+        }
+
+        for (let i = 0; i < count; i++) {
+          const p = {};
+          resetDot(p, true);
+          particles.push(p);
+        }
+
+        sys.resetDot = resetDot;
+        systems.push(sys);
+      });
+
+      function resizeAll() {
+        for (let i = 0; i < systems.length; i++) {
+          const s = systems[i];
+          const rect = s.box.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            s.w = s.canvas.width = Math.round(rect.width);
+            s.h = s.canvas.height = Math.round(rect.height);
           }
         }
-        requestAnimationFrame(step);
       }
 
-      try {
-        const response = await fetch('https://counterapi.dev');
-        if (!response.ok) throw new Error('Network error');
-        const data = await response.json();
-        const globalHits = typeof data.count === 'number' ? data.count : localVisits;
-        runCountAnimation(BASE_COUNT + globalHits);
-      } catch (error) {
-        runCountAnimation(BASE_COUNT + localVisits);
-      }
-    }
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            for (let i = 0; i < systems.length; i++) {
+              if (systems[i].box === entry.target) {
+                systems[i].visible = entry.isIntersecting;
+                break;
+              }
+            }
+          });
+        }, { rootMargin: '30px' });
 
-    initHappyCustomerCounter();
+        systems.forEach(s => io.observe(s.box));
+      }
+
+      function tick() {
+        if (!document.hidden && !isLoaderOpen) {
+          for (let i = 0; i < systems.length; i++) {
+            const s = systems[i];
+            if (!s.visible || s.w === 0 || s.box.style.display === 'none') continue;
+
+            const ctx = s.ctx;
+            const cx = s.w * 0.5;
+            const cy = s.h * 0.5;
+            const ySquash = s.isHeader ? 0.36 : 1;
+
+            ctx.clearRect(0, 0, s.w, s.h);
+            ctx.fillStyle = `rgb(${s.rgb})`;
+
+            for (let j = 0; j < s.particles.length; j++) {
+              const p = s.particles[j];
+              p.r += p.speed;
+              if (p.r >= p.maxR) {
+                s.resetDot(p, false);
+                continue;
+              }
+
+              const progress = (p.r - p.minR) / (p.maxR - p.minR);
+              const alpha = progress < 0.2 ? (progress / 0.2) : (1 - (progress - 0.2) / 0.8);
+              const x = cx + p.cos * p.r;
+              const y = cy + p.sin * p.r * ySquash;
+
+              ctx.globalAlpha = alpha * 0.85;
+              ctx.beginPath();
+              ctx.arc(x, y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('resize', resizeAll, { passive: true });
+      resizeAll();
+      requestAnimationFrame(tick);
+
+      window._setLoaderState = function(state) { isLoaderOpen = state; };
+    })();
 
     function updateShopStatus() {
       const now = new Date();
@@ -556,46 +618,75 @@
     updateShopStatus();
     setInterval(updateShopStatus, 60000);
 
-    const headerParticleArea = document.getElementById("headerGoldParticles");
-    const animatedButtons = Array.from(document.querySelectorAll('.anim-btn'));
-
-    setInterval(() => {
-      if (document.hidden) return;
-      const hp = document.createElement("span");
-      hp.className = "header-particle";
-      hp.style.left = Math.random() * 100 + "%";
-      headerParticleArea.appendChild(hp);
-      setTimeout(() => hp.remove(), 2800);
-    }, 280);
-
-    let btnIndex = 0;
-    setInterval(() => {
-      if (document.hidden || animatedButtons.length === 0) return;
-
-      for (let i = 0; i < 3; i++) {
-        const btn = animatedButtons[btnIndex % animatedButtons.length];
-        btnIndex++;
-
-        if (btn.offsetParent === null) continue;
-        const pColor = btn.getAttribute('data-particle') || 'gold';
-        const bp = document.createElement("span");
-        bp.className = "btn-particle";
-        bp.style.setProperty('--p-color', pColor);
-        bp.style.left = (10 + Math.random() * 80) + "%";
-        const size = (3 + Math.random() * 2.5) + "px";
-        bp.style.width = size;
-        bp.style.height = size;
-        btn.appendChild(bp);
-        setTimeout(() => bp.remove(), 2500);
-      }
-    }, 100);
-
-    const LOADING_DURATION = 950;
+    const INTRO_DURATION = 2600;
     const loader = document.getElementById('custom-loader');
-    const progressFill = document.getElementById('progress-fill');
-    const progressPercent = document.getElementById('progress-percent');
-    let animFrameId = null;
+    const loaderCanvas = document.getElementById('loader-canvas');
+    const lCtx = loaderCanvas.getContext('2d');
+    let loaderAnimId = null;
+    let redirectTimeout = null;
     let delayTimeout = null;
+
+    function startLoaderCanvas() {
+      cancelAnimationFrame(loaderAnimId);
+      const w = loaderCanvas.width = window.innerWidth;
+      const h = loaderCanvas.height = window.innerHeight;
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const dots = [];
+      const startTime = performance.now();
+      const burstDuration = 2200;
+
+      for (let i = 0; i < 110; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const maxDist = 140 + Math.random() * (Math.max(w, h) * 0.52);
+        dots.push({
+          cos: Math.cos(angle),
+          sin: Math.sin(angle),
+          maxDist: maxDist,
+          delay: Math.random() * 140,
+          size: 2.0 + Math.random() * 2.2
+        });
+      }
+
+      function renderLoader(now) {
+        const elapsed = now - startTime;
+        lCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          const t = elapsed - d.delay;
+          if (t <= 0) continue;
+
+          const progress = Math.min(t / burstDuration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const dist = eased * d.maxDist;
+
+          const alpha = progress < 0.12 ? (progress / 0.12) : (1 - (progress - 0.12) / 0.88);
+          if (alpha <= 0.01) continue;
+
+          const x = cx + d.cos * dist;
+          const y = cy + d.sin * dist;
+          const scale = 0.5 + eased * 0.9;
+
+          lCtx.globalAlpha = alpha * 0.4;
+          lCtx.fillStyle = '#0099ff';
+          lCtx.beginPath();
+          lCtx.arc(x, y, d.size * scale * 2.1, 0, Math.PI * 2);
+          lCtx.fill();
+
+          lCtx.globalAlpha = alpha;
+          lCtx.fillStyle = '#00e5ff';
+          lCtx.beginPath();
+          lCtx.arc(x, y, d.size * scale, 0, Math.PI * 2);
+          lCtx.fill();
+        }
+
+        if (elapsed < burstDuration + 200) {
+          loaderAnimId = requestAnimationFrame(renderLoader);
+        }
+      }
+      loaderAnimId = requestAnimationFrame(renderLoader);
+    }
 
     document.querySelectorAll('.link-anim').forEach(function(link) {
       link.addEventListener('click', function(event) {
@@ -604,44 +695,29 @@
         const clickedCard = this;
 
         clickedCard.classList.add('is-tapped');
-        setTimeout(() => clickedCard.classList.remove('is-tapped'), 200);
+        setTimeout(() => clickedCard.classList.remove('is-tapped'), 180);
 
-        cancelAnimationFrame(animFrameId);
         clearTimeout(delayTimeout);
-        progressFill.style.transform = 'scale3d(0, 1, 1)';
-        progressPercent.textContent = '0%';
+        clearTimeout(redirectTimeout);
 
         delayTimeout = setTimeout(function() {
+          if (window._setLoaderState) window._setLoaderState(true);
           loader.classList.add('active');
-          let startTime = null;
+          startLoaderCanvas();
 
-          function step(timestamp) {
-            if (!startTime) startTime = timestamp;
-            const elapsed = timestamp - startTime;
-            const progress = Math.min(elapsed / LOADING_DURATION, 1);
-            const easedProgress = 1 - Math.pow(1 - progress, 2);
-
-            progressFill.style.transform = `scale3d(${easedProgress}, 1, 1)`;
-            progressPercent.textContent = Math.round(easedProgress * 100) + '%';
-
-            if (progress < 1) {
-              animFrameId = requestAnimationFrame(step);
-            } else {
-              window.location.href = destinationUrl;
-            }
-          }
-
-          animFrameId = requestAnimationFrame(step);
-        }, 120);
+          redirectTimeout = setTimeout(function() {
+            window.location.href = destinationUrl;
+          }, INTRO_DURATION);
+        }, 90);
       });
     });
 
     window.addEventListener('pageshow', function() {
-      cancelAnimationFrame(animFrameId);
       clearTimeout(delayTimeout);
+      clearTimeout(redirectTimeout);
+      cancelAnimationFrame(loaderAnimId);
+      if (window._setLoaderState) window._setLoaderState(false);
       loader.classList.remove('active');
-      progressFill.style.transform = 'scale3d(0, 1, 1)';
-      progressPercent.textContent = '0%';
     });
 
     function filterServices() {
