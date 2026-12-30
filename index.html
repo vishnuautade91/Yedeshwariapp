@@ -260,16 +260,16 @@
       background-image: linear-gradient(150deg, rgba(230, 211, 163, 0.11), rgba(8, 17, 36, 0.98) 85%);
       border: 1px solid rgba(230, 211, 163, 0.35);
       border-radius: 20px;
-      padding: 17px 16px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
       transition: transform 0.16s ease;
       contain: layout paint;
     }
     .shop-hero-card:active { transform: scale3d(0.98, 0.98, 1); }
-    .yx-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
-    .yx-title { color: #f6c453; font-size: 17px; font-weight: 800; }
+    .yx-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; flex-wrap: wrap; }
+    .yx-title { color: #f6c453; font-size: 17.5px; font-weight: 800; }
 
     .status-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; flex-shrink: 0; }
     .status-pill.is-open { background: rgba(52, 211, 153, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); }
@@ -281,8 +281,25 @@
     .status-pill.is-closed .status-dot { background-color: #fb7185; }
     .status-pill.is-holiday .status-dot { background-color: #fbbf24; }
 
-    .yx-address { color: #d1ccc2; font-size: 13px; line-height: 1.4; margin-bottom: 5px; }
-    .yx-time { color: #a5f3fc; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
+    .yx-owner-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 11px;
+      padding: 7px 13px;
+      border-radius: 11px;
+      background: linear-gradient(90deg, rgba(246, 196, 83, 0.18), rgba(230, 211, 163, 0.06));
+      border: 1px solid rgba(246, 196, 83, 0.45);
+      border-left: 3.5px solid #f6c453;
+      color: #fff8e7;
+      font-size: 13.8px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .yx-owner-label { color: #f6c453; font-weight: 700; }
+
+    .yx-address { color: #d1ccc2; font-size: 13px; line-height: 1.45; margin-bottom: 6px; }
+    .yx-time { color: #a5f3fc; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; }
     .yx-phone { color: #ffffff; font-size: 13.5px; font-weight: 600; }
     .yx-btn-row { display: flex; gap: 10px; margin-top: 2px; }
     .yx-btn { flex: 1; padding: 11px 14px; border-radius: 13px; font-size: 13.5px; font-weight: 700; text-decoration: none; text-align: center; transition: transform 0.16s ease; }
@@ -391,13 +408,13 @@
           <div class="card-subtitle">सर्व शिष्यवृत्ती व आवश्यक कागदपत्रे</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/m/index1.html" class="card c-emerald searchable link-anim">
+        <a href="https://gt.tc" class="card c-emerald searchable link-anim">
           <div class="card-icon">📑</div>
           <div class="card-title">Tahsil Documents</div>
           <div class="card-subtitle">Required documents for certificates</div>
         </a>
 
-        <a href="https://vishnuautade91.gt.tc/other/other.html" class="card c-rose searchable link-anim">
+        <a href="https://vishnuautade91.gt.tc/m/index1.html" class="card c-rose searchable link-anim">
           <div class="card-icon">📁</div>
           <div class="card-title">Business & Document Services</div>
           <div class="card-subtitle">Shop Act, Udyam, Food License & Passport</div>
@@ -422,6 +439,7 @@
               <div class="yx-title">Yedeshwari Xerox And Multiservices</div>
               <span class="status-pill live-shop-status" data-open="10" data-close="19"><span class="status-dot"></span><span class="status-text">Checking...</span></span>
             </div>
+            <div class="yx-owner-box"><span>👤</span><span class="yx-owner-label">Owner:</span><span>Vishnu Bapusaheb Autade</span></div>
             <div class="yx-address">Opposite Bank of Maharashtra, Padma Nagar, near Dayanand Gate, Latur – 413512</div>
             <div class="yx-time">🕒 Time: 10:00 AM – 7:00 PM (Sunday Holiday)</div>
             <div class="yx-phone">Phone: 9527019827</div>
@@ -438,6 +456,7 @@
               <div class="yx-title">Dhanraj Multiservices</div>
               <span class="status-pill live-shop-status" data-open="9" data-close="21"><span class="status-dot"></span><span class="status-text">Checking...</span></span>
             </div>
+            <div class="yx-owner-box"><span>👤</span><span class="yx-owner-label">Owner:</span><span>Daulat Bapusaheb Autade</span></div>
             <div class="yx-address">Near Sushila Devi College, Kranti Nagar, Khadgaon Road, Latur – 413512</div>
             <div class="yx-time">🕒 Time: 9:00 AM – 9:00 PM (Sunday Holiday)</div>
             <div class="yx-phone">Phone: 9423019827</div>
@@ -454,6 +473,7 @@
               <div class="yx-title">M/S Dhanraj Construction</div>
               <span class="status-pill live-shop-status" data-open="10" data-close="18"><span class="status-dot"></span><span class="status-text">Checking...</span></span>
             </div>
+            <div class="yx-owner-box"><span>👤</span><span class="yx-owner-label">Owner:</span><span>Dhanraj Bapusaheb Autade</span></div>
             <div class="yx-address">Near Sushila Devi College, Kranti Nagar, Khadgaon Road, Latur – 413512</div>
             <div class="yx-time">🕒 Time: 10:00 AM – 6:00 PM (Sunday Holiday)</div>
             <div class="yx-phone">Phone: 9049350331</div>
